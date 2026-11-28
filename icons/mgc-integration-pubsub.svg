@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="psGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCBF49"/>
+      <stop offset="100%" stop-color="#F77F00"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#psGrad)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+  <!-- Central Topic Hub broadcasting to 4 subscriber nodes -->
+  <circle cx="32" cy="32" r="7" fill="#FFFFFF"/>
+  <circle cx="32" cy="32" r="3.5" fill="#F77F00"/>
+  <!-- Broadcast Radiations -->
+  <circle cx="16" cy="18" r="3.5" fill="#FFFFFF"/>
+  <circle cx="48" cy="18" r="3.5" fill="#FFFFFF"/>
+  <circle cx="16" cy="46" r="3.5" fill="#FFFFFF"/>
+  <circle cx="48" cy="46" r="3.5" fill="#FFFFFF"/>
+  <line x1="27" y1="27" x2="19" y2="20" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="2 2"/>
+  <line x1="37" y1="27" x2="45" y2="20" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="2 2"/>
+  <line x1="27" y1="37" x2="19" y2="44" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="2 2"/>
+  <line x1="37" y1="37" x2="45" y2="44" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="2 2"/>
+</svg>

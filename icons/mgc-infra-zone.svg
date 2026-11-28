@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="azGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4895EF"/>
+      <stop offset="100%" stop-color="#3F37C9"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#azGrad)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+  <!-- Isometric Datacenter Pod -->
+  <path d="M32 16L46 23V39L32 46L18 39V23L32 16Z" fill="#FFFFFF" fill-opacity="0.95"/>
+  <path d="M32 16L46 23L32 30L18 23L32 16Z" fill="#00E5FF"/>
+  <path d="M18 23L32 30V46L18 39V23Z" fill="#4895EF"/>
+  <path d="M46 23L32 30V46L46 39V23Z" fill="#3F37C9"/>
+</svg>

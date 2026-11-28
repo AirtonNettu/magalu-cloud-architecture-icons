@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="lbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4895EF"/>
+      <stop offset="100%" stop-color="#4361EE"/>
+    </linearGradient>
+    <filter id="lbShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#lbGrad)" filter="url(#lbShadow)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+  <!-- Load Balancer Scale & Traffic Distribution -->
+  <!-- Main Ingress Node -->
+  <circle cx="32" cy="18" r="4" fill="#FFFFFF"/>
+  <line x1="32" y1="22" x2="32" y2="30" stroke="#FFFFFF" stroke-width="2.5"/>
+  <line x1="18" y1="30" x2="46" y2="30" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- 3 Target Nodes with arrows -->
+  <line x1="18" y1="30" x2="18" y2="38" stroke="#FFFFFF" stroke-width="2"/>
+  <line x1="32" y1="30" x2="32" y2="38" stroke="#FFFFFF" stroke-width="2"/>
+  <line x1="46" y1="30" x2="46" y2="38" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="18" cy="42" r="3.5" fill="#00E5FF"/>
+  <circle cx="32" cy="42" r="3.5" fill="#00E5FF"/>
+  <circle cx="46" cy="42" r="3.5" fill="#00E5FF"/>
+</svg>

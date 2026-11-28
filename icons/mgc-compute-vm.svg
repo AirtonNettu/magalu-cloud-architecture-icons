@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="vmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0086FF"/>
+      <stop offset="100%" stop-color="#005BBA"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <!-- Background Squircle -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#vmGrad)" filter="url(#shadow)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1"/>
+  <!-- Server / VM Symbol -->
+  <rect x="14" y="15" width="36" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.95"/>
+  <circle cx="20" cy="22" r="2" fill="#0086FF"/>
+  <circle cx="26" cy="22" r="1.5" fill="#00D26A"/>
+  <line x1="34" y1="22" x2="44" y2="22" stroke="#B0C8E8" stroke-width="2" stroke-linecap="round"/>
+  
+  <rect x="14" y="33" width="36" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.95"/>
+  <circle cx="20" cy="40" r="2" fill="#0086FF"/>
+  <circle cx="26" cy="40" r="1.5" fill="#00D26A"/>
+  <line x1="34" y1="40" x2="44" y2="40" stroke="#B0C8E8" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Central Virtualization Chip / Connection -->
+  <circle cx="32" cy="31" r="3.5" fill="#FFFFFF"/>
+  <circle cx="32" cy="31" r="2" fill="#0086FF"/>
+</svg>

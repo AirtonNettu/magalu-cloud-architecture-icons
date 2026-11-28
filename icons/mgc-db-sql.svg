@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="sqlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#336699"/>
+      <stop offset="100%" stop-color="#1B3B6F"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#sqlGrad)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+  <!-- Database Cylinder Stack -->
+  <path d="M18 20V42C18 47 24 49 32 49C40 49 46 47 46 42V20" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+  <ellipse cx="32" cy="20" rx="14" ry="5" fill="#00E5FF"/>
+  <path d="M18 28C18 33 24 35 32 35C40 35 46 33 46 28" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M18 36C18 41 24 43 32 43C40 43 46 41 46 36" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <!-- Relational link icon -->
+  <circle cx="32" cy="20" r="2" fill="#1B3B6F"/>
+</svg>

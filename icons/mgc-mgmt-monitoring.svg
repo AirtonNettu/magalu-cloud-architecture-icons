@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="monGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2EC4B6"/>
+      <stop offset="100%" stop-color="#011627"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#monGrad)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+  <!-- Dashboard Screen with Heartbeat ECG line -->
+  <rect x="15" y="18" width="34" height="24" rx="3" fill="#011627" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M18 30H24L27 24L30 36L34 27L37 32L40 30H46" fill="none" stroke="#00E5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Screen Stand -->
+  <line x1="32" y1="42" x2="32" y2="47" stroke="#FFFFFF" stroke-width="2"/>
+  <line x1="26" y1="47" x2="38" y2="47" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="fnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0086FF"/>
+      <stop offset="100%" stop-color="#7209B7"/>
+    </linearGradient>
+    <filter id="fnShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#fnGrad)" filter="url(#fnShadow)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+  <!-- Greek Lambda / Lightning hybrid for serverless -->
+  <path d="M22 47L29 33L36 47H44L34 27L42 17H34L26 30L21 21H14L22 36L16 47H22Z" fill="#FFFFFF" fill-opacity="0.95"/>
+  <circle cx="44" cy="18" r="3" fill="#00E5FF"/>
+</svg>

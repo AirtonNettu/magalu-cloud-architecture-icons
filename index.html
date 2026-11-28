@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magalu Cloud Architecture Kit — Oficial & Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090E1A;
+      --card-bg: #111A2E;
+      --card-border: #1D2A47;
+      --primary: #0086FF;
+      --primary-hover: #0070D6;
+      --accent: #00E5FF;
+      --text: #F8F9FA;
+      --text-muted: #8E9AAF;
+      --green: #00D26A;
+      --purple: #B5179E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 40px 20px 80px 20px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(0, 134, 255, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      letter-spacing: 0.5px;
+    }
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #FFFFFF, #00E5FF, #0086FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      max-width: 780px;
+      margin: 0 auto 25px auto;
+    }
+    
+    .guide-box {
+      background: linear-gradient(135deg, rgba(0, 134, 255, 0.15), rgba(0, 229, 255, 0.05));
+      border: 2px solid rgba(0, 229, 255, 0.4);
+      border-radius: 14px;
+      padding: 24px;
+      margin: 0 auto 35px auto;
+      max-width: 950px;
+      text-align: left;
+    }
+    .guide-box h3 {
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .guide-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    @media (max-width: 768px) { .guide-cards { grid-template-columns: 1fr; } }
+    .guide-option {
+      background: rgba(17, 26, 46, 0.9);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .guide-option h4 {
+      color: #FFF;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+    .guide-option p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    .guide-option code {
+      color: var(--accent);
+      background: rgba(0,0,0,0.3);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #FFF;
+      box-shadow: 0 4px 15px rgba(0, 134, 255, 0.4);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+    .btn-accent {
+      background: rgba(0, 229, 255, 0.15);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .btn-accent:hover {
+      background: var(--accent);
+      color: #000;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+    }
+    .btn-outline:hover {
+      background: var(--card-bg);
+      border-color: var(--primary);
+    }
+
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 20px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover, .tab-btn.active {
+      background: var(--primary);
+      color: #FFF;
+      border-color: var(--primary);
+    }
+
+    .search-box {
+      max-width: 500px;
+      margin: 0 auto 40px auto;
+    }
+    .search-input {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: #FFF;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+    
+    .category-section {
+      margin-bottom: 45px;
+    }
+    .cat-title {
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .cat-count {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 22px 18px;
+      text-align: center;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 134, 255, 0.15);
+    }
+    .status-tag {
+      display: inline-block;
+      align-self: center;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .badge-official {
+      background: rgba(0, 210, 106, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(0, 210, 106, 0.3);
+    }
+    .badge-roadmap {
+      background: rgba(181, 23, 158, 0.15);
+      color: #FF70A6;
+      border: 1px solid rgba(181, 23, 158, 0.3);
+    }
+    .icon-preview {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 12px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
+      padding: 6px;
+    }
+    .icon-preview img {
+      width: 100%;
+      height: 100%;
+    }
+    .card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+    .card span.category {
+      display: inline-block;
+      font-size: 0.72rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .card p.desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .copy-btn, .download-link {
+      flex: 1;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.8rem;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .copy-btn:hover, .download-link:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFF;
+    }
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: var(--green);
+      color: #000;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 8px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">MAGALU CLOUD ARCHITECTURE KIT • V2 UNIFICADA (43 ITENS)</div>
+      <h1>Magalu Cloud Architecture Icons</h1>
+      <p class="subtitle">Kit de ícones para arquitetura de nuvem: Glifos Oficiais Magalu Cloud, Badges de alto contraste e Propostas de Roadmap Comunitário.</p>
+      
+      <div class="guide-box">
+        <h3>💡 Como usar no Draw.io sem dar nenhum erro:</h3>
+        <div class="guide-cards">
+          <div class="guide-option">
+            <h4>Forma 1: Abrir o Catálogo Completo (Mais Fácil)</h4>
+            <p>Baixe o arquivo <code>catalogo-completo-icones-magalu.drawio</code> no botão verde abaixo. No Draw.io, vá em <strong>Arquivo &gt; Abrir</strong> e selecione-o. Todos os 43 ícones aparecerão na tela!</p>
+          </div>
+          <div class="guide-option">
+            <h4>Forma 2: Importar Biblioteca na Barra Lateral</h4>
+            <p>No Draw.io, vá no menu: <strong>Ajustes (File)</strong> &gt; <strong>Abrir Biblioteca De (Open Library from)</strong> &gt; <strong>Dispositivo</strong> e escolha <code>magalu-cloud-drawio-library.xml</code>. Não use "Abrir Arquivo", use "Abrir Biblioteca"!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a href="catalogo-completo-icones-magalu.drawio" download="catalogo-completo-icones-magalu.drawio" class="btn btn-accent">
+          🚀 Abrir Todos os 43 Ícones no Draw.io (.drawio)
+        </a>
+        <a href="magalu-cloud-drawio-library.xml" download="magalu-cloud-drawio-library.xml" class="btn btn-primary">
+          📥 Baixar Biblioteca (.xml)
+        </a>
+        <a href="exemplo-arquitetura-magalu-fortaleza.drawio" download="exemplo-arquitetura-magalu-fortaleza.drawio" class="btn btn-outline" style="border-color: var(--accent); color: var(--accent);">
+          🗺️ Diagrama Fortaleza br-ne1 (.drawio)
+        </a>
+        <a href="https://app.diagrams.net/" target="_blank" class="btn btn-outline">
+          🌐 Abrir Draw.io Web
+        </a>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="tab-btn active" onclick="setFilter('all', this)">Todos (43)</button>
+        <button class="tab-btn" onclick="setFilter('oficial (flat)', this)">🔵 Oficiais Magalu Flat (12)</button>
+        <button class="tab-btn" onclick="setFilter('oficial (badge)', this)">🟢 Oficiais Magalu Badges (13)</button>
+        <button class="tab-btn" onclick="setFilter('roadmap futuro', this)">💡 Sugestões de Roadmap (18)</button>
+      </div>
+
+      <div class="search-box">
+        <input type="text" class="search-input" id="search" placeholder="🔍 Filtrar por serviço (ex: S3, Database, Kubernetes, Fortaleza, WAF)..." onkeyup="filterIcons()">
+      </div>
+    </header>
+
+    <div class="category-section" data-cat-section="Oficial (Flat)"><h2 class="cat-title">Oficial (Flat) <span class="cat-count">(12 ícones)</span></h2><div class="grid">
+      <div class="card" data-title="[oficial] mgc virtual machine (flat)" data-cat="oficial (flat)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-official-compute-vm.svg" alt="[OFICIAL] MGC Virtual Machine (Flat)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Virtual Machine (Flat)</h3>
+        <span class="category">Oficial (Flat)</span>
+        <p class="desc">Instâncias elásticas vCPU e RAM (Glifo oficial Magalu)</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDEiIHZpZXdCb3g9IjAgMCA0MCA0MSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3QgeD0iNyIgeT0iMTAiIHdpZHRoPSIyNiIgaGVpZ2h0PSI5IiByeD0iMiIgc3Ryb2tlPSIjMDA4NkZGIiBzdHJva2Utd2lkdGg9IjIiLz4KPGNpcmNsZSBjeD0iMTEiIGN5PSIxNC41IiByPSIxLjUiIGZpbGw9IiMwMDg2RkYiLz4KPGNpcmNsZSBjeD0iMTUiIGN5PSIxNC41IiByPSIxIiBmaWxsPSIjMDA4NkZGIi8+CjxsaW5lIHgxPSIyMSIgeTE9IjE0LjUiIHgyPSIyOCIgeTI9IjE0LjUiIHN0cm9rZT0iIzAwODZGRiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cmVjdCB4PSI3IiB5PSIyMiIgd2lkdGg9IjI2IiBoZWlnaHQ9IjkiIHJ4PSIyIiBzdHJva2U9IiMwMDg2RkYiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIxMSIgY3k9IjI2LjUiIHI9IjEuNSIgZmlsbD0iIzAwODZGRiIvPgo8Y2lyY2xlIGN4PSIxNSIgY3k9IjI2LjUiIHI9IjEiIGZpbGw9IiMwMDg2RkYiLz4KPGxpbmUgeDE9IjIxIiB5MT0iMjYuNSIgeDI9IjI4IiB5Mj0iMjYuNSIgc3Ryb2tlPSIjMDA4NkZGIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-official-compute-vm.svg" download="mgc-official-compute-vm.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc gpu instance (flat)" data-cat="oficial (flat)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-official-compute-gpu.svg" alt="[OFICIAL] MGC GPU Instance (Flat)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC GPU Instance (Flat)</h3>
+        <span class="category">Oficial (Flat)</span>
+        <p class="desc">Aceleradores gráficos para IA e LLM (Glifo oficial Magalu)</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDEiIHZpZXdCb3g9IjAgMCA0MCA0MSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMjAiIGhlaWdodD0iMjEiIHJ4PSIzIiBzdHJva2U9IiMwMDg2RkYiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSIxNSIgeT0iMTUiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMSIgcng9IjEuNSIgZmlsbD0iIzAwODZGRiIvPgo8bGluZSB4MT0iMTQiIHkxPSI2IiB4Mj0iMTQiIHkyPSIxMCIgc3Ryb2tlPSIjMDA4NkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8bGluZSB4MT0iMjAiIHkxPSI2IiB4Mj0iMjAiIHkyPSIxMCIgc3Ryb2tlPSIjMDA4NkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8bGluZSB4MT0iMjYiIHkxPSI2IiB4Mj0iMjYiIHkyPSIxMCIgc3Ryb2tlPSIjMDA4NkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8bGluZSB4MT0iMTQiIHkxPSIzMSIgeDI9IjE0IiB5Mj0iMzUiIHN0cm9rZT0iIzAwODZGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGxpbmUgeDE9IjIwIiB5MT0iMzEiIHgyPSIyMCIgeTI9IjM1IiBzdHJva2U9IiMwMDg2RkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxsaW5lIHgxPSIyNiIgeTE9IjMxIiB4Mj0iMjYiIHkyPSIzNSIgc3Ryb2tlPSIjMDA4NkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8bGluZSB4MT0iNiIgeTE9IjE1IiB4Mj0iMTAiIHkyPSIxNSIgc3Ryb2tlPSIjMDA4NkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8bGluZSB4MT0iNiIgeTE9IjIwIiB4Mj0iMTAiIHkyPSIyMCIgc3Ryb2tlPSIjMDA4NkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8bGluZSB4MT0iNiIgeTE9IjI1IiB4Mj0iMTAiIHkyPSIyNSIgc3Ryb2tlPSIjMDA4NkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8bGluZSB4MT0iMzAiIHkxPSIxNSIgeDI9IjM0IiB5Mj0iMTUiIHN0cm9rZT0iIzAwODZGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGxpbmUgeDE9IjMwIiB5MT0iMjAiIHgyPSIzNCIgeTI9IjIwIiBzdHJva2U9IiMwMDg2RkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxsaW5lIHgxPSIzMCIgeTE9IjI1IiB4Mj0iMzQiIHkyPSIyNSIgc3Ryb2tlPSIjMDA4NkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4=" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-official-compute-gpu.svg" download="mgc-official-compute-gpu.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc kubernetes mks (flat)" data-cat="oficial (flat)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-official-kubernetes.svg" alt="[OFICIAL] MGC Kubernetes MKS (Flat)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Kubernetes MKS (Flat)</h3>
+        <span class="category">Oficial (Flat)</span>
+        <p class="desc">Cluster gerenciado de containers (Glifo oficial Magalu)</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzEwNjBfMzA5OSkiPgo8bWFzayBpZD0icGF0aC0xLWluc2lkZS0xXzEwNjBfMzA5OSIgZmlsbD0id2hpdGUiPgo8cGF0aCBkPSJNMTcuMjMzMSAxMi43NDg4QzE3LjIzMzEgMTIuNzQ4OCAxNy4yMzMxIDEyLjc1MjggMTcuMjM3MiAxMi43NTI4SDE3LjI0NzdMMTcuMjUwMSAxMi43NjMzQzE3LjI2MzkgMTIuODE3OSAxNy4zMTMzIDEyLjg0OTIgMTcuMzYxMSAxMi44Nzg5QzE3LjM2ODQgMTIuODgzNyAxNy4zNzU3IDEyLjg4NzggMTcuMzgyMiAxMi44OTI2QzE3LjU5NDUgMTIuOTU2OCAxNy44MTQxIDEyLjk5NDYgMTguMDkzNiAxMy4wMTNDMTguMTI4NCAxMy4wMTMgMTguMTgxMSAxMy4wMTMgMTguMjE5MiAxMy4wMzA3QzE4LjI2NTMgMTMuMDMwNyAxOC4zMDk5IDEzLjAzNTUgMTguMzUzNyAxMy4wNDAzQzE4LjM5MjUgMTMuMDQ0MyAxOC40MjkgMTMuMDQ4NCAxOC40NjE0IDEzLjA0ODRDMTguNDcwMyAxMy4wNDg0IDE4LjQ3NzYgMTMuMDUwOCAxOC40ODY1IDEzLjA1NDhDMTguNTAwMyAxMy4wNTk2IDE4LjUxNzMgMTMuMDY2IDE4LjU0ODEgMTMuMDY2QzE4LjU2OTIgMTMuMDY2IDE4LjU3MzIgMTMuMDY4NCAxOC41ODk0IDEzLjA4NDVDMTguNzA0NSAxMy4xMDMgMTguODAyNSAxMy4xNjQgMTguODY2NSAxMy4yNTYzQzE4LjkzMjEgMTMuMzUwMyAxOC45NTQgMTMuNDY2NyAxOC45MjgxIDEzLjU4NDhDMTguODkzMyAxMy43NzUxIDE4LjcwMjkgMTMuOTA5MiAxOC40OTU0IDEzLjg4OTlDMTguNDYwNiAxMy44ODk5IDE4LjQyNDEgMTMuODg5OSAxOC4zODc3IDEzLjg3MjJDMTguMzY3NCAxMy44NzIyIDE4LjM2MDkgMTMuODY2NiAxOC4zNjAxIDEzLjg0NzRDMTguMzQ5NiAxMy44NDY1IDE4LjMyNTMgMTMuODQ5OCAxOC4zMTIzIDEzLjg1MjJDMTguMzAxIDEzLjg1MzggMTguMjkxMyAxMy44NTU0IDE4LjI4MzIgMTMuODU1NEMxOC4yMjQ4IDEzLjg0NDEgMTguMTY2NSAxMy44MTY4IDE4LjExOTUgMTMuNzk2QzE4LjA5NDQgMTMuNzg0NyAxOC4wNzE3IDEzLjc3NDMgMTguMDUyMyAxMy43Njc5QzE4LjAxOSAxMy43NTEgMTcuOTY4IDEzLjczNDkgMTcuOTM1NiAxMy43MzQ5SDE3LjkxMjlDMTcuNjc3OSAxMy42NDQyIDE3LjQ2NCAxMy41OTM2IDE3LjIxODYgMTMuNTQ0NkgxNy4yMDA3QzE3LjEzMDIgMTMuNTQ0NiAxNy4wODI0IDEzLjU2MzkgMTcuMDM1NCAxMy42MDk3TDE3LjAzMTQgMTMuNjEzN0gxNy4wMjU3QzE3LjAyNTcgMTMuNjEzNyAxNy4wMjE3IDEzLjYxMzcgMTcuMDIxNyAxMy42MTc3VjEzLjYzMjFMMTYuODI1NiAxMy42MTQ1QzE2LjUwNTYgMTQuNTc3MyAxNS45MTI1IDE1LjQxNDggMTUuMTEwNCAxNi4wMzcyQzE1LjA2MDIgMTYuMDczMyAxNS4wMTE1IDE2LjExMDIgMTQuOTY0NiAxNi4xNDU2QzE0LjgzNDkgMTYuMjQzNSAxNC43MTI2IDE2LjMzNjcgMTQuNTYyNyAxNi40MTIyTDE0LjY2MDcgMTYuNTQxNFYxNi41NDYzQzE0LjY2MDcgMTYuNTYzOSAxNC42NDk0IDE2LjU3MjggMTQuNjM4OCAxNi41NzUyQzE0LjYxMTMgMTYuNjMzOCAxNC42MDcyIDE2LjY5NDggMTQuNjI1MSAxNi43NjYzQzE0LjY5ODggMTYuOTQxMyAxNC44MDQxIDE3LjEzNDEgMTQuOTU2NCAxNy4zNzFMMTQuOTU4OSAxNy4zNzQyVjE3LjM5MjZDMTQuOTc1OSAxNy40MjU2IDE0Ljk5MjEgMTcuNDU2OSAxNS4wNDIzIDE3LjQ5MDZDMTUuMDc4IDE3LjUyNTkgMTUuMTI5IDE3LjYxMDMgMTUuMTgzMyAxNy42OTk0QzE1LjE5NTUgMTcuNzExNCAxNS4yMDAzIDE3LjcyMzUgMTUuMjA2IDE3LjczODdDMTUuMjA5MiAxNy43NDc2IDE1LjIxMzMgMTcuNzU4IDE1LjIxOTggMTcuNzcwOUwxNS4yMjE0IDE3Ljc3NjVDMTUuMjIxNCAxNy43ODA1IDE1LjIyMzggMTcuNzgwNSAxNS4yMjU0IDE3Ljc4MDVIMTUuMjMzNUwxNS4yMzc2IDE3Ljc4NzdDMTUuMzQyOSAxNy45OTY1IDE1LjI2MzUgMTguMjQ3OCAxNS4wNTY5IDE4LjM2MDNDMTUuMDIwNSAxOC4zNzg3IDE0Ljk0NzUgMTguMzk2NCAxNC45MTExIDE4LjM5NjRDMTQuNzQ4MiAxOC4zOTY0IDE0LjU5NzUgMTguMzA1NyAxNC40OTc5IDE4LjE0NzVMMTQuNDk2MyAxOC4xNDQzVjE4LjE0MUMxNC40OTYzIDE4LjEzNyAxNC40OTM4IDE4LjEzNyAxNC40OTIyIDE4LjEzN0gxNC40Nzg0VjE4LjEyMzRDMTQuNDc4NCAxOC4xMTYxIDE0LjQ3MjggMTguMTA3MyAxNC40NjQ3IDE4LjA5NDVDMTQuNDU5IDE4LjA4NDggMTQuNDUxNyAxOC4wNzM2IDE0LjQ0NTIgMTguMDU5OVYxOC4wNTY3QzE0LjQzNTUgMTguMDE1IDE0LjQxOTMgMTcuOTgyIDE0LjQwMTUgMTcuOTQ3NUMxNC4zODM2IDE3LjkxMyAxNC4zNjU4IDE3Ljg3NjkgMTQuMzU2OSAxNy44MzI3TDE0LjMyMjEgMTcuNzExNEMxNC4yNTI0IDE3LjQ4NzQgMTQuMTQ2MiAxNy4yNzYyIDE0LjA0MzMgMTcuMDcyMkMxNC4wMTU4IDE3LjAxNjggMTMuOTU5OSAxNi45NzkxIDEzLjg3ODkgMTYuOTU4MkMxMy44NTYyIDE2Ljk1ODIgMTMuODUwNSAxNi45NTE4IDEzLjg0OTcgMTYuOTMwOUwxMy43Njg3IDE2Ljc3MTFDMTMuMTg2MSAxNi45OTAzIDEyLjU5MzEgMTcuMDk3MSAxMS45NTcxIDE3LjA5NzFDMTEuNTMwMSAxNy4wOTcxIDExLjE2NzkgMTcuMDUzIDEwLjgxODcgMTYuOTU4MkMxMC42MzA3IDE2LjkyOTMgMTAuNDQ2IDE2Ljg2NjcgMTAuMjY3IDE2LjgwNTZDMTAuMjMxMyAxNi43OTM2IDEwLjE5NjUgMTYuNzgxNSAxMC4xNjI0IDE2Ljc3MDNMMTAuMDc2NiAxNi45MDZIMTAuMDY1MlYxNi45MjA1TDEwLjA1NDcgMTYuOTIyOUM5Ljk4OTA2IDE2LjkzODkgOS45Mzk2NCAxNi45ODc5IDkuODg3NzggMTcuMDM5M0M5Ljc4NTcgMTcuMjQxNyA5LjY3OTU2IDE3LjQ1MTMgOS42MTA2OSAxNy42NzQ1VjE3LjY4OTdMOS41NzU4NSAxNy44MTQyQzkuNTU4MDMgMTcuOTAwOSA5LjU0MDIgMTcuOTkxNyA5LjQ4NTExIDE4LjA0NjNDOS40NzYyIDE4LjA1NTEgOS40NzI5NiAxOC4wNjQgOS40NjcyOSAxOC4wNzc2QzkuNDY0MDQgMTguMDg2NCA5LjQ1OTk5IDE4LjA5NjkgOS40NTM1MSAxOC4xMDk3QzkuNDUxODkgMTguMTIwMiA5LjQ0NTQxIDE4LjEzMyA5LjQzMDgzIDE4LjEzNjJDOS4zMzExNyAxOC4yOTEyIDkuMTgyMDkgMTguMzc5NSA5LjAyMDg2IDE4LjM3OTVDOC45NjczOSAxOC4zNzk1IDguOTM0MTcgMTguMzY5OSA4Ljg5MjA0IDE4LjM1NzlDOC44Nzc0NSAxOC4zNTM4IDguODYxMjUgMTguMzQ5IDguODQwOTkgMTguMzQ0MkM4Ljc1NzU0IDE4LjMxMTMgOC42NTk1MSAxOC4yMjM4IDguNjQwMDYgMTguMTA4OUM4LjYyMDYyIDE3Ljk5MDkgOC42MjU0OCAxNy44ODczIDguNjU3MDggMTcuNzkyNUM4LjY1Nzg5IDE3Ljc3ODEgOC42NjY4IDE3Ljc3MDEgOC42NzU3MSAxNy43NjY4QzguNjc4MTQgMTcuNzU2NCA4LjY4NDYyIDE3Ljc0NjggOC42OTE5MSAxNy43MzQ3QzguNjk3NTkgMTcuNzI1OSA4LjcwNDA3IDE3LjcxNTQgOC43MDk3NCAxNy43MDM0QzguNzM3MjkgMTcuNjM1MSA4Ljc3NDU2IDE3LjU4ODYgOC44MTUwNyAxNy41Mzg4QzguODI3MjIgMTcuNTIzNSA4LjgzOTM3IDE3LjUwODMgOC44NTA3MiAxNy40OTQ2QzguODY3NzMgMTcuNDYwMSA4Ljg4NTU2IDE3LjQyNDggOC45MzY2IDE3LjM4OTRWMTcuMzU3M0w4LjkzOTAzIDE3LjM1NDFDOS4wNjIxOCAxNy4xODcxIDkuMTY2NyAxNi45OTUxIDkuMjY4NzggMTYuNzUxOEM5LjI4ODIzIDE2LjY3NjQgOS4yODI1NiAxNi42MTI5IDkuMjUyNTggMTYuNTUyN0w5LjI1MDk2IDE2LjU1MDNWMTYuNTQ3MUM5LjI1MDk2IDE2LjU0NzEgOS4yNTA5NiAxNi41NDMxIDkuMjQ2OTEgMTYuNTQzMUg5LjIyNzQ2TDkuMzAwMzggMTYuMzYyNEM4LjIxNDcgMTUuNzA2MyA3LjQxNjY1IDE0LjcwNzQgNy4wNTIwNSAxMy41NDdMNi44ODY3NyAxMy41NjMxQzYuODY3MzIgMTMuNTYzMSA2Ljg1OTIyIDEzLjU1MDIgNi44NTY3OSAxMy41MzlDNi44MjI3NiAxMy41MDc3IDYuNzU3OTUgMTMuNDc2NCA2LjY5NDc1IDEzLjQ3NjRINi42NzkzNkM2LjQ2NzA4IDEzLjUwODUgNi4yNDQyNyAxMy41NzI3IDYuMDE4MjMgMTMuNjY1OUg1Ljk5ODc4QzUuOTY0NzUgMTMuNjgzNSA1LjkxMjkgMTMuNzAwNCA1Ljg3NTYzIDEzLjcwMTJDNS44NDI0MSAxMy43MTQ5IDUuODEzMjQgMTMuNzMwOSA1Ljc4NTcgMTMuNzQ3QzUuNzQyNzYgMTMuNzcxMSA1LjcwMjI1IDEzLjc5NDQgNS42NDU1MyAxMy44MDU2QzUuNjQxNDggMTMuODA1NiA1LjYzNTgxIDEzLjgwNzIgNS42MjkzMyAxMy44MTA0QzUuNjE1NTUgMTMuODE1MiA1LjU5MzY4IDEzLjgyMzMgNS41NTgwMyAxMy44MjMzQzUuNTQ5OTMgMTMuODIzMyA1LjU0MTU1IDEzLjgyNzggNS41MzI5MSAxMy44MzY5TDUuNTI5NjcgMTMuODM5M0M1LjQ5MTU5IDEzLjg1NzggNS40NTUxMyAxMy44NTc4IDUuNDE4NjcgMTMuODU3OEM1LjIyNzQ2IDEzLjg1NzggNS4wNjIxOCAxMy43NDE0IDQuOTg2ODMgMTMuNTU1MVYxMy41NTAyQzQuOTg2MDIgMTMuMzI0NiA1LjE3ODA0IDEzLjE1NTIgNS4zNjQzOSAxMy4xMjE0SDUuMzY2ODJDNS4zNzMzIDEzLjEyMTQgNS4zODU0NSAxMy4xMjE0IDUuMzg4NjkgMTMuMTE3NEM1LjM4ODY5IDEzLjA4NjkgNS40MjgzOSAxMy4wODY5IDUuNDg2NzMgMTMuMDg2OUM1LjU3NTA0IDEzLjA2OTIgNS42NjMzNSAxMy4wNjkyIDUuNzMzODQgMTMuMDY5MkM1Ljc2NzA2IDEzLjA2OTIgNS44MTgxMSAxMy4wNjkyIDUuODUwNTEgMTMuMDUzMkw1Ljg1Mjk0IDEzLjA1MTZINS44NzIzOUM2LjA1OTU1IDEzLjAzNzEgNi4yOTM3IDEyLjk5NzggNi41ODY5OSAxMi45MzAzQzYuNjQ5MzggMTIuOTE1MSA2LjY5OTYxIDEyLjg1MzIgNi43MTc0NCAxMi44MDAyTDYuNzIyMyAxMi44MDE4VjEyLjc5MTRMNi44OTAwMSAxMi43NTkzQzYuODEzMDQgMTIuMjEzMiA2Ljg0MzAyIDExLjYwMzcgNi45NzkxMyAxMC45NDc3QzcuMTEwMzkgMTAuMzc5MiA3LjM1NTg4IDkuODA5ODIgNy43MDkxMyA5LjI1NDE0TDcuNTkwMDMgOS4xMzYxVjkuMTEzNjFDNy41OTAwMyA5LjAzNjUyIDcuNTY4MTYgOC45NzU0OSA3LjUyNDQxIDguOTMyOTRDNy4zMzk2OCA4Ljc2NjcxIDcuMTU0MTQgOC42NDcwNiA2LjkzMjk1IDguNTE5MzlDNi45MjQ4NSA4LjUxNTM3IDYuOTE1OTQgOC41MTEzNiA2LjkwNjIyIDguNTA3MzRDNi44NzU0MyA4LjQ5MzY5IDYuODM3MzUgOC40NzY4MyA2LjgwODk5IDguNDQ5NTJDNi43NjUyNCA4LjQzMTg2IDYuNzI5NTkgOC40MTAxOCA2LjY5NTU2IDguMzg4NUM2LjY1OTkxIDguMzY2ODEgNi42MjY2OSA4LjM0NTk0IDYuNTgzNzUgOC4zMjkwN0w2LjU3ODg5IDguMzI1ODZDNi41Njk5OCA4LjMxNzAzIDYuNTYxMDcgOC4zMTM4MiA2LjU0NzI5IDguMzA4MTlDNi41MzgzOCA4LjMwNDk4IDYuNTI3MDQgOC4zMDAxNiA2LjUxMjQ1IDguMjkzNzRMNi41MDkyMSA4LjI5MTMzQzYuNDkzMDEgOC4yNzUyNyA2LjQ5NjI1IDguMjY0MDMgNi41MDI3MyA4LjI1NDM5QzYuNTAyNzMgOC4yNTQzOSA2LjUwMjczIDguMjUyNzkgNi41MDM1NCA4LjI1Mjc5QzYuNDExOTkgOC4xODM3MyA2LjM1Mjg0IDguMDg1NzYgNi4zMzc0NSA3Ljk3NDE0QzYuMzIxMjQgNy44NjA5MiA2LjM1MDQxIDcuNzQ2MDkgNi40MjA5IDcuNjQ5NzNDNi40OTA1OCA3LjU2MzggNi42MTM3MyA3LjUwNTk5IDYuNzI4NzggNy41MDU5OUM2Ljg0MzgzIDcuNTA1OTkgNi45NDc1NCA3LjU0MzczIDcuMDM1ODUgNy42MTM1OUw3LjA1MzY3IDcuNjMxMjZDNy4wNzA2OSA3LjY0ODEyIDcuMDg0NDYgNy42NjE3NyA3LjExNDQ0IDcuNjYxNzdINy4xMjAxMUw3LjEyNDE2IDcuNjY1NzlDNy4xOTMwMyA3LjczNDA0IDcuMjQ3MzEgNy43ODc4NCA3LjMwMTYgNy44NjAxMkM3LjMxMjk0IDcuODgyNiA3LjM0MjExIDcuOTA2NjkgNy4zNjM5OCA3LjkyNDM2QzcuMzczNyA3LjkzMTU4IDcuMzgxIDcuOTM4ODEgNy4zODc0OCA3Ljk0NDQzQzcuNTQ4NzEgOC4xNDQzOCA3Ljc2MDE4IDguMjk4NTYgNy45MDc2MyA4LjM5MTcxQzcuOTQwODUgOC40MDg1NyA3Ljk5MTkgOC40MjQ2MyA4LjAyNDMgOC40MjQ2M0M4LjA4MDIxIDguNDI0NjMgOC4wOTcyMiA4LjQxNjYgOC4xMDIwOCA4LjQxMDk4TDguMTA2MTMgOC40MDY5Nkg4LjEzMjg3TDguMzAyMjEgOC41MDczNEM4LjM4NzI4IDguNDIzMDIgOC40NzM5NyA4LjM0MTkyIDguNTU3NDIgOC4yNjMyM0M4LjY0MDg3IDguMTg0NTMgOC43MzI0MyA4LjA5ODYxIDguODIwNzQgOC4wMTEwOEM5LjU3NTA0IDcuNDE2MDUgMTAuNTE3MyA3LjA0NDI2IDExLjU0NDcgNi45MzUwNUwxMS41NjA5IDYuNzcyODRIMTEuNTc4N0MxMS42MzM4IDYuNzQwNzIgMTEuNjQ5MiA2LjY4MDQ5IDExLjY2NTQgNi42MTYyNUMxMS42NjU0IDYuMzk1NDMgMTEuNjY1NCA2LjE2NzM3IDExLjYzMDUgNS45MDcyVjUuODg5NTNDMTEuNjMwNSA1Ljg3MzQ3IDExLjYyNjUgNS44NTE3OSAxMS42MjI0IDUuODMxNzFDMTEuNjE4NCA1LjgxMDAzIDExLjYxMzUgNS43ODY3NSAxMS42MTM1IDUuNzcwNjlDMTEuNjA1NCA1LjcyODkzIDExLjYwMDYgNS42ODc5OCAxMS41OTY1IDUuNjQ3ODNDMTEuNTkxNyA1LjYwNDQ2IDExLjU4NzYgNS41NjQzMSAxMS41Nzg3IDUuNTI4OThWNS41MjczN1Y1LjQwNTMyQzExLjU2MDEgNS4xODQ0OSAxMS43Mjk0IDQuOTc0OSAxMS45NCA0Ljk1ODA0QzEyLjA2MjQgNC45NDAzNyAxMi4xOTEyIDQuOTkwOTYgMTIuMzAxNCA1LjEwMDE3QzEyLjM4NCA1LjE4MjA4IDEyLjQyNzggNS4yODcyNyAxMi40Mjc4IDUuNDA0NTFWNS41MDgxQzEyLjQyNzggNS41Nzk1NyAxMi40MTY0IDUuNjU5ODcgMTIuMzkyMSA1Ljc1MzgyVjUuNzU2MjNDMTIuMzc1MSA1Ljc4ODM1IDEyLjM3NTEgNS44MzgxNCAxMi4zNzUxIDUuODcxODZWNS44OTExNEMxMi4zNDAzIDYuMTE1MTggMTIuMzQwMyA2LjMzOTIyIDEyLjM0MDMgNi41OTc3OEMxMi4zNTczIDYuNjY1MjQgMTIuMzczNSA2LjcxMjYyIDEyLjQzOTkgNi43NjI0TDEyLjQ0NTYgNi43NjY0MlY2LjgwNjU3TDEyLjQ2MTggNi45Njg3OEMxMi41OTQ3IDYuOTc5MjEgMTIuNzI3NiA3LjAwMTcgMTIuODY3NyA3LjAyNDk5QzEyLjk2NDEgNy4wNDEwNSAxMy4wNjMgNy4wNTc5MSAxMy4xNjkxIDcuMDcxNTZDMTQuMTM4OSA3LjI3NzkzIDE1LjA1MTIgNy43OTI2NiAxNS43MzgzIDguNTIyNkwxNS44NTUgOC40Mzk4OUgxNS44NzY4QzE1Ljg4NTggOC40Mzk4OSAxNS44OTMxIDguNDQzMSAxNS45MDIgOC40NDYzMUMxNS45MTU3IDguNDUxMTMgMTUuOTMyOCA4LjQ1NzU1IDE1Ljk2MzUgOC40NTc1NUMxNS45OTQzIDguNDU3NTUgMTYuMDQ2MiA4LjQ0MDY5IDE2LjA3NzggOC40MjU0M0MxNi4yODExIDguMjc4NDggMTYuNDY2NyA4LjEwNzQ0IDE2LjU5ODcgNy45NDM2M0MxNi42MTMzIDcuOTE2MzMgMTYuNjQ0MSA3Ljg5MTQzIDE2LjY2NzYgNy44NzIxNkMxNi42NzU3IDcuODY0OTMgMTYuNjgzIDcuODU5MzEgMTYuNjg3OSA3Ljg1NDQ5QzE2LjcyMjcgNy44MTk5NiAxNi43NDg2IDcuNzg5NDUgMTYuNzc0NiA3Ljc1OTc0QzE2LjgwMDUgNy43MzAwMyAxNi44MjcyIDcuNjk4NzEgMTYuODYyOSA3LjY2MzM4QzE2Ljg3NTggNy42NTA1MyAxNi44ODg4IDcuNjQ1NzEgMTYuOTA0MiA3LjY0MDA5QzE2LjkxMzEgNy42MzY4OCAxNi45MjI4IDcuNjMyODYgMTYuOTM0MiA3LjYyNzI0TDE2Ljk1MTIgNy42MTAzOEMxNy4wMzc5IDcuNTQxMzIgMTcuMTQ2NCA3LjUwMzU4IDE3LjI1NjYgNy41MDM1OEMxNy4zOTg0IDcuNTAzNTggMTcuNDk5NyA3LjU1MDk2IDE3LjU2NTMgNy42NDgxMkMxNy42OTE3IDcuODQ0ODYgMTcuNjU0NCA4LjA5NDU5IDE3LjQ3NTQgOC4yNTQzOUwxNy40NzEzIDguMjU3NkgxNy40NjY1QzE3LjQ2NjUgOC4yNTc2IDE3LjQ2MjQgOC4yNTc2IDE3LjQ2MjQgOC4yNjE2MlY4LjI2NzI0TDE3LjQ1ODQgOC4yNzEyNkMxNy40NTg0IDguMjcxMjYgMTcuNDIxMSA4LjMwNzM5IDE3LjM4MjIgOC4zMDk4QzE3LjM1NjMgOC4zMjI2NSAxNy4zMzEyIDguMzM3OTEgMTcuMzAzNiA4LjM1Mzk3QzE3LjI1ODMgOC4zODA0NyAxNy4yMTEzIDguNDA4NTcgMTcuMTU3IDguNDMwMjVDMTcuMTQ4OSA4LjQzNDI3IDE3LjEzOTIgOC40MzgyOCAxNy4xMjk0IDguNDQzMUMxNy4wOTg2IDguNDU2NzUgMTcuMDYzIDguNDcyODEgMTcuMDM4NyA4LjQ5NjlMMTcuMDM2MyA4LjQ5OTMxQzE2LjgzMDUgOC42MTgxNiAxNi42MTgyIDguNzQxMDIgMTYuNDQ0OCA4LjkxMjg2QzE2LjQxNzMgOC45NDAxNiAxNi4zODMyIDguOTk0NzcgMTYuMzc2NyA5LjA0Njk2TDE2LjM3OTIgOS4wNDQ1NVY5LjIwMTk0TDE2LjM1NDkgOS4xMDYzOUwxNi4yNTkzIDkuMjAxMTRDMTYuMjc1NSA5LjIzMjQ2IDE2LjI5MTcgOS4yNjI5NyAxNi4zMjI1IDkuMjkyNjhMMTYuMzI0MSA5LjI5NTA5QzE2Ljk4MzYgMTAuMzM2NiAxNy4yNDUzIDExLjU0NzUgMTcuMDYyMiAxMi43MDU1TDE3LjIzNTYgMTIuNzRWMTIuNzUxMkwxNy4yMzMxIDEyLjc0ODhaTTEzLjQzODEgMTMuNTU4M0wxNC4yMzYyIDE1LjQ0OTRDMTQuOTYzNyAxNC45NDc1IDE1LjUyNiAxNC4yMzI4IDE1LjgyMDkgMTMuNDM1NEwxMy43NTgyIDEzLjA5MTdDMTMuNTc1OSAxMy4wOTE3IDEzLjQzNzMgMTMuMjAwOSAxMy40MjExIDEzLjM1OTFDMTMuNDAxNyAxMy40MzQ2IDEzLjQwNzMgMTMuNDk4IDEzLjQzODEgMTMuNTU5MVYxMy41NTgzWk0xMy45MDggMTEuNzUyM0wxMy45MDk3IDExLjc1NTVDMTMuOTQwNCAxMS44MTY1IDEzLjk4MzQgMTEuODM0MiAxNC4wNzY2IDExLjg1MjdMMTYuMDg4MyAxMi40MzczQzE2LjEzNjkgMTEuNTU4OCAxNS45MjMgMTAuNjY5IDE1LjQ4NTUgOS45Mjc4NkwxMy45NDEzIDExLjI4NThDMTMuODcxNiAxMS4zNDY4IDEzLjgyNzggMTEuNDMxMSAxMy44MjIyIDExLjUxNzhDMTMuODE2NSAxMS42MDI5IDEzLjg0NjUgMTEuNjg0IDEzLjkwNzIgMTEuNzUxNUwxMy45MDggMTEuNzUyM1pNMTEuMzAwOCAxMC4yNjExQzExLjM0MjEgMTAuMjIwMiAxMS4zNjY0IDEwLjE3MiAxMS4zNjY0IDEwLjEzMUwxMS40ODc5IDguMDQ5NjNDMTAuNjA1NiA4LjEzNTU1IDkuODAyNzEgOC41MTI5NiA5LjE2MjY1IDkuMTQyNTJMMTAuODYyNSAxMC4zNDYyQzEwLjk5MjEgMTAuNDI2NSAxMS4xOTU1IDEwLjQxNzcgMTEuMzAwOCAxMC4yNjExWk0xMi42MzUyIDEwLjA4MDRDMTIuNjM1MiAxMC4yNjkxIDEyLjgwOTQgMTAuMzk2IDEyLjk3MTQgMTAuMzk2QzEzLjAyMDkgMTAuMzk2IDEzLjA1MjUgMTAuMzg3MiAxMy4wOTMgMTAuMzc1MUMxMy4xMDc2IDEwLjM3MTEgMTMuMTIyOSAxMC4zNjYzIDEzLjE0MDggMTAuMzYyM0wxNC44NTY4IDkuMTQyNTJDMTQuMzA4MyA4LjYyMDU2IDEzLjYyNjEgOC4yNTAzOCAxMi45MzQyIDguMTAwMjFMMTIuNTMxNSA4LjAxNjdMMTIuNjM1MiAxMC4wNzk2VjEwLjA4MDRaTTEyLjI3ODcgMTQuMDM4NUMxMi4xODU1IDEzLjkzMDkgMTIuMDE3OCAxMy44NjgyIDExLjg3NiAxMy45NTU4QzExLjgzNTUgMTMuOTc1OCAxMS44MDcyIDE0LjAwMTUgMTEuNzc0OCAxNC4wMzJDMTEuNzUzNyAxNC4wNTEzIDExLjczMjYgMTQuMDcxNCAxMS43MDUxIDE0LjA5MTVMMTAuNjk5NiAxNS44NzgyQzEwLjc3OSAxNS45MDk1IDEwLjg2NDkgMTUuOTI3OSAxMC45NTU2IDE1Ljk0NjRDMTAuOTk4NiAxNS45NTUyIDExLjA0MjMgMTUuOTY0OSAxMS4wODYxIDE1Ljk3NTNDMTEuMzg1IDE2LjA0NTIgMTEuNjgxNiAxNi4wNzg5IDExLjk5MTkgMTYuMDc4OUMxMi40ODYxIDE2LjA3ODkgMTIuOTczOSAxNS45Njk3IDEzLjMwMTIgMTUuODc1OEwxMi4yNzg3IDE0LjAzNzdWMTQuMDM4NVpNMTEuNDI2NCAxMi40Nzk4TDExLjk3NDkgMTIuNzUxMkwxMi41MjI2IDEyLjQ3OThMMTIuNjU5NSAxMS44ODU2TDEyLjI2NTcgMTEuMzkzNEgxMS42NDkyTDExLjI1NTQgMTEuODg1NkwxMS40MjY0IDEyLjQ3OThaTTEwLjQxNTIgMTMuMDkwOUMxMC40MDMxIDEzLjA4NzcgMTAuMzkxNyAxMy4wODUzIDEwLjM4MDQgMTMuMDgyMUMxMC4zMjc3IDEzLjA2ODQgMTAuMjgyNCAxMy4wNTY0IDEwLjIyODEgMTMuMDU2NEw4LjE0NTgzIDEzLjQwMDFDOC4yNzA2MSAxMy43NDcgOC4zOTIxNCAxMy45ODc5IDguNTQwNDEgMTQuMTc4MkM4Ljg1MTUzIDE0LjY3NjkgOS4yODA5NCAxNS4xMDMzIDkuNzgxNjUgMTUuNDE0TDEwLjU5NjcgMTMuNDczMUMxMC42MzE2IDEzLjMwMjEgMTAuNTYwMyAxMy4xNTQ0IDEwLjQxNDQgMTMuMDkwMUwxMC40MTUyIDEzLjA5MDlaTTcuOTMxMTMgMTIuNDM3M0w5LjkwOTY2IDExLjg4NzJDOS45OTMxMSAxMS44NzE5IDEwLjA2MzYgMTEuODI1NCAxMC4xMDgyIDExLjc1NTVDMTAuMTU2OCAxMS42NzkyIDEwLjE2OTcgMTEuNTgxMyAxMC4xNDM4IDExLjQ4ODFDMTAuMTI3NiAxMS40MjMxIDEwLjExMjIgMTEuMzkwOSAxMC4wNjA0IDExLjM1NjRMOC40OTgyNyA5Ljk2MzJDOC4yOTI0OCAxMC4yODA0IDguMTMxMjUgMTAuNjc3MSA4LjAxOTQ0IDExLjE0MkM3LjkyMzg0IDExLjUzNTUgNy44OTU0OCAxMS45NTk1IDcuOTMxMTMgMTIuNDM4OVYxMi40MzczWiIvPgo8L21hc2s+CjxwYXRoIGQ9Ik0xNy4yMzMxIDEyLjc0ODhDMTcuMjMzMSAxMi43NDg4IDE3LjIzMzEgMTIuNzUyOCAxNy4yMzcyIDEyLjc1MjhIMTcuMjQ3N0wxNy4yNTAxIDEyLjc2MzNDMTcuMjYzOSAxMi44MTc5IDE3LjMxMzMgMTIuODQ5MiAxNy4zNjExIDEyLjg3ODlDMTcuMzY4NCAxMi44ODM3IDE3LjM3NTcgMTIuODg3OCAxNy4zODIyIDEyLjg5MjZDMTcuNTk0NSAxMi45NTY4IDE3LjgxNDEgMTIuOTk0NiAxOC4wOTM2IDEzLjAxM0MxOC4xMjg0IDEzLjAxMyAxOC4xODExIDEzLjAxMyAxOC4yMTkyIDEzLjAzMDdDMTguMjY1MyAxMy4wMzA3IDE4LjMwOTkgMTMuMDM1NSAxOC4zNTM3IDEzLjA0MDNDMTguMzkyNSAxMy4wNDQzIDE4LjQyOSAxMy4wNDg0IDE4LjQ2MTQgMTMuMDQ4NEMxOC40NzAzIDEzLjA0ODQgMTguNDc3NiAxMy4wNTA4IDE4LjQ4NjUgMTMuMDU0OEMxOC41MDAzIDEzLjA1OTYgMTguNTE3MyAxMy4wNjYgMTguNTQ4MSAxMy4wNjZDMTguNTY5MiAxMy4wNjYgMTguNTczMiAxMy4wNjg0IDE4LjU4OTQgMTMuMDg0NUMxOC43MDQ1IDEzLjEwMyAxOC44MDI1IDEzLjE2NCAxOC44NjY1IDEzLjI1NjNDMTguOTMyMSAxMy4zNTAzIDE4Ljk1NCAxMy40NjY3IDE4LjkyODEgMTMuNTg0OEMxOC44OTMzIDEzLjc3NTEgMTguNzAyOSAxMy45MDkyIDE4LjQ5NTQgMTMuODg5OUMxOC40NjA2IDEzLjg4OTkgMTguNDI0MSAxMy44ODk5IDE4LjM4NzcgMTMuODcyMkMxOC4zNjc0IDEzLjg3MjIgMTguMzYwOSAxMy44NjY2IDE4LjM2MDEgMTMuODQ3NEMxOC4zNDk2IDEzLjg0NjUgMTguMzI1MyAxMy44NDk4IDE4LjMxMjMgMTMuODUyMkMxOC4zMDEgMTMuODUzOCAxOC4yOTEzIDEzLjg1NTQgMTguMjgzMiAxMy44NTU0QzE4LjIyNDggMTMuODQ0MSAxOC4xNjY1IDEzLjgxNjggMTguMTE5NSAxMy43OTZDMTguMDk0NCAxMy43ODQ3IDE4LjA3MTcgMTMuNzc0MyAxOC4wNTIzIDEzLjc2NzlDMTguMDE5IDEzLjc1MSAxNy45NjggMTMuNzM0OSAxNy45MzU2IDEzLjczNDlIMTcuOTEyOUMxNy42Nzc5IDEzLjY0NDIgMTcuNDY0IDEzLjU5MzYgMTcuMjE4NiAxMy41NDQ2SDE3LjIwMDdDMTcuMTMwMiAxMy41NDQ2IDE3LjA4MjQgMTMuNTYzOSAxNy4wMzU0IDEzLjYwOTdMMTcuMDMxNCAxMy42MTM3SDE3LjAyNTdDMTcuMDI1NyAxMy42MTM3IDE3LjAyMTcgMTMuNjEzNyAxNy4wMjE3IDEzLjYxNzdWMTMuNjMyMUwxNi44MjU2IDEzLjYxNDVDMTYuNTA1NiAxNC41NzczIDE1LjkxMjUgMTUuNDE0OCAxNS4xMTA0IDE2LjAzNzJDMTUuMDYwMiAxNi4wNzMzIDE1LjAxMTUgMTYuMTEwMiAxNC45NjQ2IDE2LjE0NTZDMTQuODM0OSAxNi4yNDM1IDE0LjcxMjYgMTYuMzM2NyAxNC41NjI3IDE2LjQxMjJMMTQuNjYwNyAxNi41NDE0VjE2LjU0NjNDMTQuNjYwNyAxNi41NjM5IDE0LjY0OTQgMTYuNTcyOCAxNC42Mzg4IDE2LjU3NTJDMTQuNjExMyAxNi42MzM4IDE0LjYwNzIgMTYuNjk0OCAxNC42MjUxIDE2Ljc2NjNDMTQuNjk4OCAxNi45NDEzIDE0LjgwNDEgMTcuMTM0MSAxNC45NTY0IDE3LjM3MUwxNC45NTg5IDE3LjM3NDJWMTcuMzkyNkMxNC45NzU5IDE3LjQyNTYgMTQuOTkyMSAxNy40NTY5IDE1LjA0MjMgMTcuNDkwNkMxNS4wNzggMTcuNTI1OSAxNS4xMjkgMTcuNjEwMyAxNS4xODMzIDE3LjY5OTRDMTUuMTk1NSAxNy43MTE0IDE1LjIwMDMgMTcuNzIzNSAxNS4yMDYgMTcuNzM4N0MxNS4yMDkyIDE3Ljc0NzYgMTUuMjEzMyAxNy43NTggMTUuMjE5OCAxNy43NzA5TDE1LjIyMTQgMTcuNzc2NUMxNS4yMjE0IDE3Ljc4MDUgMTUuMjIzOCAxNy43ODA1IDE1LjIyNTQgMTcuNzgwNUgxNS4yMzM1TDE1LjIzNzYgMTcuNzg3N0MxNS4zNDI5IDE3Ljk5NjUgMTUuMjYzNSAxOC4yNDc4IDE1LjA1NjkgMTguMzYwM0MxNS4wMjA1IDE4LjM3ODcgMTQuOTQ3NSAxOC4zOTY0IDE0LjkxMTEgMTguMzk2NEMxNC43NDgyIDE4LjM5NjQgMTQuNTk3NSAxOC4zMDU3IDE0LjQ5NzkgMTguMTQ3NUwxNC40OTYzIDE4LjE0NDNWMTguMTQxQzE0LjQ5NjMgMTguMTM3IDE0LjQ5MzggMTguMTM3IDE0LjQ5MjIgMTguMTM3SDE0LjQ3ODRWMTguMTIzNEMxNC40Nzg0IDE4LjExNjEgMTQuNDcyOCAxOC4xMDczIDE0LjQ2NDcgMTguMDk0NUMxNC40NTkgMTguMDg0OCAxNC40NTE3IDE4LjA3MzYgMTQuNDQ1MiAxOC4wNTk5VjE4LjA1NjdDMTQuNDM1NSAxOC4wMTUgMTQuNDE5MyAxNy45ODIgMTQuNDAxNSAxNy45NDc1QzE0LjM4MzYgMTcuOTEzIDE0LjM2NTggMTcuODc2OSAxNC4zNTY5IDE3LjgzMjdMMTQuMzIyMSAxNy43MTE0QzE0LjI1MjQgMTcuNDg3NCAxNC4xNDYyIDE3LjI3NjIgMTQuMDQzMyAxNy4wNzIyQzE0LjAxNTggMTcuMDE2OCAxMy45NTk5IDE2Ljk3OTEgMTMuODc4OSAxNi45NTgyQzEzLjg1NjIgMTYuOTU4MiAxMy44NTA1IDE2Ljk1MTggMTMuODQ5NyAxNi45MzA5TDEzLjc2ODcgMTYuNzcxMUMxMy4xODYxIDE2Ljk5MDMgMTIuNTkzMSAxNy4wOTcxIDExLjk1NzEgMTcuMDk3MUMxMS41MzAxIDE3LjA5NzEgMTEuMTY3OSAxNy4wNTMgMTAuODE4NyAxNi45NTgyQzEwLjYzMDcgMTYuOTI5MyAxMC40NDYgMTYuODY2NyAxMC4yNjcgMTYuODA1NkMxMC4yMzEzIDE2Ljc5MzYgMTAuMTk2NSAxNi43ODE1IDEwLjE2MjQgMTYuNzcwM0wxMC4wNzY2IDE2LjkwNkgxMC4wNjUyVjE2LjkyMDVMMTAuMDU0NyAxNi45MjI5QzkuOTg5MDYgMTYuOTM4OSA5LjkzOTY0IDE2Ljk4NzkgOS44ODc3OCAxNy4wMzkzQzkuNzg1NyAxNy4yNDE3IDkuNjc5NTYgMTcuNDUxMyA5LjYxMDY5IDE3LjY3NDVWMTcuNjg5N0w5LjU3NTg1IDE3LjgxNDJDOS41NTgwMyAxNy45MDA5IDkuNTQwMiAxNy45OTE3IDkuNDg1MTEgMTguMDQ2M0M5LjQ3NjIgMTguMDU1MSA5LjQ3Mjk2IDE4LjA2NCA5LjQ2NzI5IDE4LjA3NzZDOS40NjQwNCAxOC4wODY0IDkuNDU5OTkgMTguMDk2OSA5LjQ1MzUxIDE4LjEwOTdDOS40NTE4OSAxOC4xMjAyIDkuNDQ1NDEgMTguMTMzIDkuNDMwODMgMTguMTM2MkM5LjMzMTE3IDE4LjI5MTIgOS4xODIwOSAxOC4zNzk1IDkuMDIwODYgMTguMzc5NUM4Ljk2NzM5IDE4LjM3OTUgOC45MzQxNyAxOC4zNjk5IDguODkyMDQgMTguMzU3OUM4Ljg3NzQ1IDE4LjM1MzggOC44NjEyNSAxOC4zNDkgOC44NDA5OSAxOC4zNDQyQzguNzU3NTQgMTguMzExMyA4LjY1OTUxIDE4LjIyMzggOC42NDAwNiAxOC4xMDg5QzguNjIwNjIgMTcuOTkwOSA4LjYyNTQ4IDE3Ljg4NzMgOC42NTcwOCAxNy43OTI1QzguNjU3ODkgMTcuNzc4MSA4LjY2NjggMTcuNzcwMSA4LjY3NTcxIDE3Ljc2NjhDOC42NzgxNCAxNy43NTY0IDguNjg0NjIgMTcuNzQ2OCA4LjY5MTkxIDE3LjczNDdDOC42OTc1OSAxNy43MjU5IDguNzA0MDcgMTcuNzE1NCA4LjcwOTc0IDE3LjcwMzRDOC43MzcyOSAxNy42MzUxIDguNzc0NTYgMTcuNTg4NiA4LjgxNTA3IDE3LjUzODhDOC44MjcyMiAxNy41MjM1IDguODM5MzcgMTcuNTA4MyA4Ljg1MDcyIDE3LjQ5NDZDOC44Njc3MyAxNy40NjAxIDguODg1NTYgMTcuNDI0OCA4LjkzNjYgMTcuMzg5NFYxNy4zNTczTDguOTM5MDMgMTcuMzU0MUM5LjA2MjE4IDE3LjE4NzEgOS4xNjY3IDE2Ljk5NTEgOS4yNjg3OCAxNi43NTE4QzkuMjg4MjMgMTYuNjc2NCA5LjI4MjU2IDE2LjYxMjkgOS4yNTI1OCAxNi41NTI3TDkuMjUwOTYgMTYuNTUwM1YxNi41NDcxQzkuMjUwOTYgMTYuNTQ3MSA5LjI1MDk2IDE2LjU0MzEgOS4yNDY5MSAxNi41NDMxSDkuMjI3NDZMOS4zMDAzOCAxNi4zNjI0QzguMjE0NyAxNS43MDYzIDcuNDE2NjUgMTQuNzA3NCA3LjA1MjA1IDEzLjU0N0w2Ljg4Njc3IDEzLjU2MzFDNi44NjczMiAxMy41NjMxIDYuODU5MjIgMTMuNTUwMiA2Ljg1Njc5IDEzLjUzOUM2LjgyMjc2IDEzLjUwNzcgNi43NTc5NSAxMy40NzY0IDYuNjk0NzUgMTMuNDc2NEg2LjY3OTM2QzYuNDY3MDggMTMuNTA4NSA2LjI0NDI3IDEzLjU3MjcgNi4wMTgyMyAxMy42NjU5SDUuOTk4NzhDNS45NjQ3NSAxMy42ODM1IDUuOTEyOSAxMy43MDA0IDUuODc1NjMgMTMuNzAxMkM1Ljg0MjQxIDEzLjcxNDkgNS44MTMyNCAxMy43MzA5IDUuNzg1NyAxMy43NDdDNS43NDI3NiAxMy43NzExIDUuNzAyMjUgMTMuNzk0NCA1LjY0NTUzIDEzLjgwNTZDNS42NDE0OCAxMy44MDU2IDUuNjM1ODEgMTMuODA3MiA1LjYyOTMzIDEzLjgxMDRDNS42MTU1NSAxMy44MTUyIDUuNTkzNjggMTMuODIzMyA1LjU1ODAzIDEzLjgyMzNDNS41NDk5MyAxMy44MjMzIDUuNTQxNTUgMTMuODI3OCA1LjUzMjkxIDEzLjgzNjlMNS41Mjk2NyAxMy44MzkzQzUuNDkxNTkgMTMuODU3OCA1LjQ1NTEzIDEzLjg1NzggNS40MTg2NyAxMy44NTc4QzUuMjI3NDYgMTMuODU3OCA1LjA2MjE4IDEzLjc0MTQgNC45ODY4MyAxMy41NTUxVjEzLjU1MDJDNC45ODYwMiAxMy4zMjQ2IDUuMTc4MDQgMTMuMTU1MiA1LjM2NDM5IDEzLjEyMTRINS4zNjY4MkM1LjM3MzMgMTMuMTIxNCA1LjM4NTQ1IDEzLjEyMTQgNS4zODg2OSAxMy4xMTc0QzUuMzg4NjkgMTMuMDg2OSA1LjQyODM5IDEzLjA4NjkgNS40ODY3MyAxMy4wODY5QzUuNTc1MDQgMTMuMDY5MiA1LjY2MzM1IDEzLjA2OTIgNS43MzM4NCAxMy4wNjkyQzUuNzY3MDYgMTMuMDY5MiA1LjgxODExIDEzLjA2OTIgNS44NTA1MSAxMy4wNTMyTDUuODUyOTQgMTMuMDUxNkg1Ljg3MjM5QzYuMDU5NTUgMTMuMDM3MSA2LjI5MzcgMTIuOTk3OCA2LjU4Njk5IDEyLjkzMDNDNi42NDkzOCAxMi45MTUxIDYuNjk5NjEgMTIuODUzMiA2LjcxNzQ0IDEyLjgwMDJMNi43MjIzIDEyLjgwMThWMTIuNzkxNEw2Ljg5MDAxIDEyLjc1OTNDNi44MTMwNCAxMi4yMTMyIDYuODQzMDIgMTEuNjAzNyA2Ljk3OTEzIDEwLjk0NzdDNy4xMTAzOSAxMC4zNzkyIDcuMzU1ODggOS44MDk4MiA3LjcwOTEzIDkuMjU0MTRMNy41OTAwMyA5LjEzNjFWOS4xMTM2MUM3LjU5MDAzIDkuMDM2NTIgNy41NjgxNiA4Ljk3NTQ5IDcuNTI0NDEgOC45MzI5NEM3LjMzOTY4IDguNzY2NzEgNy4xNTQxNCA4LjY0NzA2IDYuOTMyOTUgOC41MTkzOUM2LjkyNDg1IDguNTE1MzcgNi45MTU5NCA4LjUxMTM2IDYuOTA2MjIgOC41MDczNEM2Ljg3NTQzIDguNDkzNjkgNi44MzczNSA4LjQ3NjgzIDYuODA4OTkgOC40NDk1MkM2Ljc2NTI0IDguNDMxODYgNi43Mjk1OSA4LjQxMDE4IDYuNjk1NTYgOC4zODg1QzYuNjU5OTEgOC4zNjY4MSA2LjYyNjY5IDguMzQ1OTQgNi41ODM3NSA4LjMyOTA3TDYuNTc4ODkgOC4zMjU4NkM2LjU2OTk4IDguMzE3MDMgNi41NjEwNyA4LjMxMzgyIDYuNTQ3MjkgOC4zMDgxOUM2LjUzODM4IDguMzA0OTggNi41MjcwNCA4LjMwMDE2IDYuNTEyNDUgOC4yOTM3NEw2LjUwOTIxIDguMjkxMzNDNi40OTMwMSA4LjI3NTI3IDYuNDk2MjUgOC4yNjQwMyA2LjUwMjczIDguMjU0MzlDNi41MDI3MyA4LjI1NDM5IDYuNTAyNzMgOC4yNTI3OSA2LjUwMzU0IDguMjUyNzlDNi40MTE5OSA4LjE4MzczIDYuMzUyODQgOC4wODU3NiA2LjMzNzQ1IDcuOTc0MTRDNi4zMjEyNCA3Ljg2MDkyIDYuMzUwNDEgNy43NDYwOSA2LjQyMDkgNy42NDk3M0M2LjQ5MDU4IDcuNTYzOCA2LjYxMzczIDcuNTA1OTkgNi43Mjg3OCA3LjUwNTk5QzYuODQzODMgNy41MDU5OSA2Ljk0NzU0IDcuNTQzNzMgNy4wMzU4NSA3LjYxMzU5TDcuMDUzNjcgNy42MzEyNkM3LjA3MDY5IDcuNjQ4MTIgNy4wODQ0NiA3LjY2MTc3IDcuMTE0NDQgNy42NjE3N0g3LjEyMDExTDcuMTI0MTYgNy42NjU3OUM3LjE5MzAzIDcuNzM0MDQgNy4yNDczMSA3Ljc4Nzg0IDcuMzAxNiA3Ljg2MDEyQzcuMzEyOTQgNy44ODI2IDcuMzQyMTEgNy45MDY2OSA3LjM2Mzk4IDcuOTI0MzZDNy4zNzM3IDcuOTMxNTggNy4zODEgNy45Mzg4MSA3LjM4NzQ4IDcuOTQ0NDNDNy41NDg3MSA4LjE0NDM4IDcuNzYwMTggOC4yOTg1NiA3LjkwNzYzIDguMzkxNzFDNy45NDA4NSA4LjQwODU3IDcuOTkxOSA4LjQyNDYzIDguMDI0MyA4LjQyNDYzQzguMDgwMjEgOC40MjQ2MyA4LjA5NzIyIDguNDE2NiA4LjEwMjA4IDguNDEwOThMOC4xMDYxMyA4LjQwNjk2SDguMTMyODdMOC4zMDIyMSA4LjUwNzM0QzguMzg3MjggOC40MjMwMiA4LjQ3Mzk3IDguMzQxOTIgOC41NTc0MiA4LjI2MzIzQzguNjQwODcgOC4xODQ1MyA4LjczMjQzIDguMDk4NjEgOC44MjA3NCA4LjAxMTA4QzkuNTc1MDQgNy40MTYwNSAxMC41MTczIDcuMDQ0MjYgMTEuNTQ0NyA2LjkzNTA1TDExLjU2MDkgNi43NzI4NEgxMS41Nzg3QzExLjYzMzggNi43NDA3MiAxMS42NDkyIDYuNjgwNDkgMTEuNjY1NCA2LjYxNjI1QzExLjY2NTQgNi4zOTU0MyAxMS42NjU0IDYuMTY3MzcgMTEuNjMwNSA1LjkwNzJWNS44ODk1M0MxMS42MzA1IDUuODczNDcgMTEuNjI2NSA1Ljg1MTc5IDExLjYyMjQgNS44MzE3MUMxMS42MTg0IDUuODEwMDMgMTEuNjEzNSA1Ljc4Njc1IDExLjYxMzUgNS43NzA2OUMxMS42MDU0IDUuNzI4OTMgMTEuNjAwNiA1LjY4Nzk4IDExLjU5NjUgNS42NDc4M0MxMS41OTE3IDUuNjA0NDYgMTEuNTg3NiA1LjU2NDMxIDExLjU3ODcgNS41Mjg5OFY1LjUyNzM3VjUuNDA1MzJDMTEuNTYwMSA1LjE4NDQ5IDExLjcyOTQgNC45NzQ5IDExLjk0IDQuOTU4MDRDMTIuMDYyNCA0Ljk0MDM3IDEyLjE5MTIgNC45OTA5NiAxMi4zMDE0IDUuMTAwMTdDMTIuMzg0IDUuMTgyMDggMTIuNDI3OCA1LjI4NzI3IDEyLjQyNzggNS40MDQ1MVY1LjUwODFDMTIuNDI3OCA1LjU3OTU3IDEyLjQxNjQgNS42NTk4NyAxMi4zOTIxIDUuNzUzODJWNS43NTYyM0MxMi4zNzUxIDUuNzg4MzUgMTIuMzc1MSA1LjgzODE0IDEyLjM3NTEgNS44NzE4NlY1Ljg5MTE0QzEyLjM0MDMgNi4xMTUxOCAxMi4zNDAzIDYuMzM5MjIgMTIuMzQwMyA2LjU5Nzc4QzEyLjM1NzMgNi42NjUyNCAxMi4zNzM1IDYuNzEyNjIgMTIuNDM5OSA2Ljc2MjRMMTIuNDQ1NiA2Ljc2NjQyVjYuODA2NTdMMTIuNDYxOCA2Ljk2ODc4QzEyLjU5NDcgNi45NzkyMSAxMi43Mjc2IDcuMDAxNyAxMi44Njc3IDcuMDI0OTlDMTIuOTY0MSA3LjA0MTA1IDEzLjA2MyA3LjA1NzkxIDEzLjE2OTEgNy4wNzE1NkMxNC4xMzg5IDcuMjc3OTMgMTUuMDUxMiA3Ljc5MjY2IDE1LjczODMgOC41MjI2TDE1Ljg1NSA4LjQzOTg5SDE1Ljg3NjhDMTUuODg1OCA4LjQzOTg5IDE1Ljg5MzEgOC40NDMxIDE1LjkwMiA4LjQ0NjMxQzE1LjkxNTcgOC40NTExMyAxNS45MzI4IDguNDU3NTUgMTUuOTYzNSA4LjQ1NzU1QzE1Ljk5NDMgOC40NTc1NSAxNi4wNDYyIDguNDQwNjkgMTYuMDc3OCA4LjQyNTQzQzE2LjI4MTEgOC4yNzg0OCAxNi40NjY3IDguMTA3NDQgMTYuNTk4NyA3Ljk0MzYzQzE2LjYxMzMgNy45MTYzMyAxNi42NDQxIDcuODkxNDMgMTYuNjY3NiA3Ljg3MjE2QzE2LjY3NTcgNy44NjQ5MyAxNi42ODMgNy44NTkzMSAxNi42ODc5IDcuODU0NDlDMTYuNzIyNyA3LjgxOTk2IDE2Ljc0ODYgNy43ODk0NSAxNi43NzQ2IDcuNzU5NzRDMTYuODAwNSA3LjczMDAzIDE2LjgyNzIgNy42OTg3MSAxNi44NjI5IDcuNjYzMzhDMTYuODc1OCA3LjY1MDUzIDE2Ljg4ODggNy42NDU3MSAxNi45MDQyIDcuNjQwMDlDMTYuOTEzMSA3LjYzNjg4IDE2LjkyMjggNy42MzI4NiAxNi45MzQyIDcuNjI3MjRMMTYuOTUxMiA3LjYxMDM4QzE3LjAzNzkgNy41NDEzMiAxNy4xNDY0IDcuNTAzNTggMTcuMjU2NiA3LjUwMzU4QzE3LjM5ODQgNy41MDM1OCAxNy40OTk3IDcuNTUwOTYgMTcuNTY1MyA3LjY0ODEyQzE3LjY5MTcgNy44NDQ4NiAxNy42NTQ0IDguMDk0NTkgMTcuNDc1NCA4LjI1NDM5TDE3LjQ3MTMgOC4yNTc2SDE3LjQ2NjVDMTcuNDY2NSA4LjI1NzYgMTcuNDYyNCA4LjI1NzYgMTcuNDYyNCA4LjI2MTYyVjguMjY3MjRMMTcuNDU4NCA4LjI3MTI2QzE3LjQ1ODQgOC4yNzEyNiAxNy40MjExIDguMzA3MzkgMTcuMzgyMiA4LjMwOThDMTcuMzU2MyA4LjMyMjY1IDE3LjMzMTIgOC4zMzc5MSAxNy4zMDM2IDguMzUzOTdDMTcuMjU4MyA4LjM4MDQ3IDE3LjIxMTMgOC40MDg1NyAxNy4xNTcgOC40MzAyNUMxNy4xNDg5IDguNDM0MjcgMTcuMTM5MiA4LjQzODI4IDE3LjEyOTQgOC40NDMxQzE3LjA5ODYgOC40NTY3NSAxNy4wNjMgOC40NzI4MSAxNy4wMzg3IDguNDk2OUwxNy4wMzYzIDguNDk5MzFDMTYuODMwNSA4LjYxODE2IDE2LjYxODIgOC43NDEwMiAxNi40NDQ4IDguOTEyODZDMTYuNDE3MyA4Ljk0MDE2IDE2LjM4MzIgOC45OTQ3NyAxNi4zNzY3IDkuMDQ2OTZMMTYuMzc5MiA5LjA0NDU1VjkuMjAxOTRMMTYuMzU0OSA5LjEwNjM5TDE2LjI1OTMgOS4yMDExNEMxNi4yNzU1IDkuMjMyNDYgMTYuMjkxNyA5LjI2Mjk3IDE2LjMyMjUgOS4yOTI2OEwxNi4zMjQxIDkuMjk1MDlDMTYuOTgzNiAxMC4zMzY2IDE3LjI0NTMgMTEuNTQ3NSAxNy4wNjIyIDEyLjcwNTVMMTcuMjM1NiAxMi43NFYxMi43NTEyTDE3LjIzMzEgMTIuNzQ4OFpNMTMuNDM4MSAxMy41NTgzTDE0LjIzNjIgMTUuNDQ5NEMxNC45NjM3IDE0Ljk0NzUgMTUuNTI2IDE0LjIzMjggMTUuODIwOSAxMy40MzU0TDEzLjc1ODIgMTMuMDkxN0MxMy41NzU5IDEzLjA5MTcgMTMuNDM3MyAxMy4yMDA5IDEzLjQyMTEgMTMuMzU5MUMxMy40MDE3IDEzLjQzNDYgMTMuNDA3MyAxMy40OTggMTMuNDM4MSAxMy41NTkxVjEzLjU1ODNaTTEzLjkwOCAxMS43NTIzTDEzLjkwOTcgMTEuNzU1NUMxMy45NDA0IDExLjgxNjUgMTMuOTgzNCAxMS44MzQyIDE0LjA3NjYgMTEuODUyN0wxNi4wODgzIDEyLjQzNzNDMTYuMTM2OSAxMS41NTg4IDE1LjkyMyAxMC42NjkgMTUuNDg1NSA5LjkyNzg2TDEzLjk0MTMgMTEuMjg1OEMxMy44NzE2IDExLjM0NjggMTMuODI3OCAxMS40MzExIDEzLjgyMjIgMTEuNTE3OEMxMy44MTY1IDExLjYwMjkgMTMuODQ2NSAxMS42ODQgMTMuOTA3MiAxMS43NTE1TDEzLjkwOCAxMS43NTIzWk0xMS4zMDA4IDEwLjI2MTFDMTEuMzQyMSAxMC4yMjAyIDExLjM2NjQgMTAuMTcyIDExLjM2NjQgMTAuMTMxTDExLjQ4NzkgOC4wNDk2M0MxMC42MDU2IDguMTM1NTUgOS44MDI3MSA4LjUxMjk2IDkuMTYyNjUgOS4xNDI1MkwxMC44NjI1IDEwLjM0NjJDMTAuOTkyMSAxMC40MjY1IDExLjE5NTUgMTAuNDE3NyAxMS4zMDA4IDEwLjI2MTFaTTEyLjYzNTIgMTAuMDgwNEMxMi42MzUyIDEwLjI2OTEgMTIuODA5NCAxMC4zOTYgMTIuOTcxNCAxMC4zOTZDMTMuMDIwOSAxMC4zOTYgMTMuMDUyNSAxMC4zODcyIDEzLjA5MyAxMC4zNzUxQzEzLjEwNzYgMTAuMzcxMSAxMy4xMjI5IDEwLjM2NjMgMTMuMTQwOCAxMC4zNjIzTDE0Ljg1NjggOS4xNDI1MkMxNC4zMDgzIDguNjIwNTYgMTMuNjI2MSA4LjI1MDM4IDEyLjkzNDIgOC4xMDAyMUwxMi41MzE1IDguMDE2N0wxMi42MzUyIDEwLjA3OTZWMTAuMDgwNFpNMTIuMjc4NyAxNC4wMzg1QzEyLjE4NTUgMTMuOTMwOSAxMi4wMTc4IDEzLjg2ODIgMTEuODc2IDEzLjk1NThDMTEuODM1NSAxMy45NzU4IDExLjgwNzIgMTQuMDAxNSAxMS43NzQ4IDE0LjAzMkMxMS43NTM3IDE0LjA1MTMgMTEuNzMyNiAxNC4wNzE0IDExLjcwNTEgMTQuMDkxNUwxMC42OTk2IDE1Ljg3ODJDMTAuNzc5IDE1LjkwOTUgMTAuODY0OSAxNS45Mjc5IDEwLjk1NTYgMTUuOTQ2NEMxMC45OTg2IDE1Ljk1NTIgMTEuMDQyMyAxNS45NjQ5IDExLjA4NjEgMTUuOTc1M0MxMS4zODUgMTYuMDQ1MiAxMS42ODE2IDE2LjA3ODkgMTEuOTkxOSAxNi4wNzg5QzEyLjQ4NjEgMTYuMDc4OSAxMi45NzM5IDE1Ljk2OTcgMTMuMzAxMiAxNS44NzU4TDEyLjI3ODcgMTQuMDM3N1YxNC4wMzg1Wk0xMS40MjY0IDEyLjQ3OThMMTEuOTc0OSAxMi43NTEyTDEyLjUyMjYgMTIuNDc5OEwxMi42NTk1IDExLjg4NTZMMTIuMjY1NyAxMS4zOTM0SDExLjY0OTJMMTEuMjU1NCAxMS44ODU2TDExLjQyNjQgMTIuNDc5OFpNMTAuNDE1MiAxMy4wOTA5QzEwLjQwMzEgMTMuMDg3NyAxMC4zOTE3IDEzLjA4NTMgMTAuMzgwNCAxMy4wODIxQzEwLjMyNzcgMTMuMDY4NCAxMC4yODI0IDEzLjA1NjQgMTAuMjI4MSAxMy4wNTY0TDguMTQ1ODMgMTMuNDAwMUM4LjI3MDYxIDEzLjc0NyA4LjM5MjE0IDEzLjk4NzkgOC41NDA0MSAxNC4xNzgyQzguODUxNTMgMTQuNjc2OSA5LjI4MDk0IDE1LjEwMzMgOS43ODE2NSAxNS40MTRMMTAuNTk2NyAxMy40NzMxQzEwLjYzMTYgMTMuMzAyMSAxMC41NjAzIDEzLjE1NDQgMTAuNDE0NCAxMy4wOTAxTDEwLjQxNTIgMTMuMDkwOVpNNy45MzExMyAxMi40MzczTDkuOTA5NjYgMTEuODg3MkM5Ljk5MzExIDExLjg3MTkgMTAuMDYzNiAxMS44MjU0IDEwLjEwODIgMTEuNzU1NUMxMC4xNTY4IDExLjY3OTIgMTAuMTY5NyAxMS41ODEzIDEwLjE0MzggMTEuNDg4MUMxMC4xMjc2IDExLjQyMzEgMTAuMTEyMiAxMS4zOTA5IDEwLjA2MDQgMTEuMzU2NEw4LjQ5ODI3IDkuOTYzMkM4LjI5MjQ4IDEwLjI4MDQgOC4xMzEyNSAxMC42NzcxIDguMDE5NDQgMTEuMTQyQzcuOTIzODQgMTEuNTM1NSA3Ljg5NTQ4IDExLjk1OTUgNy45MzExMyAxMi40Mzg5VjEyLjQzNzNaIiBmaWxsPSIjMDA4NkZGIiBzdHJva2U9IiMwMDg2RkYiIHN0cm9rZS13aWR0aD0iMiIgbWFzaz0idXJsKCNwYXRoLTEtaW5zaWRlLTFfMTA2MF8zMDk5KSIvPgo8cGF0aCBkPSJNNC41NjMwNSAyLjQ5OTg3SDE4LjgyMzVDMTkuMDE1NiAyLjQ5OTg3IDE5LjIwODQgMi40OTkwNyAxOS40MDEyIDIuNDk5ODdDMTkuNDA5MyAyLjQ5OTg3IDE5LjQxODIgMi40OTk4NyAxOS40MjYzIDIuNDk5ODdDMTkuNzMxIDIuNDk5ODcgMTkuOTkwMiAyLjc1NjAzIDE5Ljk5MDIgMy4wNTg3NlY1LjM4NDI4QzE5Ljk5MDIgNS42NzY1NyAxOS43MzEgNS45NTYwMiAxOS40MjcxIDUuOTQyMzdDMTkuMTIxNyA1LjkyODcyIDE4Ljg2NCA1LjY5NjY1IDE4Ljg2NCA1LjM4NDI4VjMuNjE3NjZINS4xNjc0N0M1LjE1NDUgMy42MTc2NiA1LjE0MDczIDMuNjE3NjYgNS4xMjc3NyAzLjYxNzY2VjUuMjU1OEM1LjEyNzc3IDUuNTQ4MDkgNC44Njg1IDUuODI3NTQgNC41NjQ2NyA1LjgxMzg5QzQuMjU5MjIgNS44MDAyNCA0LjAwMTU4IDUuNTY4MTcgNC4wMDE1OCA1LjI1NThWMy4wNTg3NkM0LjAwMTU4IDIuNzU2ODMgNC4yNjAwMyAyLjUwMDY3IDQuNTY0NjcgMi41MDA2N0w0LjU2MzA1IDIuNDk5ODdaIiBmaWxsPSIjMDA4NkZGIi8+CjxwYXRoIGQ9Ik00LjU3Mjc3IDE4LjE0NDhDNC44NzgyMiAxOC4xNTg1IDUuMTM1ODcgMTguMzkwNiA1LjEzNTg3IDE4LjcwMjlWMjAuMzgySDE4LjgzMzNDMTguODQ2MiAyMC4zODIgMTguODYgMjAuMzgyIDE4Ljg3MyAyMC4zODJWMTguNjc3MkMxOC44NzMgMTguMzg0OSAxOS4xMzIyIDE4LjEwNTUgMTkuNDM2MSAxOC4xMTkxQzE5Ljc0MTUgMTguMTMyOCAxOS45OTkxIDE4LjM2NDEgMTkuOTk5MSAxOC42NzcyVjIwLjk0MDlDMTkuOTk5MSAyMS4yNDI4IDE5Ljc0MDcgMjEuNDk5IDE5LjQzNjEgMjEuNDk5SDUuMTc1NTdDNC45ODI3NCAyMS40OTkgNC43ODk5MSAyMS41MDA2IDQuNTk3ODkgMjEuNDk5QzQuNTg5NzkgMjEuNDk5IDQuNTgwODcgMjEuNDk5IDQuNTcyNzcgMjEuNDk5QzQuMjY4MTMgMjEuNDk5IDQuMDA5NjggMjEuMjQyOCA0LjAwOTY4IDIwLjk0MDlWMTguNzAzN0M0LjAwOTY4IDE4LjQxMTQgNC4yNjg5NCAxOC4xMzIgNC41NzI3NyAxOC4xNDU2VjE4LjE0NDhaIiBmaWxsPSIjMDA4NkZGIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfMTA2MF8zMDk5Ij4KPHJlY3Qgd2lkdGg9IjE2IiBoZWlnaHQ9IjE5IiBmaWxsPSJ3aGl0ZSIgdHJhbnNmb3JtPSJtYXRyaXgoLTEgMCAwIDEgMjAgMi41KSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo=" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-official-kubernetes.svg" download="mgc-official-kubernetes.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc container registry (flat)" data-cat="oficial (flat)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-official-container-registry.svg" alt="[OFICIAL] MGC Container Registry (Flat)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Container Registry (Flat)</h3>
+        <span class="category">Oficial (Flat)</span>
+        <p class="desc">Repositório de imagens OCI (Glifo oficial Magalu)</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzEwNjBfMzE1OSkiPgo8bWFzayBpZD0icGF0aC0xLWluc2lkZS0xXzEwNjBfMzE1OSIgZmlsbD0id2hpdGUiPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTEzLjE1MiAwLjY4MTk1OUMxMy40OTYzIDAuNDgwOTM0IDEzLjg4NzggMC4zNzUgMTQuMjg2NSAwLjM3NUMxNC42ODUyIDAuMzc1IDE1LjA3NjcgMC40ODA5MzQgMTUuNDIxIDAuNjgxOTU5TDE1LjQyOCAwLjY4NTk1OUwyMi4zODUgNC45NjE5NkMyMi43Mjc3IDUuMTYyNjMgMjMuMDEyIDUuNDQ5NDkgMjMuMjA5NSA1Ljc5NDAzQzIzLjQwNzEgNi4xMzg1NyAyMy41MTEgNi41Mjg4MSAyMy41MTEgNi45MjU5NlYxNC40NDJDMjMuNTExIDE1LjI1MiAyMy4wNzkgMTYuMDAyIDIyLjM3OCAxNi40MUwyMi4zNzYgMTYuNDExTDEwLjQxMiAyMy40NDhMMTAuNDA4IDIzLjQ1MUMxMC4wNjExIDIzLjY1MjIgOS42NjcxMSAyMy43NTgyIDkuMjY2MDIgMjMuNzU4MkM4Ljg2NDkzIDIzLjc1ODIgOC40NzA5NyAyMy42NTIyIDguMTI0MDIgMjMuNDUxTDguMDk4MDIgMjMuNDM2TDEuNTk1MDIgMTguOTM0QzEuMjYwNCAxOC43MzIgMC45ODM2NTEgMTguNDQ3IDAuNzkxNjIyIDE4LjEwNjVDMC41OTk1OTMgMTcuNzY2MSAwLjQ5ODgwMiAxNy4zODE4IDAuNDk5MDI0IDE2Ljk5MVY5LjQzNzk2QzAuNDk5MDI0IDkuMDQ1OTYgMC41OTkwMjQgOC42Njc5NiAwLjc4MzAyNCA4LjMzNzk2TDAuNzg2MDI0IDguMzMxOTZMMC44MDAwMjQgOC4zMDU5NkMwLjk5NzE1NiA3Ljk2Mzk1IDEuMjc5NzEgNy42Nzg5OSAxLjYyMDAyIDcuNDc4OTZIMS42MjIwMkwxMy4xNTIgMC42ODE5NTlaTTEzLjkwOSAxLjk3Njk2SDEzLjkwOEwyLjY0ODAyIDguNjE1OTZMOC44OTYwMiAxMi44NjNDOS4wMTI2OCAxMi45MjYzIDkuMTQzNjIgMTIuOTU4NiA5LjI3NjMzIDEyLjk1NjhDOS40MDkwNCAxMi45NTUxIDkuNTM5MDggMTIuOTE5MyA5LjY1NDAyIDEyLjg1M0wyMS4yODggNi4wNDg5NkwxNC42NTkgMS45NzQ5NkMxNC41NDQ3IDEuOTA5NTkgMTQuNDE1MyAxLjg3NTQ1IDE0LjI4MzYgMS44NzU5OEMxNC4xNTIgMS44NzY1IDE0LjAyMjggMS45MTE2OCAxMy45MDkgMS45Nzc5NlYxLjk3Njk2Wk0xOCA5LjcwODk2TDE0Ljc1IDExLjYwOVYxOS4xNTdMMTggMTcuMjQ1VjkuNzA4OTZaTTE5LjUgOC44MzA5NlYxNi4zNjNMMjEuNjI0IDE1LjExM0MyMS43NDE2IDE1LjA0NDcgMjEuODM5MiAxNC45NDY5IDIxLjkwNzEgMTQuODI5MUMyMS45NzUgMTQuNzExNCAyMi4wMTA4IDE0LjU3NzkgMjIuMDExIDE0LjQ0MlY3LjM2Mjk2TDE5LjUgOC44MzA5NlpNMTAuNDEgMTQuMTQ3TDEzLjI1IDEyLjQ4N1YyMC4wMzlMMTAuMDE3IDIxLjk0MVYxNC4zMjlDMTAuMTUxIDE0LjI4MiAxMC4yODIgMTQuMjIyIDEwLjQwOCAxNC4xNDlMMTAuNDEgMTQuMTQ3Wk04LjUxNzAyIDIxLjkwMVYxNC4zM0M4LjM4MDYxIDE0LjI4MjYgOC4yNDkwMiAxNC4yMjIzIDguMTI0MDIgMTQuMTVMOC4xMDEwMiAxNC4xMzZMMS45OTkwMiA5Ljk4ODk2VjE2Ljk5MkMxLjk5OTAyIDE3LjI2NyAyLjE0NDAyIDE3LjUyIDIuMzc4MDIgMTcuNjU2TDIuNDAzMDIgMTcuNjdMOC41MTcwMiAyMS45MDJWMjEuOTAxWiIvPgo8L21hc2s+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMTMuMTUyIDAuNjgxOTU5QzEzLjQ5NjMgMC40ODA5MzQgMTMuODg3OCAwLjM3NSAxNC4yODY1IDAuMzc1QzE0LjY4NTIgMC4zNzUgMTUuMDc2NyAwLjQ4MDkzNCAxNS40MjEgMC42ODE5NTlMMTUuNDI4IDAuNjg1OTU5TDIyLjM4NSA0Ljk2MTk2QzIyLjcyNzcgNS4xNjI2MyAyMy4wMTIgNS40NDk0OSAyMy4yMDk1IDUuNzk0MDNDMjMuNDA3MSA2LjEzODU3IDIzLjUxMSA2LjUyODgxIDIzLjUxMSA2LjkyNTk2VjE0LjQ0MkMyMy41MTEgMTUuMjUyIDIzLjA3OSAxNi4wMDIgMjIuMzc4IDE2LjQxTDIyLjM3NiAxNi40MTFMMTAuNDEyIDIzLjQ0OEwxMC40MDggMjMuNDUxQzEwLjA2MTEgMjMuNjUyMiA5LjY2NzExIDIzLjc1ODIgOS4yNjYwMiAyMy43NTgyQzguODY0OTMgMjMuNzU4MiA4LjQ3MDk3IDIzLjY1MjIgOC4xMjQwMiAyMy40NTFMOC4wOTgwMiAyMy40MzZMMS41OTUwMiAxOC45MzRDMS4yNjA0IDE4LjczMiAwLjk4MzY1MSAxOC40NDcgMC43OTE2MjIgMTguMTA2NUMwLjU5OTU5MyAxNy43NjYxIDAuNDk4ODAyIDE3LjM4MTggMC40OTkwMjQgMTYuOTkxVjkuNDM3OTZDMC40OTkwMjQgOS4wNDU5NiAwLjU5OTAyNCA4LjY2Nzk2IDAuNzgzMDI0IDguMzM3OTZMMC43ODYwMjQgOC4zMzE5NkwwLjgwMDAyNCA4LjMwNTk2QzAuOTk3MTU2IDcuOTYzOTUgMS4yNzk3MSA3LjY3ODk5IDEuNjIwMDIgNy40Nzg5NkgxLjYyMjAyTDEzLjE1MiAwLjY4MTk1OVpNMTMuOTA5IDEuOTc2OTZIMTMuOTA4TDIuNjQ4MDIgOC42MTU5Nkw4Ljg5NjAyIDEyLjg2M0M5LjAxMjY4IDEyLjkyNjMgOS4xNDM2MiAxMi45NTg2IDkuMjc2MzMgMTIuOTU2OEM5LjQwOTA0IDEyLjk1NTEgOS41MzkwOCAxMi45MTkzIDkuNjU0MDIgMTIuODUzTDIxLjI4OCA2LjA0ODk2TDE0LjY1OSAxLjk3NDk2QzE0LjU0NDcgMS45MDk1OSAxNC40MTUzIDEuODc1NDUgMTQuMjgzNiAxLjg3NTk4QzE0LjE1MiAxLjg3NjUgMTQuMDIyOCAxLjkxMTY4IDEzLjkwOSAxLjk3Nzk2VjEuOTc2OTZaTTE4IDkuNzA4OTZMMTQuNzUgMTEuNjA5VjE5LjE1N0wxOCAxNy4yNDVWOS43MDg5NlpNMTkuNSA4LjgzMDk2VjE2LjM2M0wyMS42MjQgMTUuMTEzQzIxLjc0MTYgMTUuMDQ0NyAyMS44MzkyIDE0Ljk0NjkgMjEuOTA3MSAxNC44MjkxQzIxLjk3NSAxNC43MTE0IDIyLjAxMDggMTQuNTc3OSAyMi4wMTEgMTQuNDQyVjcuMzYyOTZMMTkuNSA4LjgzMDk2Wk0xMC40MSAxNC4xNDdMMTMuMjUgMTIuNDg3VjIwLjAzOUwxMC4wMTcgMjEuOTQxVjE0LjMyOUMxMC4xNTEgMTQuMjgyIDEwLjI4MiAxNC4yMjIgMTAuNDA4IDE0LjE0OUwxMC40MSAxNC4xNDdaTTguNTE3MDIgMjEuOTAxVjE0LjMzQzguMzgwNjEgMTQuMjgyNiA4LjI0OTAyIDE0LjIyMjMgOC4xMjQwMiAxNC4xNUw4LjEwMTAyIDE0LjEzNkwxLjk5OTAyIDkuOTg4OTZWMTYuOTkyQzEuOTk5MDIgMTcuMjY3IDIuMTQ0MDIgMTcuNTIgMi4zNzgwMiAxNy42NTZMMi40MDMwMiAxNy42N0w4LjUxNzAyIDIxLjkwMlYyMS45MDFaIiBmaWxsPSIjMDA4NkZGIi8+CjxwYXRoIGQ9Ik0xMy4xNTIgMC42ODE5NTlMLTMuNjU1MzggLTI4LjEwMzhMLTMuNzE1NjQgLTI4LjA2ODdMLTMuNzc1NzQgLTI4LjAzMzJMMTMuMTUyIDAuNjgxOTU5Wk0xNS40MjEgMC42ODE5NTlMLTEuMzg2MzggMjkuNDY3OEwtMS4yNTEyMiAyOS41NDY3TC0xLjExNTMyIDI5LjYyNDNMMTUuNDIxIDAuNjgxOTU5Wk0xNS40MjggMC42ODU5NTlMMzIuODgyNSAtMjcuNzEyMkwzMi40Mjc4IC0yNy45OTE2TDMxLjk2NDQgLTI4LjI1NjRMMTUuNDI4IDAuNjg1OTU5Wk0yMi4zODUgNC45NjE5Nkw0LjkzMDYgMzMuMzYwMUw1LjIzNDY0IDMzLjU0N0w1LjU0MjYxIDMzLjcyNzNMMjIuMzg1IDQuOTYxOTZaTTIzLjUxMSA2LjkyNTk2SDU2Ljg0NDRWNi45MjQ1NEwyMy41MTEgNi45MjU5NlpNMjIuMzc4IDE2LjQxTDM3LjI3MzggNDYuMjI5OUwzOC4yMjU4IDQ1Ljc1NDNMMzkuMTQ1NiA0NS4yMTlMMjIuMzc4IDE2LjQxWk0yMi4zNzYgMTYuNDExTDcuNDgwMjcgLTEzLjQwOUw2LjQ1OTc3IC0xMi44OTkyTDUuNDc2NSAtMTIuMzIwOUwyMi4zNzYgMTYuNDExWk0xMC40MTIgMjMuNDQ4TC02LjQ4NzUgLTUuMjgzODZMLTguMDk2NjMgLTQuMzM3NEwtOS41OTAwMSAtMy4yMTcxOEwxMC40MTIgMjMuNDQ4Wk0xMC40MDggMjMuNDUxTDI3LjEzMzMgNTIuMjg0NkwyOC44MzU3IDUxLjI5NzFMMzAuNDEwMSA1MC4xMTYxTDEwLjQwOCAyMy40NTFaTTguMTI0MDIgMjMuNDUxTDI0Ljg0OTMgLTUuMzgyNjVMMjQuODE1MSAtNS40MDI0NkwyNC43ODA5IC01LjQyMjE5TDguMTI0MDIgMjMuNDUxWk04LjA5ODAyIDIzLjQzNkwtMTAuODc1NCA1MC44NDI1TC05Ljc0NzMzIDUxLjYyMzVMLTguNTU4ODcgNTIuMzA5MUw4LjA5ODAyIDIzLjQzNlpNMS41OTUwMiAxOC45MzRMMjAuNTY4NSAtOC40NzI2TDE5LjcxMiAtOS4wNjU1M0wxOC44MjAyIC05LjYwMzgzTDEuNTk1MDIgMTguOTM0Wk0wLjQ5OTAyNCAxNi45OTFMMzMuODMyNCAxNy4wMDk5TDMzLjgzMjQgMTcuMDAwNFYxNi45OTFIMC40OTkwMjRaTTAuNzgzMDI0IDguMzM3OTZMMjkuODk2NiAyNC41NzFMMzAuMjYyMSAyMy45MTU0TDMwLjU5NzcgMjMuMjQ0MUwwLjc4MzAyNCA4LjMzNzk2Wk0wLjc4NjAyNCA4LjMzMTk2TC0yOC41NjMgLTcuNDcxMzZMLTI4LjgwMjcgLTcuMDI2MzJMLTI5LjAyODcgLTYuNTc0MjFMMC43ODYwMjQgOC4zMzE5NlpNMC44MDAwMjQgOC4zMDU5NkwtMjguMDc5MyAtOC4zNDAyTC0yOC4zMjAzIC03LjkyMjE4TC0yOC41NDkgLTcuNDk3MzZMMC44MDAwMjQgOC4zMDU5NlpNMS42MjAwMiA3LjQ3ODk2Vi0yNS44NTQ0SC03LjQ1MDkyTC0xNS4yNzEgLTIxLjI1NzhMMS42MjAwMiA3LjQ3ODk2Wk0xLjYyMjAyIDcuNDc4OTZWNDAuODEyM0gxMC43MTU5TDE4LjU0OTggMzYuMTk0MUwxLjYyMjAyIDcuNDc4OTZaTTEzLjkwOSAxLjk3Njk2SDQ3LjI0MjRWLTMxLjM1NjRIMTMuOTA5VjEuOTc2OTZaTTEzLjkwOCAxLjk3Njk2Vi0zMS4zNTY0SDQuODEyODFMLTMuMDIxOTUgLTI2LjczNjlMMTMuOTA4IDEuOTc2OTZaTTIuNjQ4MDIgOC42MTU5NkwtMTQuMjgxOSAtMjAuMDk3OUwtNTkuNTg5NSA2LjYxNThMLTE2LjA5MDcgMzYuMTgzNUwyLjY0ODAyIDguNjE1OTZaTTguODk2MDIgMTIuODYzTC05Ljg0MjY5IDQwLjQzMDVMLTguNDY0NzkgNDEuMzY3MkwtNy4wMDAzNSA0Mi4xNjE3TDguODk2MDIgMTIuODYzWk05LjY1NDAyIDEyLjg1M0wyNi4zMTc4IDQxLjcyMjFMMjYuNCA0MS42NzQ3TDI2LjQ4MiA0MS42MjY3TDkuNjU0MDIgMTIuODUzWk0yMS4yODggNi4wNDg5NkwzOC4xMTYgMzQuODIyN0w4Ni4xMDM3IDYuNzU3NzNMMzguNzQxMiAtMjIuMzQ5OUwyMS4yODggNi4wNDg5NlpNMTQuNjU5IDEuOTc0OTZMMzIuMTEyMiAtMjYuNDIzOUwzMS42NjU0IC0yNi42OTg1TDMxLjIxMDIgLTI2Ljk1ODlMMTQuNjU5IDEuOTc0OTZaTTEzLjkwOSAxLjk3Nzk2SC0xOS40MjQzVjU5Ljk4MDlMMzAuNjkxMiAzMC43Nzg1TDEzLjkwOSAxLjk3Nzk2Wk0xOCA5LjcwODk2SDUxLjMzMzRWLTQ4LjM4OTlMMS4xNzY4IC0xOS4wNjc2TDE4IDkuNzA4OTZaTTE0Ljc1IDExLjYwOUwtMi4wNzMyIC0xNy4xNjc2TC0xOC41ODMzIC03LjUxNTUzVjExLjYwOUgxNC43NVpNMTQuNzUgMTkuMTU3SC0xOC41ODMzVjc3LjQ0MTFMMzEuNjUyMiA0Ny44ODcyTDE0Ljc1IDE5LjE1N1pNMTggMTcuMjQ1TDM0LjkwMjIgNDUuOTc1Mkw1MS4zMzM0IDM2LjMwODZWMTcuMjQ1SDE4Wk0xOS41IDguODMwOTZMMi42NzY1MyAtMTkuOTQ1NEwtMTMuODMzMyAtMTAuMjkzM1Y4LjgzMDk2SDE5LjVaTTE5LjUgMTYuMzYzSC0xMy44MzMzVjc0LjY1NzRMMzYuNDA2NiA0NS4wOTA2TDE5LjUgMTYuMzYzWk0yMS42MjQgMTUuMTEzTDQuODkzMDQgLTEzLjcxNzNMNC44MDUwOCAtMTMuNjY2M0w0LjcxNzQ0IC0xMy42MTQ3TDIxLjYyNCAxNS4xMTNaTTIyLjAxMSAxNC40NDJMNTUuMzQ0MyAxNC40ODYzTDU1LjM0NDQgMTQuNDY0MVYxNC40NDJIMjIuMDExWk0yMi4wMTEgNy4zNjI5Nkg1NS4zNDQ0Vi01MC43MzY1TDUuMTg3NTMgLTIxLjQxMzRMMjIuMDExIDcuMzYyOTZaTTEwLjQxIDE0LjE0N0wtNi40MTA4NyAtMTQuNjMxTC0xMC4xMjEzIC0xMi40NjIyTC0xMy4xNjAyIC05LjQyMzI3TDEwLjQxIDE0LjE0N1pNMTMuMjUgMTIuNDg3SDQ2LjU4MzRWLTQ1LjYwNjVMLTMuNTcwODcgLTE2LjI5MUwxMy4yNSAxMi40ODdaTTEzLjI1IDIwLjAzOUwzMC4xNTIzIDQ4Ljc2OTJMNDYuNTgzNCAzOS4xMDI2VjIwLjAzOUgxMy4yNVpNMTAuMDE3IDIxLjk0MUgtMjMuMzE2M1Y4MC4yMjUyTDI2LjkxOTMgNTAuNjcxMkwxMC4wMTcgMjEuOTQxWk0xMC4wMTcgMTQuMzI5TC0xLjAxNTU3IC0xNy4xMjU3TC0yMy4zMTYzIC05LjMwMzc2VjE0LjMyOUgxMC4wMTdaTTEwLjQwOCAxNC4xNDlMMjcuMTE4MyA0Mi45OTEzTDMwLjg5MzMgNDAuODA0MkwzMy45NzgyIDM3LjcxOTJMMTAuNDA4IDE0LjE0OVpNOC41MTcwMiAxNC4zM0g0MS44NTA0Vi05LjM3NTUxTDE5LjQ1ODMgLTE3LjE1NjVMOC41MTcwMiAxNC4zM1pNOC4xMjQwMiAxNC4xNUwtOS4yMDc2MiA0Mi42MjMyTC04Ljg5MTEyIDQyLjgxNThMLTguNTcwNDIgNDMuMDAxNEw4LjEyNDAyIDE0LjE1Wk04LjEwMTAyIDE0LjEzNkwtMTAuNjM1NCA0MS43MDUxTC05Ljk0NDMxIDQyLjE3NDhMLTkuMjMwNjIgNDIuNjA5Mkw4LjEwMTAyIDE0LjEzNlpNMS45OTkwMiA5Ljk4ODk2TDIwLjczNTQgLTE3LjU4MDJMLTMxLjMzNDMgLTUyLjk2NzVWOS45ODg5NkgxLjk5OTAyWk0yLjM3ODAyIDE3LjY1NkwtMTQuMzcxNyA0Ni40NzUzTC0xNC4xNDEyIDQ2LjYwOTNMLTEzLjkwODcgNDYuNzM5NUwyLjM3ODAyIDE3LjY1NlpNMi40MDMwMiAxNy42N0wyMS4zNzQ0IC05LjczODA2TDIwLjA3MTggLTEwLjYzOTZMMTguNjg5NyAtMTEuNDEzNkwyLjQwMzAyIDE3LjY3Wk04LjUxNzAyIDIxLjkwMkwtMTAuNDU0MyA0OS4zMUw0MS44NTA0IDg1LjUxNDNWMjEuOTAySDguNTE3MDJaTTEzLjE1MiAwLjY4MTk1OUwyOS45NTk0IDI5LjQ2NzhDMjUuMjAzMSAzMi4yNDQ5IDE5Ljc5NDMgMzMuNzA4MyAxNC4yODY1IDMzLjcwODNWMC4zNzVWLTMyLjk1ODNDNy45ODE0MiAtMzIuOTU4MyAxLjc4OTUzIC0zMS4yODMgLTMuNjU1MzggLTI4LjEwMzhMMTMuMTUyIDAuNjgxOTU5Wk0xNC4yODY1IDAuMzc1VjMzLjcwODNDOC43Nzg3OCAzMy43MDgzIDMuMzY5OTUgMzIuMjQ0OSAtMS4zODYzOCAyOS40Njc4TDE1LjQyMSAwLjY4MTk1OUwzMi4yMjg0IC0yOC4xMDM4QzI2Ljc4MzUgLTMxLjI4MyAyMC41OTE2IC0zMi45NTgzIDE0LjI4NjUgLTMyLjk1ODNWMC4zNzVaTTE1LjQyMSAwLjY4MTk1OUwtMS4xMTUzMiAyOS42MjQzTC0xLjEwODMyIDI5LjYyODNMMTUuNDI4IDAuNjg1OTU5TDMxLjk2NDQgLTI4LjI1NjRMMzEuOTU3NCAtMjguMjYwNEwxNS40MjEgMC42ODE5NTlaTTE1LjQyOCAwLjY4NTk1OUwtMi4wMjY0IDI5LjA4NDFMNC45MzA2IDMzLjM2MDFMMjIuMzg1IDQuOTYxOTZMMzkuODM5NCAtMjMuNDM2MkwzMi44ODI1IC0yNy43MTIyTDE1LjQyOCAwLjY4NTk1OVpNMjIuMzg1IDQuOTYxOTZMNS41NDI2MSAzMy43MjczQzAuODY1OSAzMC45ODkgLTMuMDEyODcgMjcuMDc0NyAtNS43MDgzMiAyMi4zNzMyTDIzLjIwOTUgNS43OTQwM0w1Mi4xMjc0IC0xMC43ODUxQzQ5LjAzNjkgLTE2LjE3NTcgNDQuNTg5NiAtMjAuNjYzOCAzOS4yMjc0IC0yMy44MDM0TDIyLjM4NSA0Ljk2MTk2Wk0yMy4yMDk1IDUuNzk0MDNMLTUuNzA4MzIgMjIuMzczMkMtOC40MDM3OCAxNy42NzE3IC05LjgyMjA4IDEyLjM0NjcgLTkuODIyMzEgNi45MjczN0wyMy41MTEgNi45MjU5Nkw1Ni44NDQ0IDYuOTI0NTRDNTYuODQ0MSAwLjcxMDg5MyA1NS4yMTc5IC01LjM5NDU1IDUyLjEyNzQgLTEwLjc4NTFMMjMuMjA5NSA1Ljc5NDAzWk0yMy41MTEgNi45MjU5NkgtOS44MjIzMVYxNC40NDJIMjMuNTExSDU2Ljg0NDRWNi45MjU5NkgyMy41MTFaTTIzLjUxMSAxNC40NDJILTkuODIyMzFDLTkuODIyMzEgMy4zNTUwNyAtMy45MTkzMiAtNi44NTI0OSA1LjYxMDQ0IC0xMi4zOTkxTDIyLjM3OCAxNi40MUwzOS4xNDU2IDQ1LjIxOUM1MC4wNzc0IDM4Ljg1NjQgNTYuODQ0NCAyNy4xNDg4IDU2Ljg0NDQgMTQuNDQySDIzLjUxMVpNMjIuMzc4IDE2LjQxTDcuNDgyMjcgLTEzLjQxTDcuNDgwMjcgLTEzLjQwOUwyMi4zNzYgMTYuNDExTDM3LjI3MTggNDYuMjMwOUwzNy4yNzM4IDQ2LjIyOTlMMjIuMzc4IDE2LjQxWk0yMi4zNzYgMTYuNDExTDUuNDc2NSAtMTIuMzIwOUwtNi40ODc1IC01LjI4Mzg2TDEwLjQxMiAyMy40NDhMMjcuMzExNSA1Mi4xNzk4TDM5LjI3NTUgNDUuMTQyOEwyMi4zNzYgMTYuNDExWk0xMC40MTIgMjMuNDQ4TC05LjU5MDAxIC0zLjIxNzE4TC05LjU5NDAxIC0zLjIxNDE4TDEwLjQwOCAyMy40NTFMMzAuNDEwMSA1MC4xMTYxTDMwLjQxNDEgNTAuMTEzMUwxMC40MTIgMjMuNDQ4Wk0xMC40MDggMjMuNDUxTC02LjMxNzIyIC01LjM4MjY1Qy0xLjU4Mjk4IC04LjEyODgxIDMuNzkyOTEgLTkuNTc1MTMgOS4yNjYwMiAtOS41NzUxM1YyMy43NTgyVjU3LjA5MTVDMTUuNTQxMyA1Ny4wOTE1IDIxLjcwNTEgNTUuNDMzMiAyNy4xMzMzIDUyLjI4NDZMMTAuNDA4IDIzLjQ1MVpNOS4yNjYwMiAyMy43NTgyVi05LjU3NTEzQzE0LjczOTEgLTkuNTc1MTMgMjAuMTE1IC04LjEyODgxIDI0Ljg0OTMgLTUuMzgyNjVMOC4xMjQwMiAyMy40NTFMLTguNjAxMjIgNTIuMjg0NkMtMy4xNzMwOSA1NS40MzMyIDIuOTkwNzQgNTcuMDkxNSA5LjI2NjAyIDU3LjA5MTVWMjMuNzU4MlpNOC4xMjQwMiAyMy40NTFMMjQuNzgwOSAtNS40MjIxOUwyNC43NTQ5IC01LjQzNzE5TDguMDk4MDIgMjMuNDM2TC04LjU1ODg3IDUyLjMwOTFMLTguNTMyODcgNTIuMzI0MUw4LjEyNDAyIDIzLjQ1MVpNOC4wOTgwMiAyMy40MzZMMjcuMDcxNSAtMy45NzA2TDIwLjU2ODUgLTguNDcyNkwxLjU5NTAyIDE4LjkzNEwtMTcuMzc4NCA0Ni4zNDA1TC0xMC44NzU0IDUwLjg0MjVMOC4wOTgwMiAyMy40MzZaTTEuNTk1MDIgMTguOTM0TDE4LjgyMDIgLTkuNjAzODNDMjMuNDAzNiAtNi44MzcyOSAyNy4xOTQzIC0yLjkzMzIxIDI5LjgyNDYgMS43Mjk3M0wwLjc5MTYyMiAxOC4xMDY1TC0yOC4yNDEzIDM0LjQ4MzNDLTI1LjIyNyAzOS44MjcxIC0yMC44ODI4IDQ0LjMwMTMgLTE1LjYzMDEgNDcuNDcxN0wxLjU5NTAyIDE4LjkzNFpNMC43OTE2MjIgMTguMTA2NUwyOS44MjQ2IDEuNzI5NzNDMzIuNDU0OCA2LjM5MjcgMzMuODM1NCAxMS42NTYzIDMzLjgzMjQgMTcuMDA5OUwwLjQ5OTAyNCAxNi45OTFMLTMyLjgzNDMgMTYuOTcyQy0zMi44Mzc4IDIzLjEwNzQgLTMxLjI1NTYgMjkuMTM5NSAtMjguMjQxMyAzNC40ODMzTDAuNzkxNjIyIDE4LjEwNjVaTTAuNDk5MDI0IDE2Ljk5MUgzMy44MzI0VjkuNDM3OTZIMC40OTkwMjRILTMyLjgzNDNWMTYuOTkxSDAuNDk5MDI0Wk0wLjQ5OTAyNCA5LjQzNzk2SDMzLjgzMjRDMzMuODMyNCAxNC43MjIyIDMyLjQ4MjcgMTkuOTMyOSAyOS44OTY2IDI0LjU3MUwwLjc4MzAyNCA4LjMzNzk2TC0yOC4zMzA1IC03Ljg5NTA2Qy0zMS4yODQ2IC0yLjU5Njk2IC0zMi44MzQzIDMuMzY5NyAtMzIuODM0MyA5LjQzNzk2SDAuNDk5MDI0Wk0wLjc4MzAyNCA4LjMzNzk2TDMwLjU5NzcgMjMuMjQ0MUwzMC42MDA3IDIzLjIzODFMMC43ODYwMjQgOC4zMzE5NkwtMjkuMDI4NyAtNi41NzQyMUwtMjkuMDMxNyAtNi41NjgyMUwwLjc4MzAyNCA4LjMzNzk2Wk0wLjc4NjAyNCA4LjMzMTk2TDMwLjEzNTEgMjQuMTM1M0wzMC4xNDkxIDI0LjEwOTNMMC44MDAwMjQgOC4zMDU5NkwtMjguNTQ5IC03LjQ5NzM2TC0yOC41NjMgLTcuNDcxMzZMMC43ODYwMjQgOC4zMzE5NlpNMC44MDAwMjQgOC4zMDU5NkwyOS42Nzk0IDI0Ljk1MjFDMjYuOTk0NCAyOS42MTAyIDIzLjE0NjEgMzMuNDkxMyAxOC41MTExIDM2LjIxNThMMS42MjAwMiA3LjQ3ODk2TC0xNS4yNzEgLTIxLjI1NzhDLTIwLjU4NjcgLTE4LjEzMzQgLTI1LjAwMDEgLTEzLjY4MjMgLTI4LjA3OTMgLTguMzQwMkwwLjgwMDAyNCA4LjMwNTk2Wk0xLjYyMDAyIDcuNDc4OTZWNDAuODEyM0gxLjYyMjAyVjcuNDc4OTZWLTI1Ljg1NDRIMS42MjAwMlY3LjQ3ODk2Wk0xLjYyMjAyIDcuNDc4OTZMMTguNTQ5OCAzNi4xOTQxTDMwLjA3OTggMjkuMzk3MUwxMy4xNTIgMC42ODE5NTlMLTMuNzc1NzQgLTI4LjAzMzJMLTE1LjMwNTcgLTIxLjIzNjJMMS42MjIwMiA3LjQ3ODk2Wk0xMy45MDkgMS45NzY5NlYtMzEuMzU2NEgxMy45MDhWMS45NzY5NlYzNS4zMTAzSDEzLjkwOVYxLjk3Njk2Wk0xMy45MDggMS45NzY5NkwtMy4wMjE5NSAtMjYuNzM2OUwtMTQuMjgxOSAtMjAuMDk3OUwyLjY0ODAyIDguNjE1OTZMMTkuNTc4IDM3LjMyOThMMzAuODM4IDMwLjY5MDhMMTMuOTA4IDEuOTc2OTZaTTIuNjQ4MDIgOC42MTU5NkwtMTYuMDkwNyAzNi4xODM1TC05Ljg0MjY5IDQwLjQzMDVMOC44OTYwMiAxMi44NjNMMjcuNjM0NyAtMTQuNzA0NkwyMS4zODY3IC0xOC45NTE2TDIuNjQ4MDIgOC42MTU5NlpNOC44OTYwMiAxMi44NjNMLTcuMDAwMzUgNDIuMTYxN0MtMS44NzI3IDQ0Ljk0MzggMy44ODI4IDQ2LjM2NDIgOS43MTYwNCA0Ni4yODcyTDkuMjc2MzMgMTIuOTU2OEw4LjgzNjYxIC0yMC4zNzM2QzE0LjQwNDQgLTIwLjQ0NzEgMTkuODk4MSAtMTkuMDkxMyAyNC43OTI0IC0xNi40MzU4TDguODk2MDIgMTIuODYzWk05LjI3NjMzIDEyLjk1NjhMOS43MTYwNCA0Ni4yODcyQzE1LjU0OTMgNDYuMjEwMyAyMS4yNjUzIDQ0LjYzODUgMjYuMzE3OCA0MS43MjIxTDkuNjU0MDIgMTIuODUzTC03LjAwOTc0IC0xNi4wMTYyQy0yLjE4NzE5IC0xOC43OTk5IDMuMjY4NzUgLTIwLjMwMDIgOC44MzY2MSAtMjAuMzczNkw5LjI3NjMzIDEyLjk1NjhaTTkuNjU0MDIgMTIuODUzTDI2LjQ4MiA0MS42MjY3TDM4LjExNiAzNC44MjI3TDIxLjI4OCA2LjA0ODk2TDQuNDYwMDQgLTIyLjcyNDhMLTcuMTczOTYgLTE1LjkyMDhMOS42NTQwMiAxMi44NTNaTTIxLjI4OCA2LjA0ODk2TDM4Ljc0MTIgLTIyLjM0OTlMMzIuMTEyMiAtMjYuNDIzOUwxNC42NTkgMS45NzQ5NkwtMi43OTQxNiAzMC4zNzM5TDMuODM0ODQgMzQuNDQ3OUwyMS4yODggNi4wNDg5NlpNMTQuNjU5IDEuOTc0OTZMMzEuMjEwMiAtMjYuOTU4OUMyNi4wMTY5IC0yOS45Mjk3IDIwLjEzMzEgLTMxLjQ4MSAxNC4xNTAzIC0zMS40NTcxTDE0LjI4MzYgMS44NzU5OEwxNC40MTcgMzUuMjA5QzguNjk3NCAzNS4yMzE5IDMuMDcyNTcgMzMuNzQ4OCAtMS44OTIxNyAzMC45MDg4TDE0LjY1OSAxLjk3NDk2Wk0xNC4yODM2IDEuODc1OThMMTQuMTUwMyAtMzEuNDU3MUM4LjE2NzM4IC0zMS40MzMyIDIuMjk2MjEgLTI5LjgzNDggLTIuODczMTEgLTI2LjgyMjZMMTMuOTA5IDEuOTc3OTZMMzAuNjkxMiAzMC43Nzg1QzI1Ljc0OTMgMzMuNjU4MSAyMC4xMzY2IDM1LjE4NjIgMTQuNDE3IDM1LjIwOUwxNC4yODM2IDEuODc1OThaTTEzLjkwOSAxLjk3Nzk2SDQ3LjI0MjRWMS45NzY5NkgxMy45MDlILTE5LjQyNDNWMS45Nzc5NkgxMy45MDlaTTE4IDkuNzA4OTZMMS4xNzY4IC0xOS4wNjc2TC0yLjA3MzIgLTE3LjE2NzZMMTQuNzUgMTEuNjA5TDMxLjU3MzIgNDAuMzg1NUwzNC44MjMyIDM4LjQ4NTVMMTggOS43MDg5NlpNMTQuNzUgMTEuNjA5SC0xOC41ODMzVjE5LjE1N0gxNC43NUg0OC4wODM0VjExLjYwOUgxNC43NVpNMTQuNzUgMTkuMTU3TDMxLjY1MjIgNDcuODg3MkwzNC45MDIyIDQ1Ljk3NTJMMTggMTcuMjQ1TDEuMDk3ODEgLTExLjQ4NTNMLTIuMTUyMTkgLTkuNTczMjhMMTQuNzUgMTkuMTU3Wk0xOCAxNy4yNDVINTEuMzMzNFY5LjcwODk2SDE4SC0xNS4zMzMzVjE3LjI0NUgxOFpNMTkuNSA4LjgzMDk2SC0xMy44MzMzVjE2LjM2M0gxOS41SDUyLjgzMzRWOC44MzA5NkgxOS41Wk0xOS41IDE2LjM2M0wzNi40MDY2IDQ1LjA5MDZMMzguNTMwNiA0My44NDA2TDIxLjYyNCAxNS4xMTNMNC43MTc0NCAtMTMuNjE0N0wyLjU5MzQzIC0xMi4zNjQ3TDE5LjUgMTYuMzYzWk0yMS42MjQgMTUuMTEzTDM4LjM1NSA0My45NDMyQzQzLjUxNTkgNDAuOTQ4MiA0Ny44MDA5IDM2LjY1MTggNTAuNzgyMSAzMS40ODI4TDIxLjkwNzEgMTQuODI5MUwtNi45Njc5IC0xLjgyNDU3Qy00LjEyMjUxIC02Ljc1ODA0IC0wLjAzMjc0NSAtMTAuODU4OCA0Ljg5MzA0IC0xMy43MTczTDIxLjYyNCAxNS4xMTNaTTIxLjkwNzEgMTQuODI5MUw1MC43ODIxIDMxLjQ4MjhDNTMuNzYzNCAyNi4zMTM3IDU1LjMzNjQgMjAuNDUzMiA1NS4zNDQzIDE0LjQ4NjNMMjIuMDExIDE0LjQ0MkwtMTEuMzIyMyAxNC4zOTc2Qy0xMS4zMTQ3IDguNzAyNiAtOS44MTMzNiAzLjEwOTAzIC02Ljk2NzkgLTEuODI0NTdMMjEuOTA3MSAxNC44MjkxWk0yMi4wMTEgMTQuNDQySDU1LjM0NDRWNy4zNjI5NkgyMi4wMTFILTExLjMyMjNWMTQuNDQySDIyLjAxMVpNMjIuMDExIDcuMzYyOTZMNS4xODc1MyAtMjEuNDEzNEwyLjY3NjUzIC0xOS45NDU0TDE5LjUgOC44MzA5NkwzNi4zMjM1IDM3LjYwNzRMMzguODM0NSAzNi4xMzk0TDIyLjAxMSA3LjM2Mjk2Wk0xMC40MSAxNC4xNDdMMjcuMjMwOSA0Mi45MjQ5TDMwLjA3MDkgNDEuMjY0OUwxMy4yNSAxMi40ODdMLTMuNTcwODcgLTE2LjI5MUwtNi40MTA4NyAtMTQuNjMxTDEwLjQxIDE0LjE0N1pNMTMuMjUgMTIuNDg3SC0yMC4wODMzVjIwLjAzOUgxMy4yNUg0Ni41ODM0VjEyLjQ4N0gxMy4yNVpNMTMuMjUgMjAuMDM5TC0zLjY1MjIgLTguNjkxMjdMLTYuODg1MiAtNi43ODkyN0wxMC4wMTcgMjEuOTQxTDI2LjkxOTMgNTAuNjcxMkwzMC4xNTIzIDQ4Ljc2OTJMMTMuMjUgMjAuMDM5Wk0xMC4wMTcgMjEuOTQxSDQzLjM1MDRWMTQuMzI5SDEwLjAxN0gtMjMuMzE2M1YyMS45NDFIMTAuMDE3Wk0xMC4wMTcgMTQuMzI5TDIxLjA0OTYgNDUuNzgzNkMyMy4xNDIyIDQ1LjA0OTYgMjUuMTc1MSA0NC4xMTcxIDI3LjExODMgNDIuOTkxM0wxMC40MDggMTQuMTQ5TC02LjMwMjIxIC0xNC42OTM0Qy00LjYxMTA5IC0xNS42NzMxIC0yLjg0MDIgLTE2LjQ4NTcgLTEuMDE1NTcgLTE3LjEyNTdMMTAuMDE3IDE0LjMyOVpNMTAuNDA4IDE0LjE0OUwzMy45NzgyIDM3LjcxOTJMMzMuOTgwMiAzNy43MTcyTDEwLjQxIDE0LjE0N0wtMTMuMTYwMiAtOS40MjMyN0wtMTMuMTYyMiAtOS40MjEyN0wxMC40MDggMTQuMTQ5Wk04LjUxNzAyIDIxLjkwMUg0MS44NTA0VjE0LjMzSDguNTE3MDJILTI0LjgxNjNWMjEuOTAxSDguNTE3MDJaTTguNTE3MDIgMTQuMzNMMTkuNDU4MyAtMTcuMTU2NUMyMS4zMTg4IC0xNi41MSAyMy4xMTM2IC0xNS42ODggMjQuODE4NSAtMTQuNzAxNUw4LjEyNDAyIDE0LjE1TC04LjU3MDQyIDQzLjAwMTRDLTYuNjE1NiA0NC4xMzI1IC00LjU1NzYgNDUuMDc1MSAtMi40MjQyNCA0NS44MTY1TDguNTE3MDIgMTQuMzNaTTguMTI0MDIgMTQuMTVMMjUuNDU1NyAtMTQuMzIzM0wyNS40MzI3IC0xNC4zMzczTDguMTAxMDIgMTQuMTM2TC05LjIzMDYyIDQyLjYwOTJMLTkuMjA3NjIgNDIuNjIzMkw4LjEyNDAyIDE0LjE1Wk04LjEwMTAyIDE0LjEzNkwyNi44Mzc0IC0xMy40MzMyTDIwLjczNTQgLTE3LjU4MDJMMS45OTkwMiA5Ljk4ODk2TC0xNi43MzczIDM3LjU1ODFMLTEwLjYzNTQgNDEuNzA1MUw4LjEwMTAyIDE0LjEzNlpNMS45OTkwMiA5Ljk4ODk2SC0zMS4zMzQzVjE2Ljk5MkgxLjk5OTAySDM1LjMzMjRWOS45ODg5NkgxLjk5OTAyWk0xLjk5OTAyIDE2Ljk5MkgtMzEuMzM0M0MtMzEuMzM0MyAyOC45ODY3IC0yNS4wMDU0IDQwLjI5NTEgLTE0LjM3MTcgNDYuNDc1M0wyLjM3ODAyIDE3LjY1NkwxOS4xMjc4IC0xMS4xNjM0QzI5LjI5MzUgLTUuMjU1MTUgMzUuMzMyNCA1LjU0NzI1IDM1LjMzMjQgMTYuOTkySDEuOTk5MDJaTTIuMzc4MDIgMTcuNjU2TC0xMy45MDg3IDQ2LjczOTVMLTEzLjg4MzcgNDYuNzUzNUwyLjQwMzAyIDE3LjY3TDE4LjY4OTcgLTExLjQxMzZMMTguNjY0NyAtMTEuNDI3NkwyLjM3ODAyIDE3LjY1NlpNMi40MDMwMiAxNy42N0wtMTYuNTY4MyA0NS4wNzhMLTEwLjQ1NDMgNDkuMzFMOC41MTcwMiAyMS45MDJMMjcuNDg4NCAtNS41MDYwNkwyMS4zNzQ0IC05LjczODA2TDIuNDAzMDIgMTcuNjdaTTguNTE3MDIgMjEuOTAySDQxLjg1MDRWMjEuOTAxSDguNTE3MDJILTI0LjgxNjNWMjEuOTAySDguNTE3MDJaIiBmaWxsPSIjMDA4NkZGIiBtYXNrPSJ1cmwoI3BhdGgtMS1pbnNpZGUtMV8xMDYwXzMxNTkpIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfMTA2MF8zMTU5Ij4KPHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo=" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-official-container-registry.svg" download="mgc-official-container-registry.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc dbaas postgresql & mysql (flat)" data-cat="oficial (flat)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-official-database.svg" alt="[OFICIAL] MGC DBaaS PostgreSQL & MySQL (Flat)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC DBaaS PostgreSQL & MySQL (Flat)</h3>
+        <span class="category">Oficial (Flat)</span>
+        <p class="desc">Banco de dados gerenciado (Glifo oficial Magalu)</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDEiIHZpZXdCb3g9IjAgMCA0MCA0MSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEzLjIzNTQgMzEuNDk2NkgyNi45Mzk5QzI3LjEzMTUgMzEuNDk2NiAyNy4zMjE3IDMxLjQ5OCAyNy41MTMzIDMxLjQ5NjZDMjcuNTIxOCAzMS40OTY2IDI3LjUzMDIgMzEuNDk2NiAyNy41Mzg3IDMxLjQ5NjZDMjcuNjM4NyAzMS40OTY2IDI3Ljc0MDEgMzEuNDc1NSAyNy44Mzg3IDMxLjQ0MzFDMjcuOTg2NiAzMS4zOTggMjguMTI0NyAzMS4zMjYyIDI4LjIzMTggMzEuMjEwNkMyOC40MDIyIDMxLjA0MDIgMjguNTI5IDMwLjc2MjYgMjguNTE5MiAzMC41MTc1VjEyLjA5MzdDMjguNTE5MiAxMS44NDQzIDI4LjUyMDYgMTEuNTk2NCAyOC41MTkyIDExLjM0N0MyOC41MTkyIDExLjMzNTcgMjguNTE5MiAxMS4zMjU5IDI4LjUxOTIgMTEuMzE0NkMyOC41MTkyIDEwLjc4NjMgMjguMDY5OCAxMC4zMzQxIDI3LjU0MDEgMTAuMzM1NUMyNy40MDkxIDEwLjMzNTUgMjcuMjc4IDEwLjMzNTUgMjcuMTQ3IDEwLjMzNTVDMjYuNzkwNiAxMC4zMzU1IDI2LjQzNDIgMTAuMzM1NSAyNi4wNzc4IDEwLjMzNjlDMjUuNTUzNyAxMC4zMzY5IDI1LjAyODIgMTAuMzM4MyAyNC41MDQyIDEwLjMzOTdDMjMuODYxOCAxMC4zMzk3IDIzLjIxOTQgMTAuMzQxMSAyMi41NzU2IDEwLjM0MjZDMjEuODcxMiAxMC4zNDI2IDIxLjE2NjggMTAuMzQ1NCAyMC40NjM4IDEwLjM0NTRDMTkuNzU2NiAxMC4zNDU0IDE5LjA0OCAxMC4zNDgyIDE4LjM0MDggMTAuMzQ4MkMxNy42NzczIDEwLjM0ODIgMTcuMDE1MiAxMC4zNDk2IDE2LjM1MTYgMTAuMzUxQzE1Ljc5MDkgMTAuMzUxIDE1LjIzMTcgMTAuMzUyNCAxNC42NzEgMTAuMzUzOEMxNC4yNjgxIDEwLjM1MzggMTMuODY1MiAxMC4zNTM4IDEzLjQ2MzcgMTAuMzU1MkMxMy4yNzM1IDEwLjM1NTIgMTMuMDgzMyAxMC4zNTUyIDEyLjg5MzEgMTAuMzU1MkMxMi44ODQ2IDEwLjM1NTIgMTIuODc2MiAxMC4zNTUyIDEyLjg2NzcgMTAuMzU1MkMxMi4zMzggMTAuMzU1MiAxMS44ODg3IDEwLjgwMzIgMTEuODg4NyAxMS4zMzQzQzExLjg4ODcgMTEuNTA2MiAxMS44ODg3IDExLjY3NjcgMTEuODg4NyAxMS44NDg1QzExLjg4ODcgMTIuMzE0OCAxMS44ODg3IDEyLjc4MTEgMTEuODg3MiAxMy4yNDZDMTEuODg3MiAxMy45MzIxIDExLjg4NTggMTQuNjE5NiAxMS44ODQ0IDE1LjMwNTZDMTEuODg0NCAxNi4xNDY3IDExLjg4MTYgMTYuOTg2MyAxMS44ODE2IDE3LjgyNzNDMTEuODgxNiAxOC43NDczIDExLjg3ODggMTkuNjY4NiAxMS44Nzg4IDIwLjU4ODVDMTEuODc4OCAyMS41MTQxIDExLjg3NiAyMi40NDExIDExLjg3NiAyMy4zNjY2QzExLjg3NiAyNC4yMzMgMTEuODczMiAyNS4wOTk0IDExLjg3MzIgMjUuOTY1OEMxMS44NzMyIDI2LjY5ODQgMTEuODcxNyAyNy40Mjk1IDExLjg3MDMgMjguMTYyMUMxMS44NzAzIDI4LjY4NjEgMTEuODcwMyAyOS4yMTE2IDExLjg2ODkgMjkuNzM1N0MxMS44Njg5IDI5Ljk4NSAxMS44NjYxIDMwLjIzNDQgMTEuODY4OSAzMC40ODM3QzExLjg2ODkgMzAuNDk1IDExLjg2ODkgMzAuNTA0OCAxMS44Njg5IDMwLjUxNjFDMTEuODY4OSAzMS4wNDU4IDEyLjMxODMgMzEuNDk1MiAxMi44NDggMzEuNDk1MkgxMy4yMzk3TDEzLjIzNTQgMzEuNDk2NlpNMjYuNTU5NiAyMC41NzAyVjIzLjM1NjhIMjYuMDIyOEMyNS40OTg4IDIzLjM1ODIgMjQuOTczMyAyMy4zNTk2IDI0LjQ0OTIgMjMuMzU5NkMyMy44MTM5IDIzLjM1OTYgMjMuMTc3MSAyMy4zNjEgMjIuNTQxOCAyMy4zNjI0QzIxLjg0MDIgMjMuMzYyNCAyMS4xNCAyMy4zNjUyIDIwLjQzODUgMjMuMzY1MkMxOS43MzU1IDIzLjM2NTIgMTkuMDMyNSAyMy4zNjggMTguMzI5NSAyMy4zNjhDMTcuNjcwMiAyMy4zNjggMTcuMDA5NSAyMy4zNjk0IDE2LjM1MDIgMjMuMzcwOEMxNS43OTY2IDIzLjM3MDggMTUuMjQyOSAyMy4zNzIzIDE0LjY4OTMgMjMuMzczN0MxNC40MDMzIDIzLjM3MzcgMTQuMTE3MyAyMy4zNzM3IDEzLjgzMjggMjMuMzczN0MxMy44MzI4IDIyLjY2OTMgMTMuODM0MiAyMS45NjQ5IDEzLjgzNTYgMjEuMjU5MUMxMy44MzU2IDIwLjQwOTYgMTMuODM4NCAxOS41NTg3IDEzLjgzODQgMTguNzA5MkMxNC4wMDg4IDE4LjcwOTIgMTQuMTc5MyAxOC43MDkyIDE0LjM0OTggMTguNzA5MkMxNC44NzM4IDE4LjcwOTIgMTUuMzk5MyAxOC43MDc4IDE1LjkyMzQgMTguNzA2NEMxNi41NTg3IDE4LjcwNjQgMTcuMTk1NSAxOC43MDUgMTcuODMwOCAxOC43MDM2QzE4LjUzMjQgMTguNzAzNiAxOS4yMzI2IDE4LjcwMDggMTkuOTM0MSAxOC43MDA4QzIwLjYzNzEgMTguNzAwOCAyMS4zNDAxIDE4LjY5OCAyMi4wNDMxIDE4LjY5OEMyMi43MDI0IDE4LjY5OCAyMy4zNjMxIDE4LjY5NjYgMjQuMDIyNCAxOC42OTUxQzI0LjU3NiAxOC42OTUxIDI1LjEyOTcgMTguNjkzNyAyNS42ODMzIDE4LjY5MjNDMjUuOTc0OSAxOC42OTIzIDI2LjI2NjUgMTguNjkyMyAyNi41NTgyIDE4LjY5MjNWMjAuNTcwMkgyNi41NTk2Wk0yNC40OTk5IDI5LjUzODRIMTMuODIyOUMxMy44MjI5IDI5LjIyNzEgMTMuODIyOSAyOC45MTcyIDEzLjgyMjkgMjguNjA1OEMxMy44MjI5IDI3LjkxOTggMTMuODI0MyAyNy4yMzIzIDEzLjgyNTcgMjYuNTQ2MkMxMy44MjU3IDI2LjE0MzMgMTMuODI1NyAyNS43NDA0IDEzLjgyNzEgMjUuMzM2MUMxMy45OTkgMjUuMzM2MSAxNC4xNzA5IDI1LjMzNjEgMTQuMzQyNyAyNS4zMzYxQzE0Ljg2NjggMjUuMzM2MSAxNS4zOTIzIDI1LjMzNDcgMTUuOTE2MyAyNS4zMzMzQzE2LjU1MTcgMjUuMzMzMyAxNy4xODg0IDI1LjMzMTggMTcuODIzOCAyNS4zMzA0QzE4LjUyNTQgMjUuMzMwNCAxOS4yMjU1IDI1LjMyNzYgMTkuOTI3MSAyNS4zMjc2QzIwLjYzMDEgMjUuMzI3NiAyMS4zMzMgMjUuMzI0OCAyMi4wMzYgMjUuMzI0OEMyMi42OTUzIDI1LjMyNDggMjMuMzU2IDI1LjMyMzQgMjQuMDE1MyAyNS4zMjJDMjQuNTY5IDI1LjMyMiAyNS4xMjI2IDI1LjMyMDYgMjUuNjc2MyAyNS4zMTkyQzI1Ljk2OTMgMjUuMzE5MiAyNi4yNjM3IDI1LjMxOTIgMjYuNTU2NyAyNS4zMTkyVjI5LjU0MTJIMjQuNDk3MUwyNC40OTk5IDI5LjUzODRaTTE1LjkwNSAxMi4zMTJDMTYuNTQ3NCAxMi4zMTIgMTcuMTg5OCAxMi4zMTA2IDE3LjgzMzcgMTIuMzA5MkMxOC41MzggMTIuMzA5MiAxOS4yNDI0IDEyLjMwNjQgMTkuOTQ1NCAxMi4zMDY0QzIwLjY1MjYgMTIuMzA2NCAyMS4zNjEyIDEyLjMwMzYgMjIuMDY4NCAxMi4zMDM2QzIyLjczMTkgMTIuMzAzNiAyMy4zOTQxIDEyLjMwMjIgMjQuMDU3NiAxMi4zMDA3QzI0LjYxODMgMTIuMzAwNyAyNS4xNzc2IDEyLjI5OTMgMjUuNzM4MyAxMi4yOTc5QzI2LjAxMyAxMi4yOTc5IDI2LjI4NzcgMTIuMjk3OSAyNi41NjI0IDEyLjI5NzlWMTYuNzM3QzI2LjM4NDkgMTYuNzM3IDI2LjIwODggMTYuNzM3IDI2LjAzMTMgMTYuNzM3QzI1LjUwNzIgMTYuNzM3IDI0Ljk4MTcgMTYuNzM4NCAyNC40NTc3IDE2LjczOThDMjMuODIyMyAxNi43Mzk4IDIzLjE4NTYgMTYuNzQxMiAyMi41NTAyIDE2Ljc0MjZDMjEuODQ4NiAxNi43NDI2IDIxLjE0ODUgMTYuNzQ1NCAyMC40NDY5IDE2Ljc0NTRDMTkuNzQzOSAxNi43NDU0IDE5LjA0MSAxNi43NDgyIDE4LjMzOCAxNi43NDgyQzE3LjY3ODcgMTYuNzQ4MiAxNy4wMTggMTYuNzQ5NiAxNi4zNTg3IDE2Ljc1MUMxNS44MDUgMTYuNzUxIDE1LjI1MTQgMTYuNzUyNSAxNC42OTc3IDE2Ljc1MzlDMTQuNDEzMiAxNi43NTM5IDE0LjEyODYgMTYuNzUzOSAxMy44NDQgMTYuNzUzOUMxMy44NDQgMTYuNDY1MSAxMy44NDQgMTYuMTc0OSAxMy44NDQgMTUuODg2MUMxMy44NDQgMTUuMTUzNSAxMy44NDU0IDE0LjQyMjMgMTMuODQ2OCAxMy42ODk4QzEzLjg0NjggMTMuMjMxOSAxMy44NDY4IDEyLjc3MjcgMTMuODQ4MiAxMi4zMTQ4QzE0LjAxMDMgMTIuMzE0OCAxNC4xNzA5IDEyLjMxNDggMTQuMzMyOSAxMi4zMTQ4QzE0Ljg1NjkgMTIuMzE0OCAxNS4zODI0IDEyLjMxMzQgMTUuOTA2NSAxMi4zMTJIMTUuOTA1WiIgZmlsbD0iIzAwODZGRiIvPgo8cGF0aCBkPSJNMzMuMDU0MyA0LjI0OTVIOC4yNTg2MUM3LjkyNDczIDQuMjQ5NSA3LjU4OTQ0IDQuMjQ4MDkgNy4yNTQxNSA0LjI0OTVDNy4yNDAwNyA0LjI0OTUgNy4yMjQ1NyA0LjI0OTUgNy4yMTA0OCA0LjI0OTVDNi42ODA3OSA0LjI0OTUgNi4yMjk5OCA0LjY5ODg5IDYuMjI5OTggNS4yM1Y5LjMwOTc5QzYuMjI5OTggOS44MjI1OCA2LjY4MDc5IDEwLjMxMjggNy4yMDkwNyAxMC4yODg5QzcuNzQwMTggMTAuMjY0OSA4LjE4ODE3IDkuODU3OCA4LjE4ODE3IDkuMzA5NzlWNi4yMTA1SDMyLjAwMzRDMzIuMDI1OSA2LjIxMDUgMzIuMDQ5OSA2LjIxMDUgMzIuMDcyNCA2LjIxMDVWOS4wODQzOUMzMi4wNzI0IDkuNTk3MTggMzIuNTIzMiAxMC4wODc0IDMzLjA1MTUgMTAuMDYzNUMzMy41ODI2IDEwLjAzOTUgMzQuMDMwNiA5LjYzMjQgMzQuMDMwNiA5LjA4NDM5VjUuMjNDMzQuMDMwNiA0LjcwMDMgMzMuNTgxMiA0LjI1MDkxIDMzLjA1MTUgNC4yNTA5MUwzMy4wNTQzIDQuMjQ5NVoiIGZpbGw9IiMwMDg2RkYiLz4KPHBhdGggZD0iTTMzLjAzNzMgMzEuNjk2NUMzMi41MDYyIDMxLjcyMDUgMzIuMDU4MiAzMi4xMjc2IDMyLjA1ODIgMzIuNjc1NlYzNS42MjE0SDguMjQxNTdDOC4yMTkwMyAzNS42MjE0IDguMTk1MDggMzUuNjIxNCA4LjE3MjU0IDM1LjYyMTRWMzIuNjMwNUM4LjE3MjU0IDMyLjExNzggNy43MjE3NCAzMS42Mjc1IDcuMTkzNDUgMzEuNjUxNEM2LjY2MjM0IDMxLjY3NTQgNi4yMTQzNiAzMi4wODExIDYuMjE0MzYgMzIuNjMwNVYzNi42MDE5QzYuMjE0MzYgMzcuMTMxNiA2LjY2Mzc1IDM3LjU4MSA3LjE5MzQ1IDM3LjU4MUgzMS45ODkyQzMyLjMyNDUgMzcuNTgxIDMyLjY1OTggMzcuNTgzOCAzMi45OTM2IDM3LjU4MUMzMy4wMDc3IDM3LjU4MSAzMy4wMjMyIDM3LjU4MSAzMy4wMzczIDM3LjU4MUMzMy41NjcgMzcuNTgxIDM0LjAxNjQgMzcuMTMxNiAzNC4wMTY0IDM2LjYwMTlWMzIuNjc3QzM0LjAxNjQgMzIuMTY0MiAzMy41NjU2IDMxLjY3NCAzMy4wMzczIDMxLjY5NzlWMzEuNjk2NVoiIGZpbGw9IiMwMDg2RkYiLz4KPC9zdmc+Cg==" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-official-database.svg" download="mgc-official-database.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc object storage s3 (flat)" data-cat="oficial (flat)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-official-object-storage.svg" alt="[OFICIAL] MGC Object Storage S3 (Flat)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Object Storage S3 (Flat)</h3>
+        <span class="category">Oficial (Flat)</span>
+        <p class="desc">Armazenamento S3 (Glifo oficial Magalu)</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDEiIHZpZXdCb3g9IjAgMCA0MCA0MSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIxLjQ3NzIgMjEuNzIzN0MyMS44NDc3IDIxLjkwNjkgMjIuMjM5NCAyMi4wNTYyIDIyLjY0OTMgMjIuMTE2OEMyMi44OTE2IDIyLjE1MzQgMjMuMTMzOSAyMi4xODU4IDIzLjM3OSAyMi4xODU4QzIzLjYzNCAyMi4xODU4IDIzLjg4NzYgMjIuMTUyIDI0LjEzOTggMjIuMTExMkMyNC4zMDYgMjIuMDg0NCAyNC40NzA4IDIyLjA0NDkgMjQuNjMgMjEuOTkyOEMyNC44NTk3IDIxLjkxNjcgMjUuMDg1MSAyMS44MjI0IDI1LjMwMDYgMjEuNzEzOUMyNS40NDcxIDIxLjY0MDYgMjUuNTg4IDIxLjU1NDcgMjUuNzIwNCAyMS40NTg5QzI1LjkxMzQgMjEuMzIwOCAyNi4xMDUgMjEuMTcyOSAyNi4yNzY5IDIxLjAwNjdDMjYuNDUxNiAyMC44Mzc2IDI2LjU5ODEgMjAuNjQ4OSAyNi43NDQ2IDIwLjQ1NDRDMjYuOTkyNSAyMC4xMjc2IDI3LjE2ODYgMTkuNzU3MSAyNy4zMDgxIDE5LjM3MjVDMjcuMzY0NCAxOS4yMTc2IDI3LjQwODEgMTkuMDU3IDI3LjQzOTEgMTguODk0OUMyNy40ODcgMTguNjQ3IDI3LjUyMDggMTguMzkyIDI3LjUyOTMgMTguMTM4NEMyNy41MzQ5IDE3Ljk3MjIgMjcuNTI3OSAxNy44MDc0IDI3LjUwNjcgMTcuNjQyNkMyNy40NzU3IDE3LjM5MTggMjcuNDQzMyAxNy4xNDM5IDI3LjM3NDMgMTYuOTAwMUMyNy4zMDY3IDE2LjY2NDkgMjcuMjEwOSAxNi40MzY3IDI3LjEwOCAxNi4yMTQxQzI3LjA0MDQgMTYuMDY3NiAyNi45NjE1IDE1LjkyNTMgMjYuODcyOCAxNS43OTE0QzI2Ljc0MDQgMTUuNTkgMjYuNTkxIDE1LjM5NyAyNi40MjkgMTUuMjE4MUMyNi4zMjIgMTUuMDk4MyAyNi4yMDUgMTQuOTg3IDI2LjA4MTEgMTQuODg1NkMyNS44OTUxIDE0LjczMzUgMjUuNzAyMSAxNC41ODI3IDI1LjQ5NSAxNC40NjAyQzI1LjI4NTEgMTQuMzM0OCAyNS4wNTk3IDE0LjI0MDQgMjQuODMyOSAxNC4xNDg4QzI0LjQ0NTUgMTMuOTkxIDI0LjAyODUgMTMuOTIwNiAyMy42MTQzIDEzLjg4OTZDMjMuNDQ2NyAxMy44NzY5IDIzLjI3NjIgMTMuODc4MyAyMy4xMDg2IDEzLjg5MjRDMjIuODYwNiAxMy45MTM2IDIyLjYwOTkgMTMuOTQ2IDIyLjM2NzYgMTQuMDA1MUMyMi4yMDU1IDE0LjA0NDYgMjIuMDQ2NCAxNC4wOTY3IDIxLjg5MjggMTQuMTYxNUMyMS42NjYgMTQuMjU1OSAyMS40NDM0IDE0LjM1MDMgMjEuMjMzNSAxNC40NzcxQzIxLjAyOTIgMTQuNjAxIDIwLjgzOSAxNC43NDkgMjAuNjU1OSAxNC45MDExQzIwLjUzMDUgMTUuMDA1NCAyMC40MTM2IDE1LjExOTUgMjAuMzA1MSAxNS4yNDJDMjAuMDM4OSAxNS41NDM1IDE5Ljc5OTQgMTUuODc2IDE5LjYzNDYgMTYuMjQzN0MxOS41MzQ1IDE2LjQ2NzYgMTkuNDM3MyAxNi42OTQ1IDE5LjM3MjUgMTYuOTMyNUMxOS4zMDYzIDE3LjE3NDggMTkuMjcyNSAxNy40MjcgMTkuMjQ0MyAxNy42NzY0QzE5LjE5NzggMTguMDkzNCAxOS4yNDAxIDE4LjUxODggMTkuMzIzMiAxOC45MjczQzE5LjM1NTYgMTkuMDg5NCAxOS40MDA3IDE5LjI0ODUgMTkuNDU4NSAxOS40MDIxQzE5LjU0MyAxOS42MzAzIDE5LjYzODggMTkuODU4NSAxOS43NTg1IDIwLjA3MTNDMTkuODc2OSAyMC4yODQgMjAuMDIzNCAyMC40NzQyIDIwLjE3NDEgMjAuNjY1OEMyMC4yNzI3IDIwLjc5MjYgMjAuMzc5OCAyMC45MTIzIDIwLjQ5NjcgMjEuMDIyMkMyMC42NzE0IDIxLjE4ODQgMjAuODY0NCAyMS4zMzc3IDIxLjA2MTYgMjEuNDc1OEMyMS4xOTQxIDIxLjU2ODggMjEuMzMyMSAyMS42NTE5IDIxLjQ3NzIgMjEuNzIyM1YyMS43MjM3Wk0yMS4zNTQ3IDE3LjE3NzdDMjEuNDI5MyAxNy4wMTg1IDIxLjUxNjcgMTYuODY2MyAyMS42MTY3IDE2LjcyMjZDMjEuNzUxOSAxNi41NTc4IDIxLjkwMjcgMTYuNDA1NyAyMi4wNjg5IDE2LjI3MDRDMjIuMjEyNiAxNi4xNzA0IDIyLjM2NjEgMTYuMDgzMSAyMi41MjM5IDE2LjAwODRDMjIuNzA1NyAxNS45NDA4IDIyLjg5MyAxNS44ODg2IDIzLjA4MzIgMTUuODU0OEMyMy4yODA0IDE1LjgzNjUgMjMuNDc3NyAxNS44MzY1IDIzLjY3NDkgMTUuODU0OEMyMy44NjUxIDE1Ljg4ODYgMjQuMDUyNCAxNS45NDA4IDI0LjIzNDIgMTYuMDA4NEMyNC4zOTM0IDE2LjA4MzEgMjQuNTQ1NSAxNi4xNzA0IDI0LjY4OTIgMTYuMjcwNEMyNC44NTQgMTYuNDA1NyAyNS4wMDYyIDE2LjU1NjQgMjUuMTQxNCAxNi43MjI2QzI1LjI0MTQgMTYuODY2MyAyNS4zMjg4IDE3LjAxOTkgMjUuNDAzNCAxNy4xNzc3QzI1LjQ3MTEgMTcuMzU5NCAyNS41MjMyIDE3LjU0NjggMjUuNTU3IDE3LjczNjlDMjUuNTc1MyAxNy45MzQyIDI1LjU3NTMgMTguMTMxNCAyNS41NTcgMTguMzI4NkMyNS41MjMyIDE4LjUxODggMjUuNDcxMSAxOC43MDYyIDI1LjQwMzQgMTguODg3OUMyNS4zMjg4IDE5LjA0NzEgMjUuMjQxNCAxOS4xOTkyIDI1LjE0MTQgMTkuMzQyOUMyNS4wMDYyIDE5LjUwNzggMjQuODU1NCAxOS42NTk5IDI0LjY4OTIgMTkuNzk1MUMyNC41NDU1IDE5Ljg5NTIgMjQuMzkxOSAxOS45ODI1IDI0LjIzNDIgMjAuMDU3MkMyNC4wNTI0IDIwLjEyNDggMjMuODY1MSAyMC4xNzY5IDIzLjY3MzUgMjAuMjEwN0MyMy41NzQ5IDIwLjIxOTIgMjMuNDc3NyAyMC4yMjYyIDIzLjM3OSAyMC4yMjYyQzIzLjI4MDQgMjAuMjI2MiAyMy4xODMyIDIwLjIyMDYgMjMuMDg2IDIwLjIxMDdDMjIuODk0NCAyMC4xNzY5IDIyLjcwNzEgMjAuMTI0OCAyMi41MjM5IDIwLjA1NzJDMjIuMzY0NyAxOS45ODI1IDIyLjIxMjYgMTkuODk1MiAyMi4wNjg5IDE5Ljc5NTFDMjEuOTA0MSAxOS42NTk5IDIxLjc1MTkgMTkuNTA5MiAyMS42MTY3IDE5LjM0MjlDMjEuNTE2NyAxOS4xOTkyIDIxLjQyOTMgMTkuMDQ1NyAyMS4zNTQ3IDE4Ljg4NzlDMjEuMjg3IDE4LjcwNjIgMjEuMjM0OSAxOC41MTg4IDIxLjIwMTEgMTguMzI4NkMyMS4xODI4IDE4LjEzMTQgMjEuMTgyOCAxNy45MzQyIDIxLjIwMTEgMTcuNzM2OUMyMS4yMzQ5IDE3LjU0NTQgMjEuMjg3IDE3LjM1OTQgMjEuMzU0NyAxNy4xNzc3WiIgZmlsbD0iIzAwODZGRiIvPgo8cGF0aCBkPSJNMTUuMTU3MyAxMS4xNDExSDExLjg1NTJDMTEuMzI1NSAxMS4xNDExIDEwLjg3NjEgMTEuNTkwNSAxMC44NzYxIDEyLjEyMDJWMjguOTU3N0MxMC44NzYxIDI5LjE4NDYgMTAuODc0NyAyOS40MTI4IDEwLjg3NjEgMjkuNjQxQzEwLjg3NjEgMjkuNjUwOSAxMC44NzYxIDI5LjY2MDcgMTAuODc2MSAyOS42NzA2QzEwLjg3NjEgMzAuMjAwMyAxMS4zMjU1IDMwLjY0OTcgMTEuODU1MiAzMC42NDk3SDE2LjgzNjZDMTYuOTM2NiAzMC42NDk3IDE3LjAzOCAzMC42Mjg1IDE3LjEzNjcgMzAuNTk2MUMxNy4yODQ2IDMwLjU1MTEgMTcuNDIyNiAzMC40NzkyIDE3LjUyOTcgMzAuMzYzN0MxNy43MDAyIDMwLjE5MzIgMTcuODI3IDI5LjkxNTcgMTcuODE3MSAyOS42NzA2VjEyLjgzM0MxNy44MTcxIDEyLjYwNjIgMTcuODE4NSAxMi4zNzggMTcuODE3MSAxMi4xNDk4QzE3LjgxNzEgMTIuMTM5OSAxNy44MTcxIDEyLjEzMDEgMTcuODE3MSAxMi4xMjAyQzE3LjgxNzEgMTEuNTkwNSAxNy4zNjc3IDExLjE0MTEgMTYuODM4IDExLjE0MTFIMTUuMTU4OEgxNS4xNTczWk0xMi44MzU3IDI4LjY5MTVWMTMuMTAwN0gxNS44NTc1VjI4LjY5MTVIMTIuODM1N1oiIGZpbGw9IiMwMDg2RkYiLz4KPHBhdGggZD0iTTIwLjkyNDMgMzAuMTk2MUMyMS4xMTU5IDMwLjM3MjEgMjEuMzUxMiAzMC40ODM0IDIxLjYxNzQgMzAuNDgzNEgzMC4zNzk5QzMwLjQ5ODMgMzAuNDgzNCAzMC42MTggMzAuNDgzNCAzMC43MzY0IDMwLjQ4MzRDMzAuNzQyIDMwLjQ4MzQgMzAuNzQ2MiAzMC40ODM0IDMwLjc1MTkgMzAuNDgzNEMzMC44NTE5IDMwLjQ4MzQgMzAuOTUzMyAzMC40NjIzIDMxLjA1MTkgMzAuNDI5OUMzMS4xOTk4IDMwLjM4NDggMzEuMzM3OSAzMC4zMTMgMzEuNDQ1IDMwLjE5NzVDMzEuNTE5NiAzMC4xMjg0IDMxLjU3MzIgMzAuMDQ1MyAzMS42MTI2IDI5Ljk1NTJDMzEuNjMzNyAyOS45MTcxIDMxLjY1MjEgMjkuODc3NyAzMS42Njc2IDI5LjgzNjhDMzEuNzE0IDI5LjczMjYgMzEuNzM2NiAyOS42MjI3IDMxLjczMjQgMjkuNTA0NFYyNS4xOTY0QzMxLjczMjQgMjQuOTk2MyAzMS43MzM4IDI0Ljc5NzcgMzEuNzMyNCAyNC41OTc2VjI0LjU4OTJDMzEuNzM4IDI0LjQ1MzkgMzEuNzA5OCAyNC4zMjg2IDMxLjY0NzggMjQuMjExNkMzMS42MDg0IDI0LjA5MDUgMzEuNTQwOCAyMy45ODQ4IDMxLjQ0NSAyMy44OTYxQzMxLjI1MzQgMjMuNzIgMzEuMDE4MSAyMy42MDg3IDMwLjc1MTkgMjMuNjA4N0gyMS45ODkzQzIxLjg2OTYgMjMuNjA4NyAyMS43NTEzIDIzLjYwODcgMjEuNjMyOSAyMy42MDg3QzIxLjYyNzMgMjMuNjA4NyAyMS42MjMxIDIzLjYwODcgMjEuNjE3NCAyMy42MDg3QzIxLjQ4MjIgMjMuNjAzIDIxLjM1NjggMjMuNjMxMiAyMS4yMzk5IDIzLjY5MzJDMjEuMTE4NyAyMy43MzI2IDIxLjAxMzEgMjMuODAwMyAyMC45MjQzIDIzLjg5NjFDMjAuNzQ4MiAyNC4wODc3IDIwLjYzNjkgMjQuMzIyOSAyMC42MzY5IDI0LjU4OTJWMjguODk3MkMyMC42MzY5IDI5LjA5NzIgMjAuNjM1NSAyOS4yOTU5IDIwLjYzNjkgMjkuNDk1OVYyOS41MDQ0QzIwLjYzMTMgMjkuNjM5NiAyMC42NTk1IDI5Ljc2NSAyMC43MjE1IDI5Ljg4MTlDMjAuNzYwOSAzMC4wMDMxIDIwLjgyODUgMzAuMTA4NyAyMC45MjQzIDMwLjE5NzVWMzAuMTk2MVpNMjMuNTA5NCAyNS41NjgzSDI5Ljc3MjhWMjguNTIzOUgyMi41OTY1VjI1LjU2ODNIMjMuNTA5NFoiIGZpbGw9IiMwMDg2RkYiLz4KPHBhdGggZD0iTTcuNjYyNjMgMTAuMjg4OEM4LjE5MzczIDEwLjI2NDggOC42NDE3MiA5Ljg1NzcxIDguNjQxNzIgOS4zMDk3VjYuMjEwNDJIMzIuNDU2OUMzMi40Nzk0IDYuMjEwNDIgMzIuNTAzNCA2LjIxMDQyIDMyLjUyNTkgNi4yMTA0MlY5LjA4NDNDMzIuNTI1OSA5LjU5NzA5IDMyLjk3NjcgMTAuMDg3MyAzMy41MDUgMTAuMDYzNEMzNC4wMzYxIDEwLjAzOTQgMzQuNDg0MSA5LjYzMjMxIDM0LjQ4NDEgOS4wODQzVjUuMjI5OTJDMzQuNDg0MSA0LjcwMDIzIDM0LjAzNDcgNC4yNTA4MyAzMy41MDUgNC4yNTA4M0g4LjcxMDc1QzguMzc2ODcgNC4yNDk0MiA4LjA0MTU5IDQuMjQ4MDIgNy43MDYzIDQuMjQ5NDJDNy42OTIyMSA0LjI0OTQyIDcuNjc2NzIgNC4yNDk0MiA3LjY2MjYzIDQuMjQ5NDJDNy4xMzI5MyA0LjI0OTQyIDYuNjgyMTMgNC42OTg4MiA2LjY4MjEzIDUuMjI5OTJWOS4zMDk3QzYuNjgyMTMgOS44MjI0OSA3LjEzMjkzIDEwLjMxMjcgNy42NjEyMiAxMC4yODg4SDcuNjYyNjNaIiBmaWxsPSIjMDA4NkZGIi8+CjxwYXRoIGQ9Ik0xMy4wMDAzIDM3LjU4MDhIMzIuNDM5OEMzMi43NzUxIDM3LjU4MDggMzMuMTEwNCAzNy41ODM3IDMzLjQ0NDMgMzcuNTgwOEMzMy40NTg0IDM3LjU4MDggMzMuNDczOSAzNy41ODA4IDMzLjQ4OCAzNy41ODA4QzM0LjAxNzYgMzcuNTgwOCAzNC40NjcgMzcuMTMxNCAzNC40NjcgMzYuNjAxN1YzMi42NzY5QzM0LjQ2NyAzMi4xNjQxIDM0LjAxNjIgMzEuNjczOSAzMy40ODggMzEuNjk3OEMzMi45NTY4IDMxLjcyMTggMzIuNTA4OSAzMi4xMjg5IDMyLjUwODkgMzIuNjc2OVYzNS42MjI3SDguNjkzNzFDOC42NzExNyAzNS42MjI3IDguNjQ3MjMgMzUuNjIyNyA4LjYyNDY5IDM1LjYyMjdWMzIuNjMxOEM4LjYyNDY5IDMyLjExOTEgOC4xNzM4OCAzMS42Mjg4IDcuNjQ1NTkgMzEuNjUyOEM3LjExNDQ5IDMxLjY3NjcgNi42NjY1IDMyLjA4MjQgNi42NjY1IDMyLjYzMThWMzYuNjAzMkM2LjY2NjUgMzcuMTMyOCA3LjExNTkgMzcuNTgyMiA3LjY0NTU5IDM3LjU4MjJIMTMuMDAxN0wxMy4wMDAzIDM3LjU4MDhaIiBmaWxsPSIjMDA4NkZGIi8+Cjwvc3ZnPgo=" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-official-object-storage.svg" download="mgc-official-object-storage.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc block storage (flat)" data-cat="oficial (flat)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-official-block-storage.svg" alt="[OFICIAL] MGC Block Storage (Flat)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Block Storage (Flat)</h3>
+        <span class="category">Oficial (Flat)</span>
+        <p class="desc">Volumes SSD persistentes (Glifo oficial Magalu)</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTguOTg3MyA4Ljc5NTlIOC45ODYzM0w4Ljk4NzMgOC44MDE3NlYxMi41MzcxTDguOTg2MzMgMTIuNTRMOC45NzY1NiAxMi41NTU3TDguOTczNjMgMTIuNTYxNUg4Ljk3MjY2QzguOTY4NTggMTIuNTYzMiA4Ljk2MTg4IDEyLjU2NjYgOC45NTIxNSAxMi41NjkzTDguOTM4NDggMTIuNTczMkM4LjkyNzk3IDEyLjU3NjUgOC45MTk0OSAxMi41NzgyIDguOTE0MDYgMTIuNTc5MUM4LjkwODk4IDEyLjU4IDguOTA3NDggMTIuNTgwMSA4LjkwOTE4IDEyLjU4MDFIMy42NTcyM1YxOC45Mzc1TDQuMTU1MjcgMTguOTM5NUw0LjgzNDk2IDE4Ljk0MTRMNy4zNzg5MSAxOC45NDA0QzguMzU5NDMgMTguOTM5NiA5LjMzOTA5IDE4LjkzODUgMTAuMzE5MyAxOC45Mzg1SDEwLjMyMDNDMTEuMTMwMyAxOC45Mzc3IDExLjk0MTMgMTguOTM2NSAxMi43NTEgMTguOTM2NUgxMy42ODA3TDEzLjY4MjYgMTguNDM4NUMxMy42ODM1IDE4LjIyNiAxMy42ODc1IDE3Ljk4NTYgMTMuNjg3NSAxNy43NjQ2QzEzLjY4ODggMTcuMzU1MSAxMy42OTAzIDE2Ljk0NTUgMTMuNjkxNCAxNi41MzYxQzEzLjY5MjUgMTYuMTI2OCAxMy42OTMgMTUuNzE3NyAxMy42OTQzIDE1LjMwODZDMTMuNjk3IDE0LjM2MjggMTMuNjk5NSAxMy40MTc2IDEzLjcwMjEgMTIuNDcyN0MxMy43MDMgMTIuMDgyMSAxMy43MDQ5IDExLjY5MDggMTMuNzA2MSAxMS4yOTk4QzEzLjcwNzIgMTAuOTA4OSAxMy43MDgxIDEwLjUxNzggMTMuNzA5IDEwLjEyN0MxMy43MDk0IDkuOTYzNDggMTMuNzA5NSA5Ljc5OTk5IDEzLjcxIDkuNjM2NzJDMTMuNzEwNCA5LjQ3NTY1IDEzLjcwOTUgOS4zMTQ1OCAxMy43MSA5LjE1MzMyQzEzLjcwODggOS4xNTg0MiAxMy43MDg4IDkuMTUzNCAxMy43MjE3IDkuMTQxNkMxMy43MzcxIDkuMTI3NTIgMTMuNzU5OSA5LjExNzMzIDEzLjc4NTIgOS4xMTYyMUgyMC4zNDA4VjUuMDYwNTVIOC45ODczVjguNzk1OVpNMy42NTcyMyAxMi41MjA1SDguODMyMDNWOC44MjAzMUgzLjY1NzIzVjEyLjUyMDVaTTMuNjU3MjMgOC43NTk3N0g4LjgzMjAzVjUuMDU5NTdIMy42NTcyM1Y4Ljc1OTc3Wk0zLjQ4OTI2IDUuMDc2MTdDMy40ODgxOSA1LjA3OTMgMy40ODc2NiA1LjA4MjA1IDMuNDg3MyA1LjA4MzAxQzMuNDg3NjggNS4wODIwMyAzLjQ4NzM3IDUuMDgxNDcgMy40ODgyOCA1LjA3OTFDMy40ODg1NiA1LjA3ODM3IDMuNDg4ODggNS4wNzcxNyAzLjQ4OTI2IDUuMDc2MTdaTTMuNTAwOTggNS4wNDE5OUwzLjUwMTk1IDUuMDQyOTdDMy41MDI1NiA1LjA0MTE1IDMuNTAyMzcgNS4wMzg4NSAzLjUwMjkzIDUuMDM3MTFDMy41MDY2MSA1LjAzMDU2IDMuNTExIDUuMDI2MzEgMy41MTM2NyA1LjAyMjQ2TDMuNTE3NTggNS4wMjE0OEwzLjUzMDI3IDUuMDE0NjVDMy41NDI4OCA1LjAwODY0IDMuNTQ4MTEgNS4wMDcxIDMuNTQ4ODMgNS4wMDY4NEwzLjU2MTUyIDUuMDAxOTVMMy41NjY0MSA1SDMuNTg3ODlDMy42NTgyNSA1IDMuNzI0NDkgNS4wMDAyMSAzLjc5MDA0IDUuMDAwOThIMjAuNDQxNEMyMC40NDc2IDUuMDAwNzIgMjAuNDY1IDUuMDAzMjEgMjAuNDg0NCA1LjAyMTQ4QzIwLjQ5MjEgNS4wMjg4NiAyMC40OTY4IDUuMDM1NzYgMjAuNDk5IDUuMDQwMDRWOS4xMzY3MkMyMC40OTc4IDkuMTM4ODIgMjAuNDk1MyA5LjE0MjkgMjAuNDg5MyA5LjE0ODQ0QzIwLjQ3MjkgOS4xNjM0NiAyMC40NDgxIDkuMTc0NzUgMjAuNDIwOSA5LjE3NDhIMTMuODcyMUwxMy44NzAxIDkuNjcyODVDMTMuODY5MyA5Ljg4NDUxIDEzLjg2NTMgMTAuMTI0OCAxMy44NjUyIDEwLjM0NTdDMTMuODYzOSAxMC43NTUxIDEzLjg2MjQgMTEuMTY1IDEzLjg2MTMgMTEuNTc0MkMxMy44NjAyIDExLjk4MzQgMTMuODU5NyAxMi4zOTI3IDEzLjg1ODQgMTIuODAxOFYxMi44MDI3TDEzLjg1MDYgMTUuNjM4N0MxMy44NDk3IDE2LjAyOTEgMTMuODQ3OCAxNi40MTk3IDEzLjg0NjcgMTYuODEwNUMxMy44NDU2IDE3LjIwMTMgMTMuODQ0NiAxNy41OTI2IDEzLjg0MzggMTcuOTgzNEMxMy44NDMzIDE4LjE0NjkgMTMuODQzMiAxOC4zMTAzIDEzLjg0MjggMTguNDczNkMxMy44NDIzIDE4LjYzNDYgMTMuODQyMiAxOC43OTU4IDEzLjg0MTggMTguOTU3QzEzLjg0MDYgMTguOTU5MiAxMy44Mzc0IDE4Ljk2NCAxMy44MzExIDE4Ljk2OTdDMTMuODE0NyAxOC45ODQ1IDEzLjc4OTYgMTguOTk1MSAxMy43NjI3IDE4Ljk5NTFIMTIuNTA2OEMxMS42NTkgMTguOTk1OSAxMC44MTE0IDE4Ljk5NzEgOS45NjM4NyAxOC45OTcxSDkuOTYyODlDOC45ODIyOCAxOC45OTc5IDguMDAyOCAxOC45OTggNy4wMjI0NiAxOC45OThINy4wMjE0OEM2LjIxMTY4IDE4Ljk5ODkgNS40MDEyNyAxOSA0LjU5MTggMTlIMy41NzkxQzMuNTUyMzYgMTkgMy41Mjc0NSAxOC45ODg5IDMuNTEwNzQgMTguOTczNkMzLjUwNDk2IDE4Ljk2ODMgMy41MDIzNiAxOC45NjQyIDMuNTAwOTggMTguOTYxOVY1LjA0MTk5WiIgZmlsbD0iIzAwODZGRiIgc3Ryb2tlPSIjMDA4NkZGIi8+CjxwYXRoIGQ9Ik0yMC40MjA4IDExLjI1MTVIMjAuMDQ3N0MxOS43NDg4IDExLjI1MTUgMTkuNDUwOCAxMS4yNTE1IDE5LjE1MTkgMTEuMjUxNUgxNy4xMzIzQzE2Ljk4MTEgMTEuMjUxNSAxNi44Mjk4IDExLjI0OTggMTYuNjc3OCAxMS4yNTE1QzE2LjY3NiAxMS4yNTE1IDE2LjY3MzMgMTEuMjUxNSAxNi42NzE2IDExLjI1MTVDMTYuMzU4NSAxMS4yNTE1IDE2LjA5MzMgMTEuNDk0NCAxNi4wOTMzIDExLjc4MTFWMTguNjc2NEMxNi4wOTMzIDE4Ljc2OTUgMTYuMDkzMyAxOC44NjI2IDE2LjA5MzMgMTguOTU1OEMxNi4wOTMzIDE4Ljk1OTggMTYuMDkzMyAxOC45NjM5IDE2LjA5MzMgMTguOTY3OUMxNi4wOTMzIDE5LjAyMjIgMTYuMTA1NiAxOS4wNzcyIDE2LjEyNTEgMTkuMTI5OUMxNi4xNTE2IDE5LjIxIDE2LjE5NDEgMTkuMjg0NSAxNi4yNjMgMTkuMzQyQzE2LjMwNDYgMTkuMzgyNSAxNi4zNTMyIDE5LjQxMDkgMTYuNDA2MyAxOS40MzI3QzE2LjQyOTMgMTkuNDQ0MSAxNi40NTIzIDE5LjQ1MzggMTYuNDc2MSAxOS40NjI3QzE2LjUzNzIgMTkuNDg3OCAxNi42MDI2IDE5LjQ5OTkgMTYuNjcyNSAxOS40OTc1SDE3LjA0NTZDMTcuMzQ0NSAxOS40OTc1IDE3LjY0MjUgMTkuNDk3NSAxNy45NDE0IDE5LjQ5NzVIMTkuOTYxQzIwLjExMjIgMTkuNDk3NSAyMC4yNjM0IDE5LjQ5OTEgMjAuNDE1NSAxOS40OTc1QzIwLjQxNzMgMTkuNDk3NSAyMC40MTk5IDE5LjQ5NzUgMjAuNDIxNyAxOS40OTc1QzIwLjczNDcgMTkuNDk3NSAyMSAxOS4yNTQ2IDIxIDE4Ljk2NzlWMTIuMDcyNkMyMSAxMS45Nzk1IDIxIDExLjg4NjMgMjEgMTEuNzkzMlYxMS43ODExQzIxIDExLjQ5NDQgMjAuNzM0NyAxMS4yNTE1IDIwLjQyMTcgMTEuMjUxNUgyMC40MjA4Wk0xOC4wNjg3IDE4LjQzOTFIMTcuMjUwOFYxMi4zMTA3SDE5Ljg0MjVWMTguNDM5MUgxOC4wNjg3WiIgZmlsbD0iIzAwODZGRiIvPgo8L3N2Zz4K" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-official-block-storage.svg" download="mgc-official-block-storage.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc network vpc (flat)" data-cat="oficial (flat)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-official-network.svg" alt="[OFICIAL] MGC Network VPC (Flat)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Network VPC (Flat)</h3>
+        <span class="category">Oficial (Flat)</span>
+        <p class="desc">Rede privada virtual e sub-redes (Glifo oficial Magalu)</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDEiIHZpZXdCb3g9IjAgMCA0MCA0MSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTM0LjYxNzYgMjguNjM0NUMzNC41NzYgMjguNjExNCAzNC41MzI5IDI4LjU5MTQgMzQuNDg4MyAyOC41NzQ0QzM0LjM3NDMgMjguNTIzNiAzNC4yNTQyIDI4LjQ5OSAzNC4xMjQ4IDI4LjUwMzZIMjcuOTg5MkMyNy43MDczIDI4LjUwMzYgMjcuNDIzOSAyOC41MDIgMjcuMTQyMSAyOC41MDM2QzI3LjEzNzUgMjguNTAzNiAyNy4xMzQ0IDI4LjUwMzYgMjcuMTI5OCAyOC41MDM2QzI2Ljk4MTkgMjguNDk3NCAyNi44NDQ5IDI4LjUyODIgMjYuNzE3IDI4LjU5NkMyNi41ODQ2IDI4LjYzOTEgMjYuNDY5MSAyOC43MTMgMjYuMzcyMSAyOC44MTc4QzI2LjE3OTYgMjkuMDI3MiAyNi4wNTc5IDI5LjI4NDQgMjYuMDU3OSAyOS41NzU1VjM1LjY1NzJDMjYuMDU3OSAzNS45Mzc1IDI2LjA1NjQgMzYuMjE3OCAyNi4wNTc5IDM2LjQ5ODFWMzYuNTEwNEMyNi4wNTE3IDM2LjY1ODMgMjYuMDgyNSAzNi43OTUzIDI2LjE1MDMgMzYuOTIzMkMyNi4xOTM0IDM3LjA1NTYgMjYuMjY3NCAzNy4xNzExIDI2LjM3MjEgMzcuMjY4MUMyNi41ODE1IDM3LjQ2MDYgMjYuODM4NyAzNy41ODIzIDI3LjEyOTggMzcuNTgyM0gzMy4yNjU0QzMzLjU0NzMgMzcuNTgyMyAzMy44MzA2IDM3LjU4MzggMzQuMTEyNSAzNy41ODIzQzM0LjExNzEgMzcuNTgyMyAzNC4xMjAyIDM3LjU4MjMgMzQuMTI0OCAzNy41ODIzQzM0LjI3MjYgMzcuNTg4NSAzNC40MDk3IDM3LjU1NzcgMzQuNTM3NSAzNy40ODk5QzM0LjY3IDM3LjQ0NjggMzQuNzg1NSAzNy4zNzI5IDM0Ljg4MjUgMzcuMjY4MUMzNS4wNzUgMzcuMDU4NyAzNS4xOTY3IDM2LjgwMTUgMzUuMTk2NyAzNi41MTA0VjMwLjQyODdDMzUuMTk2NyAzMC4xNDg0IDM1LjE5ODIgMjkuODY4MSAzNS4xOTY3IDI5LjU4NzhDMzUuMTk2NyAyOS41ODMyIDM1LjE5NjcgMjkuNTgwMSAzNS4xOTY3IDI5LjU3NTVDMzUuMTk2NyAyOS40NjYxIDM1LjE3MzYgMjkuMzU1MiAzNS4xMzgyIDI5LjI0NzRDMzUuMDg4OSAyOS4wODU3IDM1LjAxMDMgMjguOTM0OCAzNC44ODQxIDI4LjgxNzhDMzQuODA4NiAyOC43MzYxIDM0LjcxNzcgMjguNjc3NiAzNC42MTkyIDI4LjYzNDVIMzQuNjE3NlpNMjkuNzMyNSAzNS40NDAxSDI4LjIwMDFWMzAuNjQ1OEgzMy4wNTQ1VjM1LjQ0MDFIMjkuNzMyNVoiIGZpbGw9IiMwMDg2RkYiLz4KPHBhdGggZD0iTTI2LjM3MzYgMTMuMDc1M0MyNi41ODMgMTMuMjY3OCAyNi44NDAyIDEzLjM4OTUgMjcuMTMxMyAxMy4zODk1SDMzLjI2NjlDMzMuNTQ4OCAxMy4zODk1IDMzLjgzMjEgMTMuMzkxIDM0LjExNCAxMy4zODk1QzM0LjExODYgMTMuMzg5NSAzNC4xMjE3IDEzLjM4OTUgMzQuMTI2MyAxMy4zODk1QzM0LjI3NDEgMTMuMzk1NiAzNC40MTEyIDEzLjM2NDggMzQuNTM5IDEzLjI5NzFDMzQuNjcxNSAxMy4yNTQgMzQuNzg3IDEzLjE4IDM0Ljg4NCAxMy4wNzUzQzM1LjA3NjUgMTIuODY1OSAzNS4xOTgyIDEyLjYwODcgMzUuMTk4MiAxMi4zMTc2VjYuMTgzNDlDMzUuMTk4MiA1LjkwMTY1IDM1LjE5OTcgNS42MTgyOCAzNS4xOTgyIDUuMzM2NDVDMzUuMTk4MiA1LjMzMTgzIDM1LjE5ODIgNS4zMjg3NSAzNS4xOTgyIDUuMzI0MTNDMzUuMTk4MiA1LjIxNDc4IDM1LjE3NTEgNS4xMDM5IDM1LjEzOTcgNC45OTYwOUMzNS4wOTA0IDQuODM0MzggMzUuMDExOCA0LjY4MzQ2IDM0Ljg4NTYgNC41NjY0MUMzNC44MTAxIDQuNDg0NzkgMzQuNzE5MiA0LjQyNjI2IDM0LjYyMDcgNC4zODMxNEMzNC41NzkxIDQuMzYwMDQgMzQuNTM2IDQuMzQwMDIgMzQuNDkxMyA0LjMyMzA4QzM0LjM3NzMgNC4yNzIyNiAzNC4yNTcyIDQuMjQ3NjEgMzQuMTI3OCA0LjI1MjIzSDI3Ljk5MjJDMjcuNzEwNCA0LjI1MjIzIDI3LjQyNyA0LjI1MDY5IDI3LjE0NTIgNC4yNTIyM0MyNy4xNDA1IDQuMjUyMjMgMjcuMTM3NSA0LjI1MjIzIDI3LjEzMjggNC4yNTIyM0MyNi45ODUgNC4yNDYwNyAyNi44NDc5IDQuMjc2ODggMjYuNzIwMSA0LjM0NDY0QzI2LjU4NzYgNC4zODc3NiAyNi40NzIxIDQuNDYxNjggMjYuMzc1MSA0LjU2NjQxQzI2LjE4MjYgNC43NzU4NiAyNi4wNjA5IDUuMDMzMDUgMjYuMDYwOSA1LjMyNDEzVjExLjQ1ODJDMjYuMDYwOSAxMS43NDAxIDI2LjA1NzkgMTIuMDIzNCAyNi4wNjA5IDEyLjMwNTNWMTIuMzE3NkMyNi4wNTQ4IDEyLjQ2NTQgMjYuMDg1NiAxMi42MDI1IDI2LjE1MzMgMTIuNzMwM0MyNi4xOTY1IDEyLjg2MjggMjYuMjcwNCAxMi45NzgzIDI2LjM3NTEgMTMuMDc1M0gyNi4zNzM2Wk0zMS41MjM2IDYuMzk0NDhIMzMuMDU2VjExLjI0NzJIMjguMjAxNlY2LjM5NDQ4SDMxLjUyMzZaIiBmaWxsPSIjMDA4NkZGIi8+CjxwYXRoIGQ9Ik01Ljg3MzM2IDM3LjU4MDhIMTIuMDAyOEMxMi4yODQ3IDM3LjU4MDggMTIuNTY4MSAzNy41ODM5IDEyLjg1MTQgMzcuNTgwOEMxMi44NTYgMzcuNTgwOCAxMi44NTkxIDM3LjU4MDggMTIuODYzNyAzNy41ODA4QzEzLjQ0MjggMzcuNTgwOCAxMy45MzQxIDM3LjA4OTUgMTMuOTM0MSAzNi41MTA0VjMwLjY0NThIMTguMDc1NEMxOC4zMTU2IDMwLjY0NTggMTguNTU3NCAzMC42NDg5IDE4Ljc5NzYgMzAuNjQ1OEMxOC44MDA3IDMwLjY0NTggMTguODAzOCAzMC42NDU4IDE4LjgwODQgMzAuNjQ1OEMxOS4zODc1IDMwLjY0NTggMTkuODc4OCAzMC4xNTQ2IDE5Ljg3ODggMjkuNTc1NVYyMS44NzgyQzIwLjQ1NDggMjEuODc5OCAyMS4wMzA4IDIxLjg4MjggMjEuNjA2NyAyMS44ODQ0QzIyLjQwNiAyMS44ODc1IDIzLjIwNTMgMjEuODkwNSAyNC4wMDQ2IDIxLjg5MzZDMjQuNjkgMjEuODk2NyAyNS4zNzM4IDIxLjg5ODIgMjYuMDU5MSAyMS45MDEzVjIzLjU3MzhDMjYuMDU5MSAyMy44NTQxIDI2LjA1NzUgMjQuMTM0NCAyNi4wNTkxIDI0LjQxNDdWMjQuNDI3QzI2LjA1MjkgMjQuNTc0OSAyNi4wODM3IDI0LjcxMTkgMjYuMTUxNSAyNC44Mzk4QzI2LjE5NDYgMjQuOTcyMiAyNi4yNjg1IDI1LjA4NzcgMjYuMzczMyAyNS4xODQ3QzI2LjU4MjcgMjUuMzc3MyAyNi44Mzk5IDI1LjQ5ODkgMjcuMTMxIDI1LjQ5ODlIMzMuMjY2NkMzMy41NDg1IDI1LjQ5ODkgMzMuODMxOCAyNS41MDA1IDM0LjExMzcgMjUuNDk4OUMzNC4xMTgzIDI1LjQ5ODkgMzQuMTIxNCAyNS40OTg5IDM0LjEyNiAyNS40OTg5QzM0LjI3MzggMjUuNTA1MSAzNC40MTA5IDI1LjQ3NDMgMzQuNTM4NyAyNS40MDY1QzM0LjY3MTIgMjUuMzYzNCAzNC43ODY3IDI1LjI4OTUgMzQuODgzNyAyNS4xODQ3QzM1LjA3NjIgMjQuOTc1MyAzNS4xOTc5IDI0LjcxODEgMzUuMTk3OSAyNC40MjdWMTguMzQ1M0MzNS4xOTc5IDE4LjA2NSAzNS4xOTk0IDE3Ljc4NDcgMzUuMTk3OSAxNy41MDQ0QzM1LjE5NzkgMTcuNDk5OCAzNS4xOTc5IDE3LjQ5NjcgMzUuMTk3OSAxNy40OTIxQzM1LjE5NzkgMTcuMzgyNyAzNS4xNzQ4IDE3LjI3MTkgMzUuMTM5NCAxNy4xNjRDMzUuMDkwMSAxNy4wMDIzIDM1LjAxMTUgMTYuODUxNCAzNC44ODUyIDE2LjczNDRDMzQuODA5OCAxNi42NTI3IDM0LjcxODkgMTYuNTk0MiAzNC42MjA0IDE2LjU1MTFDMzQuNTc4OCAxNi41MjggMzQuNTM1NiAxNi41MDggMzQuNDkxIDE2LjQ5MUMzNC4zNzcgMTYuNDQwMiAzNC4yNTY5IDE2LjQxNTYgMzQuMTI3NSAxNi40MjAySDI3Ljk5MTlDMjcuNzEgMTYuNDIwMiAyNy40MjY3IDE2LjQxODcgMjcuMTQ0OCAxNi40MjAyQzI3LjE0MDIgMTYuNDIwMiAyNy4xMzcxIDE2LjQyMDIgMjcuMTMyNSAxNi40MjAyQzI2Ljk4NDcgMTYuNDE0IDI2Ljg0NzYgMTYuNDQ0OCAyNi43MTk4IDE2LjUxMjZDMjYuNTg3MyAxNi41NTU3IDI2LjQ3MTggMTYuNjI5NiAyNi4zNzQ4IDE2LjczNDRDMjYuMTgyMyAxNi45NDM4IDI2LjA2MDYgMTcuMjAxIDI2LjA2MDYgMTcuNDkyMVYxOS43NjA2QzI1LjQ3MDggMTkuNzU5MSAyNC44ODI1IDE5Ljc1NiAyNC4yOTI2IDE5Ljc1NDVDMjQuMjIzMyAxOS43NTQ1IDI0LjE1MjUgMTkuNzU0NSAyNC4wODMyIDE5Ljc1NDVWMTMuMzYwMUMyNC4wODMyIDEzLjAxNjYgMjQuMDg2MyAxMi42NzQ3IDI0LjA4MzIgMTIuMzMxM0MyNC4wODMyIDEyLjMyNjcgMjQuMDgzMiAxMi4zMjIxIDI0LjA4MzIgMTIuMzE3NEMyNC4wODkzIDEyLjE2OTYgMjQuMDU4NSAxMi4wMzI1IDIzLjk5MDggMTEuOTA0N0MyMy45NDc2IDExLjc3MjMgMjMuODczNyAxMS42NTY4IDIzLjc2OSAxMS41NTk3QzIzLjU1OTYgMTEuMzY3MiAyMy4zMDI0IDExLjI0NTYgMjMuMDExMyAxMS4yNDU2SDEzLjkzMjZWNi4xODE3OUMxMy45MzI2IDUuODk4NDIgMTMuOTM0MSA1LjYxNjU4IDEzLjkzMjYgNS4zMzMyMUMxMy45MzI2IDUuMzI4NTkgMTMuOTMyNiA1LjMyNTUxIDEzLjkzMjYgNS4zMjA4OUMxMy45Mzg3IDUuMTczMDQgMTMuOTA3OSA1LjAzNTk4IDEzLjg0MDIgNC45MDgxNUMxMy43OTcgNC43NzU3IDEzLjcyMzEgNC42NjAyIDEzLjYxODQgNC41NjMxN0MxMy40MTIgNC4zNzA2NyAxMy4xNTMzIDQuMjQ5IDEyLjg2MzcgNC4yNDlINi43Mjk2NEM2LjQ0OTM0IDQuMjQ5IDYuMTY3NTEgNC4yNDkgNS44ODU2OCA0LjI0OUM1Ljg4MTA2IDQuMjQ5IDUuODc3OTggNC4yNDkgNS44NzMzNiA0LjI0OUM1LjcyNTUxIDQuMjQyODQgNS41ODg0NCA0LjI3MzY0IDUuNDYwNjIgNC4zNDE0QzUuMzI4MTcgNC4zODQ1MyA1LjIxMjY3IDQuNDU4NDUgNS4xMTU2NCA0LjU2MzE3QzQuOTIzMTMgNC43NzI2MiA0LjgwMTQ3IDUuMDMxMzYgNC44MDE0NyA1LjMyMDg5VjExLjQ1OTZDNC44MDE0NyAxMS43NDE1IDQuODAxNDcgMTIuMDI0OCA0LjgwMTQ3IDEyLjMwODJWMTIuMzIwNUM0LjgwMTQ3IDEyLjQyOTkgNC44MjQ1NyAxMi41NDA4IDQuODU5OTkgMTIuNjQ4NkM0LjkwOTI3IDEyLjgxMDMgNC45ODc4MSAxMi45NjEyIDUuMTE0MSAxMy4wNzgyQzUuMTg5NTYgMTMuMTU5OSA1LjI4MDQzIDEzLjIxODQgNS4zNzg5OSAxMy4yNjE1QzUuNDIwNTcgMTMuMjg0NiA1LjQ2MzcgMTMuMzA0NiA1LjUwODM2IDEzLjMyMTZDNS42MjIzMiAxMy4zNzI0IDUuNzQyNDUgMTMuMzk3IDUuODcxODIgMTMuMzkyNEgxMi4wMDU5QzEyLjI4NzggMTMuMzkyNCAxMi41Njk2IDEzLjM5NCAxMi44NDk5IDEzLjM5MjRDMTIuODU0NSAxMy4zOTI0IDEyLjg1NzYgMTMuMzkyNCAxMi44NjIyIDEzLjM5MjRDMTIuOTAzOCAxMy4zOTQgMTIuOTQyMyAxMy4zOTI0IDEyLjk4MjMgMTMuMzg3OEgyMS45Mzk0VjE5Ljc0NTJDMjEuOTI0IDE5Ljc0NTIgMjEuOTA3MSAxOS43NDUyIDIxLjg5MTcgMTkuNzQ1MkMyMS4yMDMyIDE5Ljc0MjEgMjAuNTEzMyAxOS43NDA2IDE5LjgyNDkgMTkuNzM3NUMxOS40OTA3IDE5LjczNzUgMTkuMTU0OSAxOS43MzE0IDE4LjgyMDcgMTkuNzM0NEMxOC44MTYxIDE5LjczNDQgMTguODExNSAxOS43MzQ0IDE4LjgwNjkgMTkuNzM0NEMxOC4yMjc4IDE5LjczMjkgMTcuNzM2NSAyMC4yMjczIDE3LjczNjUgMjAuODA0OFYyOC41MDY3SDEzLjkzMjZWMTguMjY1MkMxMy45MzI2IDE4LjAxODggMTMuOTM0MSAxNy43NzI0IDEzLjkzMjYgMTcuNTI2QzEzLjkzMjYgMTcuNTE1MiAxMy45MzI2IDE3LjUwNDQgMTMuOTMyNiAxNy40OTM2QzEzLjkzMjYgMTYuOTE0NiAxMy40NDEzIDE2LjQyMzMgMTIuODYyMiAxNi40MjMzSDYuNzM0MjZDNi40NTI0MiAxNi40MjMzIDYuMTY5MDUgMTYuNDIwMiA1Ljg4NTY4IDE2LjQyMzNDNS44ODEwNiAxNi40MjMzIDUuODc3OTggMTYuNDIzMyA1Ljg3MzM2IDE2LjQyMzNDNS4yOTQyOSAxNi40MjAyIDQuODAxNDcgMTYuOTExNSA0LjgwMTQ3IDE3LjQ5MDVWMzUuNzM3M0M0LjgwMTQ3IDM1Ljk4MzcgNC43OTk5MyAzNi4yMzAyIDQuODAxNDcgMzYuNDc2NkM0LjgwMTQ3IDM2LjQ4NzMgNC44MDE0NyAzNi40OTgxIDQuODAxNDcgMzYuNTA4OUM0LjgwMTQ3IDM2LjYxODIgNC44MjQ1NyAzNi43MjkxIDQuODU5OTkgMzYuODM2OUM0LjkwOTI3IDM2Ljk5ODYgNC45ODc4MSAzNy4xNDk2IDUuMTE0MSAzNy4yNjY2QzUuMzAwNDUgMzcuNDUzIDUuNjAzODQgMzcuNTkxNiA1Ljg3MTgyIDM3LjU4MDhINS44NzMzNlpNMzEuNTIzMyAxOC41NjA5SDMzLjA1NTZWMjMuMzU1MUgyOC4yMDEzVjE4LjU2MDlIMzEuNTIzM1pNOC40NzkxNiAxMS4yNDg2SDYuOTQzNzFWNi4zOTEyNEgxMS43OTE5VjExLjI0ODZIOC40Nzc2Mkg4LjQ3OTE2Wk0xMC4yNTMzIDE4LjU2MDlIMTEuNzkzNFYzNS40Mzg2SDYuOTQzNzFWMTguNTYwOUgxMC4yNTE4SDEwLjI1MzNaIiBmaWxsPSIjMDA4NkZGIi8+CjxwYXRoIGQ9Ik0zNC42MTc2IDI4LjYzNDVDMzQuNTc2IDI4LjYxMTQgMzQuNTMyOSAyOC41OTE0IDM0LjQ4ODMgMjguNTc0NEMzNC4zNzQzIDI4LjUyMzYgMzQuMjU0MiAyOC40OTkgMzQuMTI0OCAyOC41MDM2SDI3Ljk4OTJDMjcuNzA3MyAyOC41MDM2IDI3LjQyMzkgMjguNTAyIDI3LjE0MjEgMjguNTAzNkMyNy4xMzc1IDI4LjUwMzYgMjcuMTM0NCAyOC41MDM2IDI3LjEyOTggMjguNTAzNkMyNi45ODE5IDI4LjQ5NzQgMjYuODQ0OSAyOC41MjgyIDI2LjcxNyAyOC41OTZDMjYuNTg0NiAyOC42MzkxIDI2LjQ2OTEgMjguNzEzIDI2LjM3MjEgMjguODE3OEMyNi4xNzk2IDI5LjAyNzIgMjYuMDU3OSAyOS4yODQ0IDI2LjA1NzkgMjkuNTc1NVYzNS42NTcyQzI2LjA1NzkgMzUuOTM3NSAyNi4wNTY0IDM2LjIxNzggMjYuMDU3OSAzNi40OTgxVjM2LjUxMDRDMjYuMDUxNyAzNi42NTgzIDI2LjA4MjUgMzYuNzk1MyAyNi4xNTAzIDM2LjkyMzJDMjYuMTkzNCAzNy4wNTU2IDI2LjI2NzQgMzcuMTcxMSAyNi4zNzIxIDM3LjI2ODFDMjYuNTgxNSAzNy40NjA2IDI2LjgzODcgMzcuNTgyMyAyNy4xMjk4IDM3LjU4MjNIMzMuMjY1NEMzMy41NDczIDM3LjU4MjMgMzMuODMwNiAzNy41ODM4IDM0LjExMjUgMzcuNTgyM0MzNC4xMTcxIDM3LjU4MjMgMzQuMTIwMiAzNy41ODIzIDM0LjEyNDggMzcuNTgyM0MzNC4yNzI2IDM3LjU4ODUgMzQuNDA5NyAzNy41NTc3IDM0LjUzNzUgMzcuNDg5OUMzNC42NyAzNy40NDY4IDM0Ljc4NTUgMzcuMzcyOSAzNC44ODI1IDM3LjI2ODFDMzUuMDc1IDM3LjA1ODcgMzUuMTk2NyAzNi44MDE1IDM1LjE5NjcgMzYuNTEwNFYzMC40Mjg3QzM1LjE5NjcgMzAuMTQ4NCAzNS4xOTgyIDI5Ljg2ODEgMzUuMTk2NyAyOS41ODc4QzM1LjE5NjcgMjkuNTgzMiAzNS4xOTY3IDI5LjU4MDEgMzUuMTk2NyAyOS41NzU1QzM1LjE5NjcgMjkuNDY2MSAzNS4xNzM2IDI5LjM1NTIgMzUuMTM4MiAyOS4yNDc0QzM1LjA4ODkgMjkuMDg1NyAzNS4wMTAzIDI4LjkzNDggMzQuODg0MSAyOC44MTc4QzM0LjgwODYgMjguNzM2MSAzNC43MTc3IDI4LjY3NzYgMzQuNjE5MiAyOC42MzQ1SDM0LjYxNzZaTTI5LjczMjUgMzUuNDQwMUgyOC4yMDAxVjMwLjY0NThIMzMuMDU0NVYzNS40NDAxSDI5LjczMjVaIiBmaWxsPSIjMDA4NkZGIi8+CjxwYXRoIGQ9Ik0yNi4zNzM2IDEzLjA3NTNDMjYuNTgzIDEzLjI2NzggMjYuODQwMiAxMy4zODk1IDI3LjEzMTMgMTMuMzg5NUgzMy4yNjY5QzMzLjU0ODggMTMuMzg5NSAzMy44MzIxIDEzLjM5MSAzNC4xMTQgMTMuMzg5NUMzNC4xMTg2IDEzLjM4OTUgMzQuMTIxNyAxMy4zODk1IDM0LjEyNjMgMTMuMzg5NUMzNC4yNzQxIDEzLjM5NTYgMzQuNDExMiAxMy4zNjQ4IDM0LjUzOSAxMy4yOTcxQzM0LjY3MTUgMTMuMjU0IDM0Ljc4NyAxMy4xOCAzNC44ODQgMTMuMDc1M0MzNS4wNzY1IDEyLjg2NTkgMzUuMTk4MiAxMi42MDg3IDM1LjE5ODIgMTIuMzE3NlY2LjE4MzQ5QzM1LjE5ODIgNS45MDE2NSAzNS4xOTk3IDUuNjE4MjggMzUuMTk4MiA1LjMzNjQ1QzM1LjE5ODIgNS4zMzE4MyAzNS4xOTgyIDUuMzI4NzUgMzUuMTk4MiA1LjMyNDEzQzM1LjE5ODIgNS4yMTQ3OCAzNS4xNzUxIDUuMTAzOSAzNS4xMzk3IDQuOTk2MDlDMzUuMDkwNCA0LjgzNDM4IDM1LjAxMTggNC42ODM0NiAzNC44ODU2IDQuNTY2NDFDMzQuODEwMSA0LjQ4NDc5IDM0LjcxOTIgNC40MjYyNiAzNC42MjA3IDQuMzgzMTRDMzQuNTc5MSA0LjM2MDA0IDM0LjUzNiA0LjM0MDAyIDM0LjQ5MTMgNC4zMjMwOEMzNC4zNzczIDQuMjcyMjYgMzQuMjU3MiA0LjI0NzYxIDM0LjEyNzggNC4yNTIyM0gyNy45OTIyQzI3LjcxMDQgNC4yNTIyMyAyNy40MjcgNC4yNTA2OSAyNy4xNDUyIDQuMjUyMjNDMjcuMTQwNSA0LjI1MjIzIDI3LjEzNzUgNC4yNTIyMyAyNy4xMzI4IDQuMjUyMjNDMjYuOTg1IDQuMjQ2MDcgMjYuODQ3OSA0LjI3Njg4IDI2LjcyMDEgNC4zNDQ2NEMyNi41ODc2IDQuMzg3NzYgMjYuNDcyMSA0LjQ2MTY4IDI2LjM3NTEgNC41NjY0MUMyNi4xODI2IDQuNzc1ODYgMjYuMDYwOSA1LjAzMzA1IDI2LjA2MDkgNS4zMjQxM1YxMS40NTgyQzI2LjA2MDkgMTEuNzQwMSAyNi4wNTc5IDEyLjAyMzQgMjYuMDYwOSAxMi4zMDUzVjEyLjMxNzZDMjYuMDU0OCAxMi40NjU0IDI2LjA4NTYgMTIuNjAyNSAyNi4xNTMzIDEyLjczMDNDMjYuMTk2NSAxMi44NjI4IDI2LjI3MDQgMTIuOTc4MyAyNi4zNzUxIDEzLjA3NTNIMjYuMzczNlpNMzEuNTIzNiA2LjM5NDQ4SDMzLjA1NlYxMS4yNDcySDI4LjIwMTZWNi4zOTQ0OEgzMS41MjM2WiIgZmlsbD0iIzAwODZGRiIvPgo8cGF0aCBkPSJNNS44NzMzNiAzNy41ODA4SDEyLjAwMjhDMTIuMjg0NyAzNy41ODA4IDEyLjU2ODEgMzcuNTgzOSAxMi44NTE0IDM3LjU4MDhDMTIuODU2IDM3LjU4MDggMTIuODU5MSAzNy41ODA4IDEyLjg2MzcgMzcuNTgwOEMxMy40NDI4IDM3LjU4MDggMTMuOTM0MSAzNy4wODk1IDEzLjkzNDEgMzYuNTEwNFYzMC42NDU4SDE4LjA3NTRDMTguMzE1NiAzMC42NDU4IDE4LjU1NzQgMzAuNjQ4OSAxOC43OTc2IDMwLjY0NThDMTguODAwNyAzMC42NDU4IDE4LjgwMzggMzAuNjQ1OCAxOC44MDg0IDMwLjY0NThDMTkuMzg3NSAzMC42NDU4IDE5Ljg3ODggMzAuMTU0NiAxOS44Nzg4IDI5LjU3NTVWMjEuODc4MkMyMC40NTQ4IDIxLjg3OTggMjEuMDMwOCAyMS44ODI4IDIxLjYwNjcgMjEuODg0NEMyMi40MDYgMjEuODg3NSAyMy4yMDUzIDIxLjg5MDUgMjQuMDA0NiAyMS44OTM2QzI0LjY5IDIxLjg5NjcgMjUuMzczOCAyMS44OTgyIDI2LjA1OTEgMjEuOTAxM1YyMy41NzM4QzI2LjA1OTEgMjMuODU0MSAyNi4wNTc1IDI0LjEzNDQgMjYuMDU5MSAyNC40MTQ3VjI0LjQyN0MyNi4wNTI5IDI0LjU3NDkgMjYuMDgzNyAyNC43MTE5IDI2LjE1MTUgMjQuODM5OEMyNi4xOTQ2IDI0Ljk3MjIgMjYuMjY4NSAyNS4wODc3IDI2LjM3MzMgMjUuMTg0N0MyNi41ODI3IDI1LjM3NzMgMjYuODM5OSAyNS40OTg5IDI3LjEzMSAyNS40OTg5SDMzLjI2NjZDMzMuNTQ4NSAyNS40OTg5IDMzLjgzMTggMjUuNTAwNSAzNC4xMTM3IDI1LjQ5ODlDMzQuMTE4MyAyNS40OTg5IDM0LjEyMTQgMjUuNDk4OSAzNC4xMjYgMjUuNDk4OUMzNC4yNzM4IDI1LjUwNTEgMzQuNDEwOSAyNS40NzQzIDM0LjUzODcgMjUuNDA2NUMzNC42NzEyIDI1LjM2MzQgMzQuNzg2NyAyNS4yODk1IDM0Ljg4MzcgMjUuMTg0N0MzNS4wNzYyIDI0Ljk3NTMgMzUuMTk3OSAyNC43MTgxIDM1LjE5NzkgMjQuNDI3VjE4LjM0NTNDMzUuMTk3OSAxOC4wNjUgMzUuMTk5NCAxNy43ODQ3IDM1LjE5NzkgMTcuNTA0NEMzNS4xOTc5IDE3LjQ5OTggMzUuMTk3OSAxNy40OTY3IDM1LjE5NzkgMTcuNDkyMUMzNS4xOTc5IDE3LjM4MjcgMzUuMTc0OCAxNy4yNzE5IDM1LjEzOTQgMTcuMTY0QzM1LjA5MDEgMTcuMDAyMyAzNS4wMTE1IDE2Ljg1MTQgMzQuODg1MiAxNi43MzQ0QzM0LjgwOTggMTYuNjUyNyAzNC43MTg5IDE2LjU5NDIgMzQuNjIwNCAxNi41NTExQzM0LjU3ODggMTYuNTI4IDM0LjUzNTYgMTYuNTA4IDM0LjQ5MSAxNi40OTFDMzQuMzc3IDE2LjQ0MDIgMzQuMjU2OSAxNi40MTU2IDM0LjEyNzUgMTYuNDIwMkgyNy45OTE5QzI3LjcxIDE2LjQyMDIgMjcuNDI2NyAxNi40MTg3IDI3LjE0NDggMTYuNDIwMkMyNy4xNDAyIDE2LjQyMDIgMjcuMTM3MSAxNi40MjAyIDI3LjEzMjUgMTYuNDIwMkMyNi45ODQ3IDE2LjQxNCAyNi44NDc2IDE2LjQ0NDggMjYuNzE5OCAxNi41MTI2QzI2LjU4NzMgMTYuNTU1NyAyNi40NzE4IDE2LjYyOTYgMjYuMzc0OCAxNi43MzQ0QzI2LjE4MjMgMTYuOTQzOCAyNi4wNjA2IDE3LjIwMSAyNi4wNjA2IDE3LjQ5MjFWMTkuNzYwNkMyNS40NzA4IDE5Ljc1OTEgMjQuODgyNSAxOS43NTYgMjQuMjkyNiAxOS43NTQ1QzI0LjIyMzMgMTkuNzU0NSAyNC4xNTI1IDE5Ljc1NDUgMjQuMDgzMiAxOS43NTQ1VjEzLjM2MDFDMjQuMDgzMiAxMy4wMTY2IDI0LjA4NjMgMTIuNjc0NyAyNC4wODMyIDEyLjMzMTNDMjQuMDgzMiAxMi4zMjY3IDI0LjA4MzIgMTIuMzIyMSAyNC4wODMyIDEyLjMxNzRDMjQuMDg5MyAxMi4xNjk2IDI0LjA1ODUgMTIuMDMyNSAyMy45OTA4IDExLjkwNDdDMjMuOTQ3NiAxMS43NzIzIDIzLjg3MzcgMTEuNjU2OCAyMy43NjkgMTEuNTU5N0MyMy41NTk2IDExLjM2NzIgMjMuMzAyNCAxMS4yNDU2IDIzLjAxMTMgMTEuMjQ1NkgxMy45MzI2VjYuMTgxNzlDMTMuOTMyNiA1Ljg5ODQyIDEzLjkzNDEgNS42MTY1OCAxMy45MzI2IDUuMzMzMjFDMTMuOTMyNiA1LjMyODU5IDEzLjkzMjYgNS4zMjU1MSAxMy45MzI2IDUuMzIwODlDMTMuOTM4NyA1LjE3MzA0IDEzLjkwNzkgNS4wMzU5OCAxMy44NDAyIDQuOTA4MTVDMTMuNzk3IDQuNzc1NyAxMy43MjMxIDQuNjYwMiAxMy42MTg0IDQuNTYzMTdDMTMuNDEyIDQuMzcwNjcgMTMuMTUzMyA0LjI0OSAxMi44NjM3IDQuMjQ5SDYuNzI5NjRDNi40NDkzNCA0LjI0OSA2LjE2NzUxIDQuMjQ5IDUuODg1NjggNC4yNDlDNS44ODEwNiA0LjI0OSA1Ljg3Nzk4IDQuMjQ5IDUuODczMzYgNC4yNDlDNS43MjU1MSA0LjI0Mjg0IDUuNTg4NDQgNC4yNzM2NCA1LjQ2MDYyIDQuMzQxNEM1LjMyODE3IDQuMzg0NTMgNS4yMTI2NyA0LjQ1ODQ1IDUuMTE1NjQgNC41NjMxN0M0LjkyMzEzIDQuNzcyNjIgNC44MDE0NyA1LjAzMTM2IDQuODAxNDcgNS4zMjA4OVYxMS40NTk2QzQuODAxNDcgMTEuNzQxNSA0LjgwMTQ3IDEyLjAyNDggNC44MDE0NyAxMi4zMDgyVjEyLjMyMDVDNC44MDE0NyAxMi40Mjk5IDQuODI0NTcgMTIuNTQwOCA0Ljg1OTk5IDEyLjY0ODZDNC45MDkyNyAxMi44MTAzIDQuOTg3ODEgMTIuOTYxMiA1LjExNDEgMTMuMDc4MkM1LjE4OTU2IDEzLjE1OTkgNS4yODA0MyAxMy4yMTg0IDUuMzc4OTkgMTMuMjYxNUM1LjQyMDU3IDEzLjI4NDYgNS40NjM3IDEzLjMwNDYgNS41MDgzNiAxMy4zMjE2QzUuNjIyMzIgMTMuMzcyNCA1Ljc0MjQ1IDEzLjM5NyA1Ljg3MTgyIDEzLjM5MjRIMTIuMDA1OUMxMi4yODc4IDEzLjM5MjQgMTIuNTY5NiAxMy4zOTQgMTIuODQ5OSAxMy4zOTI0QzEyLjg1NDUgMTMuMzkyNCAxMi44NTc2IDEzLjM5MjQgMTIuODYyMiAxMy4zOTI0QzEyLjkwMzggMTMuMzk0IDEyLjk0MjMgMTMuMzkyNCAxMi45ODIzIDEzLjM4NzhIMjEuOTM5NFYxOS43NDUyQzIxLjkyNCAxOS43NDUyIDIxLjkwNzEgMTkuNzQ1MiAyMS44OTE3IDE5Ljc0NTJDMjEuMjAzMiAxOS43NDIxIDIwLjUxMzMgMTkuNzQwNiAxOS44MjQ5IDE5LjczNzVDMTkuNDkwNyAxOS43Mzc1IDE5LjE1NDkgMTkuNzMxNCAxOC44MjA3IDE5LjczNDRDMTguODE2MSAxOS43MzQ0IDE4LjgxMTUgMTkuNzM0NCAxOC44MDY5IDE5LjczNDRDMTguMjI3OCAxOS43MzI5IDE3LjczNjUgMjAuMjI3MyAxNy43MzY1IDIwLjgwNDhWMjguNTA2N0gxMy45MzI2VjE4LjI2NTJDMTMuOTMyNiAxOC4wMTg4IDEzLjkzNDEgMTcuNzcyNCAxMy45MzI2IDE3LjUyNkMxMy45MzI2IDE3LjUxNTIgMTMuOTMyNiAxNy41MDQ0IDEzLjkzMjYgMTcuNDkzNkMxMy45MzI2IDE2LjkxNDYgMTMuNDQxMyAxNi40MjMzIDEyLjg2MjIgMTYuNDIzM0g2LjczNDI2QzYuNDUyNDIgMTYuNDIzMyA2LjE2OTA1IDE2LjQyMDIgNS44ODU2OCAxNi40MjMzQzUuODgxMDYgMTYuNDIzMyA1Ljg3Nzk4IDE2LjQyMzMgNS44NzMzNiAxNi40MjMzQzUuMjk0MjkgMTYuNDIwMiA0LjgwMTQ3IDE2LjkxMTUgNC44MDE0NyAxNy40OTA1VjM1LjczNzNDNC44MDE0NyAzNS45ODM3IDQuNzk5OTMgMzYuMjMwMiA0LjgwMTQ3IDM2LjQ3NjZDNC44MDE0NyAzNi40ODczIDQuODAxNDcgMzYuNDk4MSA0LjgwMTQ3IDM2LjUwODlDNC44MDE0NyAzNi42MTgyIDQuODI0NTcgMzYuNzI5MSA0Ljg1OTk5IDM2LjgzNjlDNC45MDkyNyAzNi45OTg2IDQuOTg3ODEgMzcuMTQ5NiA1LjExNDEgMzcuMjY2NkM1LjMwMDQ1IDM3LjQ1MyA1LjYwMzg0IDM3LjU5MTYgNS44NzE4MiAzNy41ODA4SDUuODczMzZaTTMxLjUyMzMgMTguNTYwOUgzMy4wNTU2VjIzLjM1NTFIMjguMjAxM1YxOC41NjA5SDMxLjUyMzNaTTguNDc5MTYgMTEuMjQ4Nkg2Ljk0MzcxVjYuMzkxMjRIMTEuNzkxOVYxMS4yNDg2SDguNDc3NjJIOC40NzkxNlpNMTAuMjUzMyAxOC41NjA5SDExLjc5MzRWMzUuNDM4Nkg2Ljk0MzcxVjE4LjU2MDlIMTAuMjUxOEgxMC4yNTMzWiIgZmlsbD0iIzAwODZGRiIvPgo8L3N2Zz4K" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-official-network.svg" download="mgc-official-network.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc load balancer (flat)" data-cat="oficial (flat)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-official-loadbalancer.svg" alt="[OFICIAL] MGC Load Balancer (Flat)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Load Balancer (Flat)</h3>
+        <span class="category">Oficial (Flat)</span>
+        <p class="desc">Balanceamento de carga gerenciado (Glifo oficial Magalu)</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDEiIHZpZXdCb3g9IjAgMCA0MCA0MSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIxMSIgcj0iMyIgZmlsbD0iIzAwODZGRiIvPgo8bGluZSB4MT0iMjAiIHkxPSIxNCIgeDI9IjIwIiB5Mj0iMjAiIHN0cm9rZT0iIzAwODZGRiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxsaW5lIHgxPSIxMCIgeTE9IjIwIiB4Mj0iMzAiIHkyPSIyMCIgc3Ryb2tlPSIjMDA4NkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8bGluZSB4MT0iMTAiIHkxPSIyMCIgeDI9IjEwIiB5Mj0iMjYiIHN0cm9rZT0iIzAwODZGRiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxsaW5lIHgxPSIyMCIgeTE9IjIwIiB4Mj0iMjAiIHkyPSIyNiIgc3Ryb2tlPSIjMDA4NkZGIiBzdHJva2Utd2lkdGg9IjIiLz4KPGxpbmUgeDE9IjMwIiB5MT0iMjAiIHgyPSIzMCIgeTI9IjI2IiBzdHJva2U9IiMwMDg2RkYiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIxMCIgY3k9IjI5IiByPSIyLjUiIGZpbGw9IiMwMDg2RkYiLz4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyOSIgcj0iMi41IiBmaWxsPSIjMDA4NkZGIi8+CjxjaXJjbGUgY3g9IjMwIiBjeT0iMjkiIHI9IjIuNSIgZmlsbD0iIzAwODZGRiIvPgo8L3N2Zz4=" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-official-loadbalancer.svg" download="mgc-official-loadbalancer.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc turia iam & id magalu (flat)" data-cat="oficial (flat)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-official-iam.svg" alt="[OFICIAL] MGC Turia IAM & ID Magalu (Flat)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Turia IAM & ID Magalu (Flat)</h3>
+        <span class="category">Oficial (Flat)</span>
+        <p class="desc">Controle de identidade e acesso (Glifo oficial Magalu)</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDEiIHZpZXdCb3g9IjAgMCA0MCA0MSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTgiIGN5PSIxNCIgcj0iNC41IiBzdHJva2U9IiMwMDg2RkYiIHN0cm9rZS13aWR0aD0iMiIvPgo8cGF0aCBkPSJNMTAgMjhDMTAgMjMuNSAxMy41IDIxLjUgMTggMjEuNUMyMC41IDIxLjUgMjIuNSAyMi4yIDI0IDIzLjUiIHN0cm9rZT0iIzAwODZGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGNpcmNsZSBjeD0iMjgiIGN5PSIyNiIgcj0iMyIgc3Ryb2tlPSIjMDA4NkZGIiBzdHJva2Utd2lkdGg9IjEuOCIvPgo8cGF0aCBkPSJNMzAgMjhMMzQgMzJNMzIuNSAzMC41TDM0IDI5IiBzdHJva2U9IiMwMDg2RkYiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-official-iam.svg" download="mgc-official-iam.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc região fortaleza br-ne1 (flat)" data-cat="oficial (flat)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-official-region-fortaleza.svg" alt="[OFICIAL] MGC Região Fortaleza br-ne1 (Flat)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Região Fortaleza br-ne1 (Flat)</h3>
+        <span class="category">Oficial (Flat)</span>
+        <p class="desc">Datacenter Nordeste 1 - Fortaleza (Glifo oficial Magalu)</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDEiIHZpZXdCb3g9IjAgMCA0MCA0MSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIwIDdDMTQuNSA3IDEwIDExLjUgMTAgMTdDMTAgMjQuNSAyMCAzMyAyMCAzM0MyMCAzMyAzMCAyNC41IDMwIDE3QzMwIDExLjUgMjUuNSA3IDIwIDdaIiBzdHJva2U9IiMwMDg2RkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIyMCIgY3k9IjE2LjUiIHI9IjMuNSIgZmlsbD0iIzAwODZGRiIvPgo8cGF0aCBkPSJNOCAzNUMxMiAzMy41IDE2IDM2LjUgMjAgMzVDMjQgMzMuNSAyOCAzNi41IDMyIDM1IiBzdHJva2U9IiMwMDg2RkYiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-official-region-fortaleza.svg" download="mgc-official-region-fortaleza.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc região são paulo br-se1 (flat)" data-cat="oficial (flat)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-official-region-saopaulo.svg" alt="[OFICIAL] MGC Região São Paulo br-se1 (Flat)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Região São Paulo br-se1 (Flat)</h3>
+        <span class="category">Oficial (Flat)</span>
+        <p class="desc">Datacenter Sudeste 1 - São Paulo (Glifo oficial Magalu)</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDEiIHZpZXdCb3g9IjAgMCA0MCA0MSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIwIDdDMTQuNSA3IDEwIDExLjUgMTAgMTdDMTAgMjQuNSAyMCAzMyAyMCAzM0MyMCAzMyAzMCAyNC41IDMwIDE3QzMwIDExLjUgMjUuNSA3IDIwIDdaIiBzdHJva2U9IiMwMDg2RkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIyMCIgY3k9IjE2LjUiIHI9IjMuNSIgZmlsbD0iIzAwODZGRiIvPgo8cmVjdCB4PSIxMSIgeT0iMzQiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiMwMDg2RkYiLz4KPHJlY3QgeD0iMTYiIHk9IjMyIiB3aWR0aD0iNCIgaGVpZ2h0PSI2IiBmaWxsPSIjMDA4NkZGIi8+CjxyZWN0IHg9IjIxIiB5PSIzMCIgd2lkdGg9IjQiIGhlaWdodD0iOCIgZmlsbD0iIzAwODZGRiIvPgo8cmVjdCB4PSIyNiIgeT0iMzMiIHdpZHRoPSI0IiBoZWlnaHQ9IjUiIGZpbGw9IiMwMDg2RkYiLz4KPC9zdmc+" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-official-region-saopaulo.svg" download="mgc-official-region-saopaulo.svg">Baixar</a>
+        </div>
+      </div></div></div><div class="category-section" data-cat-section="Oficial (Badge)"><h2 class="cat-title">Oficial (Badge) <span class="cat-count">(13 ícones)</span></h2><div class="grid">
+      <div class="card" data-title="[oficial] mgc virtual machine (badge)" data-cat="oficial (badge)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-compute-vm.svg" alt="[OFICIAL] MGC Virtual Machine (Badge)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Virtual Machine (Badge)</h3>
+        <span class="category">Oficial (Badge)</span>
+        <p class="desc">Badge visual corporativo de Instância VM</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idm1HcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwODZGRiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMDVCQkEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzaGFkb3ciIHg9Ii0xMCUiIHk9Ii0xMCUiIHdpZHRoPSIxMjAlIiBoZWlnaHQ9IjEyMCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMiIgc3RkRGV2aWF0aW9uPSIyIiBmbG9vZC1vcGFjaXR5PSIwLjE1Ii8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPCEtLSBCYWNrZ3JvdW5kIFNxdWlyY2xlIC0tPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE0IiBmaWxsPSJ1cmwoI3ZtR3JhZCkiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+CiAgPHJlY3QgeD0iMi41IiB5PSIyLjUiIHdpZHRoPSI1OSIgaGVpZ2h0PSI1OSIgcng9IjEzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjUiIHN0cm9rZS13aWR0aD0iMSIvPgogIDwhLS0gU2VydmVyIC8gVk0gU3ltYm9sIC0tPgogIDxyZWN0IHg9IjE0IiB5PSIxNSIgd2lkdGg9IjM2IiBoZWlnaHQ9IjE0IiByeD0iMyIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjk1Ii8+CiAgPGNpcmNsZSBjeD0iMjAiIGN5PSIyMiIgcj0iMiIgZmlsbD0iIzAwODZGRiIvPgogIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjIiIHI9IjEuNSIgZmlsbD0iIzAwRDI2QSIvPgogIDxsaW5lIHgxPSIzNCIgeTE9IjIyIiB4Mj0iNDQiIHkyPSIyMiIgc3Ryb2tlPSIjQjBDOEU4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIAogIDxyZWN0IHg9IjE0IiB5PSIzMyIgd2lkdGg9IjM2IiBoZWlnaHQ9IjE0IiByeD0iMyIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjk1Ii8+CiAgPGNpcmNsZSBjeD0iMjAiIGN5PSI0MCIgcj0iMiIgZmlsbD0iIzAwODZGRiIvPgogIDxjaXJjbGUgY3g9IjI2IiBjeT0iNDAiIHI9IjEuNSIgZmlsbD0iIzAwRDI2QSIvPgogIDxsaW5lIHgxPSIzNCIgeTE9IjQwIiB4Mj0iNDQiIHkyPSI0MCIgc3Ryb2tlPSIjQjBDOEU4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIAogIDwhLS0gQ2VudHJhbCBWaXJ0dWFsaXphdGlvbiBDaGlwIC8gQ29ubmVjdGlvbiAtLT4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMxIiByPSIzLjUiIGZpbGw9IiNGRkZGRkYiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMxIiByPSIyIiBmaWxsPSIjMDA4NkZGIi8+Cjwvc3ZnPgo=" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-compute-vm.svg" download="mgc-compute-vm.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc gpu instance (badge)" data-cat="oficial (badge)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-compute-gpu.svg" alt="[OFICIAL] MGC GPU Instance (Badge)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC GPU Instance (Badge)</h3>
+        <span class="category">Oficial (Badge)</span>
+        <p class="desc">Badge visual corporativo de GPU para IA</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3B1R3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwMEEzRkYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDA0QjhGIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0iZ3B1U2hhZG93IiB4PSItMTAlIiB5PSItMTAlIiB3aWR0aD0iMTIwJSIgaGVpZ2h0PSIxMjAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjIiIHN0ZERldmlhdGlvbj0iMiIgZmxvb2Qtb3BhY2l0eT0iMC4yIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9InVybCgjZ3B1R3JhZCkiIGZpbHRlcj0idXJsKCNncHVTaGFkb3cpIi8+CiAgPHJlY3QgeD0iMi41IiB5PSIyLjUiIHdpZHRoPSI1OSIgaGVpZ2h0PSI1OSIgcng9IjEzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLW9wYWNpdHk9IjAuMyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPCEtLSBHUFUgQ2hpcCBPdXRsaW5lIC0tPgogIDxyZWN0IHg9IjE4IiB5PSIxOCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjI4IiByeD0iNCIgZmlsbD0iIzBEMUIyQSIgc3Ryb2tlPSIjMDBFNUZGIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIyMyIgeT0iMjMiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgcng9IjIiIGZpbGw9IiMwMDg2RkYiIGZpbGwtb3BhY2l0eT0iMC44Ii8+CiAgPHBhdGggZD0iTTI4IDI3TDM2IDMyTDI4IDM3WiIgZmlsbD0iI0ZGRkZGRiIvPgogIDwhLS0gUGlucyAtLT4KICA8bGluZSB4MT0iMjIiIHkxPSIxNCIgeDI9IjIyIiB5Mj0iMTgiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iMzIiIHkxPSIxNCIgeDI9IjMyIiB5Mj0iMTgiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iNDIiIHkxPSIxNCIgeDI9IjQyIiB5Mj0iMTgiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iMjIiIHkxPSI0NiIgeDI9IjIyIiB5Mj0iNTAiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iMzIiIHkxPSI0NiIgeDI9IjMyIiB5Mj0iNTAiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iNDIiIHkxPSI0NiIgeDI9IjQyIiB5Mj0iNTAiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iMTQiIHkxPSIyNCIgeDI9IjE4IiB5Mj0iMjQiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iMTQiIHkxPSIzMiIgeDI9IjE4IiB5Mj0iMzIiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iMTQiIHkxPSI0MCIgeDI9IjE4IiB5Mj0iNDAiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iNDYiIHkxPSIyNCIgeDI9IjUwIiB5Mj0iMjQiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iNDYiIHkxPSIzMiIgeDI9IjUwIiB5Mj0iMzIiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iNDYiIHkxPSI0MCIgeDI9IjUwIiB5Mj0iNDAiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-compute-gpu.svg" download="mgc-compute-gpu.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc kubernetes (badge)" data-cat="oficial (badge)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-containers-k8s.svg" alt="[OFICIAL] MGC Kubernetes (Badge)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Kubernetes (Badge)</h3>
+        <span class="category">Oficial (Badge)</span>
+        <p class="desc">Badge visual corporativo de Kubernetes</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iazhzR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzMjZDRTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDIzRThBIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0iazhzU2hhZG93IiB4PSItMTAlIiB5PSItMTAlIiB3aWR0aD0iMTIwJSIgaGVpZ2h0PSIxMjAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjIiIHN0ZERldmlhdGlvbj0iMiIgZmxvb2Qtb3BhY2l0eT0iMC4yIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9InVybCgjazhzR3JhZCkiIGZpbHRlcj0idXJsKCNrOHNTaGFkb3cpIi8+CiAgPHJlY3QgeD0iMi41IiB5PSIyLjUiIHdpZHRoPSI1OSIgaGVpZ2h0PSI1OSIgcng9IjEzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLW9wYWNpdHk9IjAuMyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPCEtLSBLdWJlcm5ldGVzIFN0ZWVyaW5nIFdoZWVsIFN0eWxpemVkIC0tPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjE1IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjUiIGZpbGw9IiNGRkZGRkYiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyLjUiIGZpbGw9IiMzMjZDRTUiLz4KICA8IS0tIDcgU3Bva2VzIC0tPgogIDxsaW5lIHgxPSIzMiIgeTE9IjE3IiB4Mj0iMzIiIHkyPSIyNyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGxpbmUgeDE9IjQzIiB5MT0iMjMiIHgyPSIzNiIgeTI9IjI5IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iNDYiIHkxPSIzNiIgeDI9IjM3IiB5Mj0iMzQiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSIzOCIgeTE9IjQ2IiB4Mj0iMzQiIHkyPSIzNyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGxpbmUgeDE9IjI2IiB5MT0iNDYiIHgyPSIzMCIgeTI9IjM3IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iMTgiIHkxPSIzNiIgeDI9IjI3IiB5Mj0iMzQiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSIyMSIgeTE9IjIzIiB4Mj0iMjgiIHkyPSIyOSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-containers-k8s.svg" download="mgc-containers-k8s.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc container registry (badge)" data-cat="oficial (badge)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-containers-registry.svg" alt="[OFICIAL] MGC Container Registry (Badge)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Container Registry (Badge)</h3>
+        <span class="category">Oficial (Badge)</span>
+        <p class="desc">Badge visual corporativo de Container Registry</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY3JHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzNBODZGRiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMzA0NUUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE0IiBmaWxsPSJ1cmwoI2NyR3JhZCkiLz4KICA8cmVjdCB4PSIyLjUiIHk9IjIuNSIgd2lkdGg9IjU5IiBoZWlnaHQ9IjU5IiByeD0iMTMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC4zIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8IS0tIFN0YWNrZWQgc2hpcHBpbmcgY29udGFpbmVycyAtLT4KICA8cmVjdCB4PSIxNiIgeT0iMzIiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIgcng9IjIiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC45Ii8+CiAgPHJlY3QgeD0iMzQiIHk9IjMyIiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIiBmaWxsLW9wYWNpdHk9IjAuOSIvPgogIDxyZWN0IHg9IjI1IiB5PSIxNiIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iIzAwRTVGRiIvPgogIDwhLS0gQ2FyZ28gc2xvdHMgbGluZXMgLS0+CiAgPGxpbmUgeDE9IjIwIiB5MT0iMzUiIHgyPSIyMCIgeTI9IjQzIiBzdHJva2U9IiMzQTg2RkYiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPGxpbmUgeDE9IjI2IiB5MT0iMzUiIHgyPSIyNiIgeTI9IjQzIiBzdHJva2U9IiMzQTg2RkYiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPGxpbmUgeDE9IjM4IiB5MT0iMzUiIHgyPSIzOCIgeTI9IjQzIiBzdHJva2U9IiMzQTg2RkYiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPGxpbmUgeDE9IjQ0IiB5MT0iMzUiIHgyPSI0NCIgeTI9IjQzIiBzdHJva2U9IiMzQTg2RkYiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPGxpbmUgeDE9IjI5IiB5MT0iMTkiIHgyPSIyOSIgeTI9IjI3IiBzdHJva2U9IiMwMzA0NUUiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPGxpbmUgeDE9IjM1IiB5MT0iMTkiIHgyPSIzNSIgeTI9IjI3IiBzdHJva2U9IiMwMzA0NUUiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjwvc3ZnPg==" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-containers-registry.svg" download="mgc-containers-registry.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc dbaas relacional (badge)" data-cat="oficial (badge)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-db-sql.svg" alt="[OFICIAL] MGC DBaaS Relacional (Badge)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC DBaaS Relacional (Badge)</h3>
+        <span class="category">Oficial (Badge)</span>
+        <p class="desc">Badge visual corporativo de Banco Relacional</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3FsR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzMzY2OTkiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMUIzQjZGIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxNCIgZmlsbD0idXJsKCNzcWxHcmFkKSIvPgogIDxyZWN0IHg9IjIuNSIgeT0iMi41IiB3aWR0aD0iNTkiIGhlaWdodD0iNTkiIHJ4PSIxMy41IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIwLjMiIHN0cm9rZS13aWR0aD0iMSIvPgogIDwhLS0gRGF0YWJhc2UgQ3lsaW5kZXIgU3RhY2sgLS0+CiAgPHBhdGggZD0iTTE4IDIwVjQyQzE4IDQ3IDI0IDQ5IDMyIDQ5QzQwIDQ5IDQ2IDQ3IDQ2IDQyVjIwIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPGVsbGlwc2UgY3g9IjMyIiBjeT0iMjAiIHJ4PSIxNCIgcnk9IjUiIGZpbGw9IiMwMEU1RkYiLz4KICA8cGF0aCBkPSJNMTggMjhDMTggMzMgMjQgMzUgMzIgMzVDNDAgMzUgNDYgMzMgNDYgMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTE4IDM2QzE4IDQxIDI0IDQzIDMyIDQzQzQwIDQzIDQ2IDQxIDQ2IDM2IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDwhLS0gUmVsYXRpb25hbCBsaW5rIGljb24gLS0+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIyMCIgcj0iMiIgZmlsbD0iIzFCM0I2RiIvPgo8L3N2Zz4=" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-db-sql.svg" download="mgc-db-sql.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc object storage (badge)" data-cat="oficial (badge)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-storage-object.svg" alt="[OFICIAL] MGC Object Storage (Badge)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Object Storage (Badge)</h3>
+        <span class="category">Oficial (Badge)</span>
+        <p class="desc">Badge visual corporativo de Object Storage S3</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3RvcmFnZUdyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDBDMkNCIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAwN0Y4QSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InN0b3JhZ2VTaGFkb3ciIHg9Ii0xMCUiIHk9Ii0xMCUiIHdpZHRoPSIxMjAlIiBoZWlnaHQ9IjEyMCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMiIgc3RkRGV2aWF0aW9uPSIyIiBmbG9vZC1vcGFjaXR5PSIwLjE1Ii8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9InVybCgjc3RvcmFnZUdyYWQpIiBmaWx0ZXI9InVybCgjc3RvcmFnZVNoYWRvdykiLz4KICA8cmVjdCB4PSIyLjUiIHk9IjIuNSIgd2lkdGg9IjU5IiBoZWlnaHQ9IjU5IiByeD0iMTMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC4zIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8IS0tIFMzIEJ1Y2tldCAvIE9iamVjdCBTeW1ib2wgLS0+CiAgPHBhdGggZD0iTTE4IDIwTDIyIDQ2QzIyLjMgNDggMjQgNDkuNSAyNiA0OS41SDM4QzQwIDQ5LjUgNDEuNyA0OCA0MiA0Nkw0NiAyMEgxOFoiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC45NSIvPgogIDxlbGxpcHNlIGN4PSIzMiIgY3k9IjIwIiByeD0iMTQiIHJ5PSI0LjUiIGZpbGw9IiNFMEY3RkEiLz4KICA8ZWxsaXBzZSBjeD0iMzIiIGN5PSIyMCIgcng9IjE0IiByeT0iNC41IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDdGOEEiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPCEtLSBDZW50cmFsIENsb3VkIE9iamVjdCBNYXJrIC0tPgogIDxwYXRoIGQ9Ik0yOCAzMkMyOCAzMC41IDI5LjUgMjkgMzEuNSAyOUMzMyAyOSAzNC4zIDMwIDM0LjggMzEuMkMzNS4yIDMxIDM1LjYgMzEgMzYgMzFDMzcuNyAzMSAzOSAzMi4zIDM5IDM0QzM5IDM1LjcgMzcuNyAzNyAzNiAzN0gyOEMyNi4zIDM3IDI1IDM1LjcgMjUgMzRDMjUgMzIuNSAyNi4yIDMxLjIgMjcuNyAzMS4xQzI3LjggMzEuNCAyOCAzMiAyOCAzMloiIGZpbGw9IiMwMDg2RkYiLz4KPC9zdmc+Cg==" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-storage-object.svg" download="mgc-storage-object.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc block storage (badge)" data-cat="oficial (badge)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-storage-block.svg" alt="[OFICIAL] MGC Block Storage (Badge)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Block Storage (Badge)</h3>
+        <span class="category">Oficial (Badge)</span>
+        <p class="desc">Badge visual corporativo de Block Storage</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmxvY2tHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwQjREOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMDc3QjYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJibG9ja1NoYWRvdyIgeD0iLTEwJSIgeT0iLTEwJSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTIwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIyIiBzdGREZXZpYXRpb249IjIiIGZsb29kLW9wYWNpdHk9IjAuMTUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxNCIgZmlsbD0idXJsKCNibG9ja0dyYWQpIiBmaWx0ZXI9InVybCgjYmxvY2tTaGFkb3cpIi8+CiAgPHJlY3QgeD0iMi41IiB5PSIyLjUiIHdpZHRoPSI1OSIgaGVpZ2h0PSI1OSIgcng9IjEzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLW9wYWNpdHk9IjAuMyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPCEtLSBTdGFja2VkIFN0b3JhZ2UgRGlza3MgLS0+CiAgPHBhdGggZD0iTTE4IDIwQzE4IDE3IDI0IDE1IDMyIDE1QzQwIDE1IDQ2IDE3IDQ2IDIwVjI2QzQ2IDI5IDQwIDMxIDMyIDMxQzI0IDMxIDE4IDI5IDE4IDI2VjIwWiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjk1Ii8+CiAgPGVsbGlwc2UgY3g9IjMyIiBjeT0iMjAiIHJ4PSIxNCIgcnk9IjQuNSIgZmlsbD0iI0NBRjBGOCIvPgogIDxlbGxpcHNlIGN4PSIzMiIgY3k9IjIwIiByeD0iMTQiIHJ5PSI0LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNzdCNiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgCiAgPHBhdGggZD0iTTE4IDI4QzE4IDMxIDI0IDMzIDMyIDMzQzQwIDMzIDQ2IDMxIDQ2IDI4VjM0QzQ2IDM3IDQwIDM5IDMyIDM5QzI0IDM5IDE4IDM3IDE4IDM0VjI4WiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjk1Ii8+CiAgPHBhdGggZD0iTTE4IDM2QzE4IDM5IDI0IDQxIDMyIDQxQzQwIDQxIDQ2IDM5IDQ2IDM2VjQyQzQ2IDQ1IDQwIDQ3IDMyIDQ3QzI0IDQ3IDE4IDQ1IDE4IDQyVjM2WiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjk1Ii8+CiAgPCEtLSBCbGlua2luZyBhY3Rpdml0eSBMRUQgLS0+CiAgPGNpcmNsZSBjeD0iNDEiIGN5PSI0NCIgcj0iMS41IiBmaWxsPSIjMDBFNUZGIi8+Cjwvc3ZnPgo=" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-storage-block.svg" download="mgc-storage-block.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc virtual private cloud (badge)" data-cat="oficial (badge)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-network-vpc.svg" alt="[OFICIAL] MGC Virtual Private Cloud (Badge)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Virtual Private Cloud (Badge)</h3>
+        <span class="category">Oficial (Badge)</span>
+        <p class="desc">Badge visual corporativo de VPC</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idnBjR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM0MzYxRUUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjM0EwQ0EzIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0idnBjU2hhZG93IiB4PSItMTAlIiB5PSItMTAlIiB3aWR0aD0iMTIwJSIgaGVpZ2h0PSIxMjAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjIiIHN0ZERldmlhdGlvbj0iMiIgZmxvb2Qtb3BhY2l0eT0iMC4yIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9InVybCgjdnBjR3JhZCkiIGZpbHRlcj0idXJsKCN2cGNTaGFkb3cpIi8+CiAgPHJlY3QgeD0iMi41IiB5PSIyLjUiIHdpZHRoPSI1OSIgaGVpZ2h0PSI1OSIgcng9IjEzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLW9wYWNpdHk9IjAuMyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPCEtLSBWaXJ0dWFsIFByaXZhdGUgQ2xvdWQgKEVuY2Fwc3VsYXRlZCBTaGllbGQgJiBOZXR3b3JrIE5vZGVzKSAtLT4KICA8cGF0aCBkPSJNMzIgMTVMNDQgMjBWMjlDNDQgMzggMzggNDUgMzIgNDhDMjYgNDUgMjAgMzggMjAgMjlWMjBMMzIgMTVaIiBmaWxsPSIjRkZGRkZGIiBmaWxsLW9wYWNpdHk9IjAuOTUiLz4KICA8cGF0aCBkPSJNMzIgMThMNDEgMjJWMjlDNDEgMzYgMzYuNSA0MiAzMiA0NC41QzI3LjUgNDIgMjMgMzYgMjMgMjlWMjJMMzIgMThaIiBmaWxsPSIjNDM2MUVFIi8+CiAgPCEtLSBJbm5lciBOZXR3b3JrIENvbm5lY3Rpb25zIC0tPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMjciIHI9IjIuNSIgZmlsbD0iI0ZGRkZGRiIvPgogIDxjaXJjbGUgY3g9IjI4IiBjeT0iMzUiIHI9IjIiIGZpbGw9IiMwMEU1RkYiLz4KICA8Y2lyY2xlIGN4PSIzNiIgY3k9IjM1IiByPSIyIiBmaWxsPSIjMDBFNUZGIi8+CiAgPGxpbmUgeDE9IjMyIiB5MT0iMjciIHgyPSIyOCIgeTI9IjM1IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPGxpbmUgeDE9IjMyIiB5MT0iMjciIHgyPSIzNiIgeTI9IjM1IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjwvc3ZnPgo=" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-network-vpc.svg" download="mgc-network-vpc.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc load balancer (badge)" data-cat="oficial (badge)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-network-loadbalancer.svg" alt="[OFICIAL] MGC Load Balancer (Badge)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Load Balancer (Badge)</h3>
+        <span class="category">Oficial (Badge)</span>
+        <p class="desc">Badge visual corporativo de Load Balancer</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibGJHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzQ4OTVFRiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM0MzYxRUUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJsYlNoYWRvdyIgeD0iLTEwJSIgeT0iLTEwJSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTIwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIyIiBzdGREZXZpYXRpb249IjIiIGZsb29kLW9wYWNpdHk9IjAuMTUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxNCIgZmlsbD0idXJsKCNsYkdyYWQpIiBmaWx0ZXI9InVybCgjbGJTaGFkb3cpIi8+CiAgPHJlY3QgeD0iMi41IiB5PSIyLjUiIHdpZHRoPSI1OSIgaGVpZ2h0PSI1OSIgcng9IjEzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLW9wYWNpdHk9IjAuMyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPCEtLSBMb2FkIEJhbGFuY2VyIFNjYWxlICYgVHJhZmZpYyBEaXN0cmlidXRpb24gLS0+CiAgPCEtLSBNYWluIEluZ3Jlc3MgTm9kZSAtLT4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjE4IiByPSI0IiBmaWxsPSIjRkZGRkZGIi8+CiAgPGxpbmUgeDE9IjMyIiB5MT0iMjIiIHgyPSIzMiIgeTI9IjMwIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPGxpbmUgeDE9IjE4IiB5MT0iMzAiIHgyPSI0NiIgeTI9IjMwIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8IS0tIDMgVGFyZ2V0IE5vZGVzIHdpdGggYXJyb3dzIC0tPgogIDxsaW5lIHgxPSIxOCIgeTE9IjMwIiB4Mj0iMTgiIHkyPSIzOCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8bGluZSB4MT0iMzIiIHkxPSIzMCIgeDI9IjMyIiB5Mj0iMzgiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGxpbmUgeDE9IjQ2IiB5MT0iMzAiIHgyPSI0NiIgeTI9IjM4IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxjaXJjbGUgY3g9IjE4IiBjeT0iNDIiIHI9IjMuNSIgZmlsbD0iIzAwRTVGRiIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iNDIiIHI9IjMuNSIgZmlsbD0iIzAwRTVGRiIvPgogIDxjaXJjbGUgY3g9IjQ2IiBjeT0iNDIiIHI9IjMuNSIgZmlsbD0iIzAwRTVGRiIvPgo8L3N2Zz4K" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-network-loadbalancer.svg" download="mgc-network-loadbalancer.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc turia iam (badge)" data-cat="oficial (badge)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-security-iam.svg" alt="[OFICIAL] MGC Turia IAM (Badge)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Turia IAM (Badge)</h3>
+        <span class="category">Oficial (Badge)</span>
+        <p class="desc">Badge visual corporativo de Turia IAM</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaWFtR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNGNzI1ODUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNzIwOUI3Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxNCIgZmlsbD0idXJsKCNpYW1HcmFkKSIvPgogIDxyZWN0IHg9IjIuNSIgeT0iMi41IiB3aWR0aD0iNTkiIGhlaWdodD0iNTkiIHJ4PSIxMy41IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIwLjMiIHN0cm9rZS13aWR0aD0iMSIvPgogIDwhLS0gVXNlciBJRCBQcm9maWxlIGJhZGdlIHdpdGggS2V5IC0tPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMjIiIHI9IjYiIGZpbGw9IiNGRkZGRkYiLz4KICA8cGF0aCBkPSJNMjAgNDJDMjAgMzYgMjUgMzMgMzIgMzNDMzQuNSAzMyAzNi44IDMzLjcgMzguOCAzNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPCEtLSBLZXkgaWNvbiAtLT4KICA8Y2lyY2xlIGN4PSI0MyIgY3k9IjM5IiByPSIzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTQ1LjUgNDEuNUw1MCA0Nk00OCA0NEw1MCA0MiIgc3Ryb2tlPSIjMDBFNUZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4=" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-security-iam.svg" download="mgc-security-iam.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc região fortaleza br-ne1 (badge)" data-cat="oficial (badge)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-region-fortaleza.svg" alt="[OFICIAL] MGC Região Fortaleza br-ne1 (Badge)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Região Fortaleza br-ne1 (Badge)</h3>
+        <span class="category">Oficial (Badge)</span>
+        <p class="desc">Badge visual da Região Nordeste Fortaleza</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZm9ydGFsR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwMDg2RkYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiMwMDVCQkEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjRkZCNzAzIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0iZm9ydGFsU2hhZG93IiB4PSItMTAlIiB5PSItMTAlIiB3aWR0aD0iMTIwJSIgaGVpZ2h0PSIxMjAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjIiIHN0ZERldmlhdGlvbj0iMiIgZmxvb2Qtb3BhY2l0eT0iMC4yIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9InVybCgjZm9ydGFsR3JhZCkiIGZpbHRlcj0idXJsKCNmb3J0YWxTaGFkb3cpIi8+CiAgPHJlY3QgeD0iMi41IiB5PSIyLjUiIHdpZHRoPSI1OSIgaGVpZ2h0PSI1OSIgcng9IjEzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLW9wYWNpdHk9IjAuMyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPCEtLSBSZWdpb25hbCBQaW4gLyBEYXRhY2VudGVyIEh1YiBTeW1ib2wgLS0+CiAgPCEtLSBNYXAgUGluIEhlYWQgLS0+CiAgPHBhdGggZD0iTTMyIDE0QzI1LjQgMTQgMjAgMTkuNCAyMCAyNkMyMCAzNC41IDMyIDQ2IDMyIDQ2QzMyIDQ2IDQ0IDM0LjUgNDQgMjZDNDQgMTkuNCAzOC42IDE0IDMyIDE0WiIgZmlsbD0iI0ZGRkZGRiIvPgogIDwhLS0gU3VibWFyaW5lIENhYmxlIC8gV2F2ZXMgaW4gRm9ydGFsZXphIEh1YiAtLT4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjI1IiByPSI1IiBmaWxsPSIjMDA4NkZGIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIyNSIgcj0iMi41IiBmaWxsPSIjRkZCNzAzIi8+CiAgPCEtLSBXYXZlcyBhdCBiYXNlIC0tPgogIDxwYXRoIGQ9Ik0xNiA1MEMyMCA0OCAyNCA1MiAyOCA1MEMzMiA0OCAzNiA1MiA0MCA1MEM0NCA0OCA0OCA1MiA1MCA1MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-region-fortaleza.svg" download="mgc-region-fortaleza.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc região são paulo br-se1 (badge)" data-cat="oficial (badge)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-region-saopaulo.svg" alt="[OFICIAL] MGC Região São Paulo br-se1 (Badge)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Região São Paulo br-se1 (Badge)</h3>
+        <span class="category">Oficial (Badge)</span>
+        <p class="desc">Badge visual da Região Sudeste São Paulo</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3BHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwODZGRiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMDM1NjYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE0IiBmaWxsPSJ1cmwoI3NwR3JhZCkiLz4KICA8cmVjdCB4PSIyLjUiIHk9IjIuNSIgd2lkdGg9IjU5IiBoZWlnaHQ9IjU5IiByeD0iMTMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC4zIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8IS0tIE1hcCBQaW4gSGVhZCAtLT4KICA8cGF0aCBkPSJNMzIgMTRDMjUuNCAxNCAyMCAxOS40IDIwIDI2QzIwIDM0LjUgMzIgNDYgMzIgNDZDMzIgNDYgNDQgMzQuNSA0NCAyNkM0NCAxOS40IDM4LjYgMTQgMzIgMTRaIiBmaWxsPSIjRkZGRkZGIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIyNSIgcj0iNSIgZmlsbD0iIzAwODZGRiIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMjUiIHI9IjIuNSIgZmlsbD0iIzAwRTVGRiIvPgogIDwhLS0gU2t5bGluZSBiYXNlbGluZSAtLT4KICA8cmVjdCB4PSIxOCIgeT0iNDciIHdpZHRoPSI1IiBoZWlnaHQ9IjUiIGZpbGw9IiNGRkZGRkYiLz4KICA8cmVjdCB4PSIyNSIgeT0iNDUiIHdpZHRoPSI2IiBoZWlnaHQ9IjciIGZpbGw9IiNGRkZGRkYiLz4KICA8cmVjdCB4PSIzMyIgeT0iNDMiIHdpZHRoPSI3IiBoZWlnaHQ9IjkiIGZpbGw9IiMwMEU1RkYiLz4KICA8cmVjdCB4PSI0MiIgeT0iNDYiIHdpZHRoPSI1IiBoZWlnaHQ9IjYiIGZpbGw9IiNGRkZGRkYiLz4KPC9zdmc+" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-region-saopaulo.svg" download="mgc-region-saopaulo.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[oficial] mgc availability zone (badge)" data-cat="oficial (badge)">
+        <div class="status-tag badge-official">🟢 Oficial Magalu Cloud</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-infra-zone.svg" alt="[OFICIAL] MGC Availability Zone (Badge)" loading="lazy">
+        </div>
+        <h3>[OFICIAL] MGC Availability Zone (Badge)</h3>
+        <span class="category">Oficial (Badge)</span>
+        <p class="desc">Badge visual de Zona de Disponibilidade</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYXpHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzQ4OTVFRiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzRjM3QzkiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE0IiBmaWxsPSJ1cmwoI2F6R3JhZCkiLz4KICA8cmVjdCB4PSIyLjUiIHk9IjIuNSIgd2lkdGg9IjU5IiBoZWlnaHQ9IjU5IiByeD0iMTMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC4zIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8IS0tIElzb21ldHJpYyBEYXRhY2VudGVyIFBvZCAtLT4KICA8cGF0aCBkPSJNMzIgMTZMNDYgMjNWMzlMMzIgNDZMMTggMzlWMjNMMzIgMTZaIiBmaWxsPSIjRkZGRkZGIiBmaWxsLW9wYWNpdHk9IjAuOTUiLz4KICA8cGF0aCBkPSJNMzIgMTZMNDYgMjNMMzIgMzBMMTggMjNMMzIgMTZaIiBmaWxsPSIjMDBFNUZGIi8+CiAgPHBhdGggZD0iTTE4IDIzTDMyIDMwVjQ2TDE4IDM5VjIzWiIgZmlsbD0iIzQ4OTVFRiIvPgogIDxwYXRoIGQ9Ik00NiAyM0wzMiAzMFY0Nkw0NiAzOVYyM1oiIGZpbGw9IiMzRjM3QzkiLz4KPC9zdmc+" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-infra-zone.svg" download="mgc-infra-zone.svg">Baixar</a>
+        </div>
+      </div></div></div><div class="category-section" data-cat-section="Roadmap Futuro"><h2 class="cat-title">Roadmap Futuro <span class="cat-count">(18 ícones)</span></h2><div class="grid">
+      <div class="card" data-title="[roadmap] mgc serverless functions" data-cat="roadmap futuro">
+        <div class="status-tag badge-roadmap">💡 Sugestão de Roadmap</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-compute-functions.svg" alt="[ROADMAP] MGC Serverless Functions" loading="lazy">
+        </div>
+        <h3>[ROADMAP] MGC Serverless Functions</h3>
+        <span class="category">Roadmap Futuro</span>
+        <p class="desc">Proposta de FaaS orientada a eventos</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZm5HcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwODZGRiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM3MjA5QjciLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJmblNoYWRvdyIgeD0iLTEwJSIgeT0iLTEwJSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTIwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIyIiBzdGREZXZpYXRpb249IjIiIGZsb29kLW9wYWNpdHk9IjAuMiIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE0IiBmaWxsPSJ1cmwoI2ZuR3JhZCkiIGZpbHRlcj0idXJsKCNmblNoYWRvdykiLz4KICA8cmVjdCB4PSIyLjUiIHk9IjIuNSIgd2lkdGg9IjU5IiBoZWlnaHQ9IjU5IiByeD0iMTMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC4zIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8IS0tIEdyZWVrIExhbWJkYSAvIExpZ2h0bmluZyBoeWJyaWQgZm9yIHNlcnZlcmxlc3MgLS0+CiAgPHBhdGggZD0iTTIyIDQ3TDI5IDMzTDM2IDQ3SDQ0TDM0IDI3TDQyIDE3SDM0TDI2IDMwTDIxIDIxSDE0TDIyIDM2TDE2IDQ3SDIyWiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjk1Ii8+CiAgPGNpcmNsZSBjeD0iNDQiIGN5PSIxOCIgcj0iMyIgZmlsbD0iIzAwRTVGRiIvPgo8L3N2Zz4=" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-compute-functions.svg" download="mgc-compute-functions.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[roadmap] mgc auto scaling group" data-cat="roadmap futuro">
+        <div class="status-tag badge-roadmap">💡 Sugestão de Roadmap</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-compute-autoscaling.svg" alt="[ROADMAP] MGC Auto Scaling Group" loading="lazy">
+        </div>
+        <h3>[ROADMAP] MGC Auto Scaling Group</h3>
+        <span class="category">Roadmap Futuro</span>
+        <p class="desc">Proposta de Auto Scaling automático</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYXNHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwODZGRiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMDVCQkEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE0IiBmaWxsPSJ1cmwoI2FzR3JhZCkiLz4KICA8cmVjdCB4PSIyLjUiIHk9IjIuNSIgd2lkdGg9IjU5IiBoZWlnaHQ9IjU5IiByeD0iMTMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC4zIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8IS0tIENlbnRyYWwgc2VydmVyIC0tPgogIDxyZWN0IHg9IjIyIiB5PSIyNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE2IiByeD0iMyIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjk1Ii8+CiAgPGNpcmNsZSBjeD0iMjYiIGN5PSIzMiIgcj0iMS41IiBmaWxsPSIjMDA4NkZGIi8+CiAgPGxpbmUgeDE9IjMwIiB5MT0iMzIiIHgyPSIzOCIgeTI9IjMyIiBzdHJva2U9IiMwMDg2RkYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8IS0tIE91dHdhcmQgU2NhbGluZyBBcnJvd3MgLS0+CiAgPHBhdGggZD0iTTEyIDMySDE2TTEyIDMyTDE1IDI5TTEyIDMyTDE1IDM1IiBzdHJva2U9IiMwMEU1RkYiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNTIgMzJINDhNNTIgMzJMNDkgMjlNNTIgMzJMNDkgMzUiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0zMiAxMlYxNk0zMiAxMkwyOSAxNU0zMiAxMkwzNSAxNSIgc3Ryb2tlPSIjMDBFNUZGIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTMyIDUyVjQ4TTMyIDUyTDI5IDQ5TTMyIDUyTDM1IDQ5IiBzdHJva2U9IiMwMEU1RkYiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-compute-autoscaling.svg" download="mgc-compute-autoscaling.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[roadmap] mgc nosql document db" data-cat="roadmap futuro">
+        <div class="status-tag badge-roadmap">💡 Sugestão de Roadmap</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-db-nosql.svg" alt="[ROADMAP] MGC NoSQL Document DB" loading="lazy">
+        </div>
+        <h3>[ROADMAP] MGC NoSQL Document DB</h3>
+        <span class="category">Roadmap Futuro</span>
+        <p class="desc">Proposta de banco NoSQL distribuído</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibm9zcWxHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwQjREOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMDc3QjYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE0IiBmaWxsPSJ1cmwoI25vc3FsR3JhZCkiLz4KICA8cmVjdCB4PSIyLjUiIHk9IjIuNSIgd2lkdGg9IjU5IiBoZWlnaHQ9IjU5IiByeD0iMTMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC4zIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8IS0tIENsdXN0ZXJlZCBkb2N1bWVudCBzaGFyZHMgLS0+CiAgPHJlY3QgeD0iMTgiIHk9IjE2IiB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHJ4PSIzIiBmaWxsPSIjRkZGRkZGIiBmaWxsLW9wYWNpdHk9IjAuOTUiLz4KICA8cmVjdCB4PSIyOCIgeT0iMzAiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgcng9IjMiIGZpbGw9IiMwMEU1RkYiLz4KICA8bGluZSB4MT0iMjIiIHkxPSIyMSIgeDI9IjMwIiB5Mj0iMjEiIHN0cm9rZT0iIzAwNzdCNiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iMjIiIHkxPSIyNiIgeDI9IjI4IiB5Mj0iMjYiIHN0cm9rZT0iIzAwNzdCNiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iMzIiIHkxPSIzNSIgeDI9IjQwIiB5Mj0iMzUiIHN0cm9rZT0iIzAzMDQ1RSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iMzIiIHkxPSI0MCIgeDI9IjM4IiB5Mj0iNDAiIHN0cm9rZT0iIzAzMDQ1RSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-db-nosql.svg" download="mgc-db-nosql.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[roadmap] mgc in-memory cache (redis)" data-cat="roadmap futuro">
+        <div class="status-tag badge-roadmap">💡 Sugestão de Roadmap</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-db-cache.svg" alt="[ROADMAP] MGC In-Memory Cache (Redis)" loading="lazy">
+        </div>
+        <h3>[ROADMAP] MGC In-Memory Cache (Redis)</h3>
+        <span class="category">Roadmap Futuro</span>
+        <p class="desc">Proposta de cache gerenciado Redis</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY2FjaGVHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0U2Mzk0NiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM5QjIyMjYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE0IiBmaWxsPSJ1cmwoI2NhY2hlR3JhZCkiLz4KICA8cmVjdCB4PSIyLjUiIHk9IjIuNSIgd2lkdGg9IjU5IiBoZWlnaHQ9IjU5IiByeD0iMTMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC4zIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8IS0tIEhpZ2ggc3BlZWQgbWVtb3J5IGNhY2hlIGljb24gKFJBTSBjaGlwICsgbGlnaHRuaW5nIHNwZWVkKSAtLT4KICA8cmVjdCB4PSIxOCIgeT0iMjIiIHdpZHRoPSIyOCIgaGVpZ2h0PSIyMCIgcng9IjMiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC45NSIvPgogIDxwYXRoIGQ9Ik0zNCAxNkwyNiAzMUgzM0wzMCA0Nkw0MSAyOUgzM0wzNiAxNloiIGZpbGw9IiNFNjM5NDYiLz4KICA8IS0tIFJBTSBwaW5zIC0tPgogIDxsaW5lIHgxPSIyMiIgeTE9IjQyIiB4Mj0iMjIiIHkyPSI0NyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSIyOCIgeTE9IjQyIiB4Mj0iMjgiIHkyPSI0NyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSIzNiIgeTE9IjQyIiB4Mj0iMzYiIHkyPSI0NyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSI0MiIgeTE9IjQyIiB4Mj0iNDIiIHkyPSI0NyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4=" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-db-cache.svg" download="mgc-db-cache.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[roadmap] mgc elastic file storage (nfs)" data-cat="roadmap futuro">
+        <div class="status-tag badge-roadmap">💡 Sugestão de Roadmap</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-storage-file.svg" alt="[ROADMAP] MGC Elastic File Storage (NFS)" loading="lazy">
+        </div>
+        <h3>[ROADMAP] MGC Elastic File Storage (NFS)</h3>
+        <span class="category">Roadmap Futuro</span>
+        <p class="desc">Proposta de Storage NFS compartilhado</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZmlsZUdyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDBBODk2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAyODA5MCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9InVybCgjZmlsZUdyYWQpIi8+CiAgPHJlY3QgeD0iMi41IiB5PSIyLjUiIHdpZHRoPSI1OSIgaGVpZ2h0PSI1OSIgcng9IjEzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLW9wYWNpdHk9IjAuMyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPCEtLSBTaGFyZWQgRmlsZSBGb2xkZXIgLS0+CiAgPHBhdGggZD0iTTE2IDIyQzE2IDIwIDE3IDE5IDE5IDE5SDI3TDMxIDIzSDQ1QzQ3IDIzIDQ4IDI0IDQ4IDI2VjQzQzQ4IDQ1IDQ3IDQ2IDQ1IDQ2SDE5QzE3IDQ2IDE2IDQ1IDE2IDQzVjIyWiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjk1Ii8+CiAgPCEtLSBOZXR3b3JrIHNoYXJlIG5vZGVzIC0tPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMzUiIHI9IjIuNSIgZmlsbD0iIzAyODA5MCIvPgogIDxjaXJjbGUgY3g9IjM5IiBjeT0iMzEiIHI9IjIiIGZpbGw9IiMwMEU1RkYiLz4KICA8Y2lyY2xlIGN4PSIzOSIgY3k9IjM5IiByPSIyIiBmaWxsPSIjMDBFNUZGIi8+CiAgPGxpbmUgeDE9IjI3LjUiIHkxPSIzNSIgeDI9IjM3IiB5Mj0iMzEiIHN0cm9rZT0iIzAyODA5MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8bGluZSB4MT0iMjcuNSIgeTE9IjM1IiB4Mj0iMzciIHkyPSIzOSIgc3Ryb2tlPSIjMDI4MDkwIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8L3N2Zz4=" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-storage-file.svg" download="mgc-storage-file.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[roadmap] mgc cloud backup" data-cat="roadmap futuro">
+        <div class="status-tag badge-roadmap">💡 Sugestão de Roadmap</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-storage-backup.svg" alt="[ROADMAP] MGC Cloud Backup" loading="lazy">
+        </div>
+        <h3>[ROADMAP] MGC Cloud Backup</h3>
+        <span class="category">Roadmap Futuro</span>
+        <p class="desc">Proposta de Backup centralizado</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmFrR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwMDc3QjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDMwNDVFIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxNCIgZmlsbD0idXJsKCNiYWtHcmFkKSIvPgogIDxyZWN0IHg9IjIuNSIgeT0iMi41IiB3aWR0aD0iNTkiIGhlaWdodD0iNTkiIHJ4PSIxMy41IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIwLjMiIHN0cm9rZS13aWR0aD0iMSIvPgogIDwhLS0gQ2xvY2t3aXNlIHJlY292ZXJ5IHN5bmMgY2lyY2xlIC0tPgogIDxwYXRoIGQ9Ik0zMiAxN0M0MC4yOCAxNyA0NyAyMy43MiA0NyAzMkM0NyA0MC4yOCA0MC4yOCA0NyAzMiA0N0MyNS40IDQ3IDE5LjggNDIuNyAxNy44IDM2LjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNNDcgMjRWMTdINDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIFNoaWVsZCBjZW50ZXIgLS0+CiAgPHBhdGggZD0iTTMyIDI1TDM4IDI4VjMzQzM4IDM3IDM1LjUgNDAgMzIgNDFDMjguNSA0MCAyNiAzNyAyNiAzM1YyOEwzMiAyNVoiIGZpbGw9IiMwMEU1RkYiLz4KPC9zdmc+" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-storage-backup.svg" download="mgc-storage-backup.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[roadmap] mgc api gateway" data-cat="roadmap futuro">
+        <div class="status-tag badge-roadmap">💡 Sugestão de Roadmap</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-network-apigateway.svg" alt="[ROADMAP] MGC API Gateway" loading="lazy">
+        </div>
+        <h3>[ROADMAP] MGC API Gateway</h3>
+        <span class="category">Roadmap Futuro</span>
+        <p class="desc">Proposta de roteamento e gestão de APIs</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYXBpR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM3MjA5QjciLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNDM2MUVFIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxNCIgZmlsbD0idXJsKCNhcGlHcmFkKSIvPgogIDxyZWN0IHg9IjIuNSIgeT0iMi41IiB3aWR0aD0iNTkiIGhlaWdodD0iNTkiIHJ4PSIxMy41IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIwLjMiIHN0cm9rZS13aWR0aD0iMSIvPgogIDwhLS0gUG9ydGFsIEdhdGV3YXkgRnJhbWUgLS0+CiAgPHJlY3QgeD0iMTgiIHk9IjE2IiB3aWR0aD0iMjgiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPCEtLSBJbmJvdW5kIEFQSSBBcnJvdyBzcGxpdHRpbmcgaW50byAzIGVuZHBvaW50cyAtLT4KICA8cGF0aCBkPSJNMTIgMzJIMjYiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjI2IiBjeT0iMzIiIHI9IjMiIGZpbGw9IiMwMEU1RkYiLz4KICA8bGluZSB4MT0iMjkiIHkxPSIzMiIgeDI9IjM3IiB5Mj0iMjMiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGxpbmUgeDE9IjI5IiB5MT0iMzIiIHgyPSIzNyIgeTI9IjMyIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxsaW5lIHgxPSIyOSIgeTE9IjMyIiB4Mj0iMzciIHkyPSI0MSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSI0MSIgY3k9IjIzIiByPSIyLjUiIGZpbGw9IiNGRkZGRkYiLz4KICA8Y2lyY2xlIGN4PSI0MSIgY3k9IjMyIiByPSIyLjUiIGZpbGw9IiNGRkZGRkYiLz4KICA8Y2lyY2xlIGN4PSI0MSIgY3k9IjQxIiByPSIyLjUiIGZpbGw9IiNGRkZGRkYiLz4KICA8bGluZSB4MT0iNDMuNSIgeTE9IjIzIiB4Mj0iNTIiIHkyPSIyMyIgc3Ryb2tlPSIjMDBFNUZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSI0My41IiB5MT0iMzIiIHgyPSI1MiIgeTI9IjMyIiBzdHJva2U9IiMwMEU1RkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGxpbmUgeDE9IjQzLjUiIHkxPSI0MSIgeDI9IjUyIiB5Mj0iNDEiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-network-apigateway.svg" download="mgc-network-apigateway.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[roadmap] mgc cloud cdn & edge" data-cat="roadmap futuro">
+        <div class="status-tag badge-roadmap">💡 Sugestão de Roadmap</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-network-cdn.svg" alt="[ROADMAP] MGC Cloud CDN & Edge" loading="lazy">
+        </div>
+        <h3>[ROADMAP] MGC Cloud CDN & Edge</h3>
+        <span class="category">Roadmap Futuro</span>
+        <p class="desc">Proposta de entrega na borda PoP</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY2RuR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM0Q0M5RjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNDM2MUVFIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxNCIgZmlsbD0idXJsKCNjZG5HcmFkKSIvPgogIDxyZWN0IHg9IjIuNSIgeT0iMi41IiB3aWR0aD0iNTkiIGhlaWdodD0iNTkiIHJ4PSIxMy41IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIwLjMiIHN0cm9rZS13aWR0aD0iMSIvPgogIDwhLS0gV29ybGQgR2xvYmUgR3JpZCAtLT4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxlbGxpcHNlIGN4PSIzMiIgY3k9IjMyIiByeD0iNyIgcnk9IjE1IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPGxpbmUgeDE9IjE3IiB5MT0iMzIiIHgyPSI0NyIgeTI9IjMyIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPCEtLSBFZGdlIFBvUCBQb2ludHMgLS0+CiAgPGNpcmNsZSBjeD0iMjEiIGN5PSIyNCIgcj0iMyIgZmlsbD0iIzAwRTVGRiIvPgogIDxjaXJjbGUgY3g9IjQzIiBjeT0iMjQiIHI9IjMiIGZpbGw9IiMwMEU1RkYiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjQyIiByPSIzIiBmaWxsPSIjMDBFNUZGIi8+Cjwvc3ZnPg==" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-network-cdn.svg" download="mgc-network-cdn.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[roadmap] mgc managed dns" data-cat="roadmap futuro">
+        <div class="status-tag badge-roadmap">💡 Sugestão de Roadmap</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-network-dns.svg" alt="[ROADMAP] MGC Managed DNS" loading="lazy">
+        </div>
+        <h3>[ROADMAP] MGC Managed DNS</h3>
+        <span class="category">Roadmap Futuro</span>
+        <p class="desc">Proposta de servidor DNS autoritativo</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZG5zR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwMDc3QjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDIzRThBIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxNCIgZmlsbD0idXJsKCNkbnNHcmFkKSIvPgogIDxyZWN0IHg9IjIuNSIgeT0iMi41IiB3aWR0aD0iNTkiIGhlaWdodD0iNTkiIHJ4PSIxMy41IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIwLjMiIHN0cm9rZS13aWR0aD0iMSIvPgogIDwhLS0gRG9tYWluIFRyZWUgSGllcmFyY2h5IC0tPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMTgiIHI9IjQiIGZpbGw9IiMwMEU1RkYiLz4KICA8bGluZSB4MT0iMzIiIHkxPSIyMiIgeDI9IjMyIiB5Mj0iMjgiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGxpbmUgeDE9IjIwIiB5MT0iMjgiIHgyPSI0NCIgeTI9IjI4IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxsaW5lIHgxPSIyMCIgeTE9IjI4IiB4Mj0iMjAiIHkyPSIzNCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8bGluZSB4MT0iNDQiIHkxPSIyOCIgeDI9IjQ0IiB5Mj0iMzQiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHJlY3QgeD0iMTQiIHk9IjM0IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjRkZGRkZGIi8+CiAgPHJlY3QgeD0iMzgiIHk9IjM0IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjRkZGRkZGIi8+CiAgPHRleHQgeD0iMTciIHk9IjQzIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzAyM0U4QSI+SVA8L3RleHQ+CiAgPHRleHQgeD0iNDAiIHk9IjQzIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzAyM0U4QSI+TlM8L3RleHQ+Cjwvc3ZnPg==" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-network-dns.svg" download="mgc-network-dns.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[roadmap] mgc cloud vpn & connect" data-cat="roadmap futuro">
+        <div class="status-tag badge-roadmap">💡 Sugestão de Roadmap</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-network-vpn.svg" alt="[ROADMAP] MGC Cloud VPN & Connect" loading="lazy">
+        </div>
+        <h3>[ROADMAP] MGC Cloud VPN & Connect</h3>
+        <span class="category">Roadmap Futuro</span>
+        <p class="desc">Proposta de VPN IPsec corporativa</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idnBuR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzQTBDQTMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNDM2MUVFIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxNCIgZmlsbD0idXJsKCN2cG5HcmFkKSIvPgogIDxyZWN0IHg9IjIuNSIgeT0iMi41IiB3aWR0aD0iNTkiIGhlaWdodD0iNTkiIHJ4PSIxMy41IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIwLjMiIHN0cm9rZS13aWR0aD0iMSIvPgogIDwhLS0gRW5jcnlwdGVkIFR1bm5lbCAmIEtleSAtLT4KICA8cmVjdCB4PSIyMiIgeT0iMjYiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9IiNGRkZGRkYiLz4KICA8cGF0aCBkPSJNMjYgMjZWMjFDMjYgMTcuNyAyOC43IDE1IDMyIDE1QzM1LjMgMTUgMzggMTcuNyAzOCAyMVYyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMzIiByPSIyLjUiIGZpbGw9IiMzQTBDQTMiLz4KICA8bGluZSB4MT0iMzIiIHkxPSIzNSIgeDI9IjMyIiB5Mj0iMzgiIHN0cm9rZT0iIzNBMENBMyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPCEtLSBUdW5uZWwgY29ubmVjdGlvbiBsaW5lIC0tPgogIDxsaW5lIHgxPSIxMiIgeTE9IjM0IiB4Mj0iMTkiIHkyPSIzNCIgc3Ryb2tlPSIjMDBFNUZGIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjIgMiIvPgogIDxsaW5lIHgxPSI0NSIgeTE9IjM0IiB4Mj0iNTIiIHkyPSIzNCIgc3Ryb2tlPSIjMDBFNUZGIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjIgMiIvPgo8L3N2Zz4=" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-network-vpn.svg" download="mgc-network-vpn.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[roadmap] mgc kms & secrets" data-cat="roadmap futuro">
+        <div class="status-tag badge-roadmap">💡 Sugestão de Roadmap</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-security-kms.svg" alt="[ROADMAP] MGC KMS & Secrets" loading="lazy">
+        </div>
+        <h3>[ROADMAP] MGC KMS & Secrets</h3>
+        <span class="category">Roadmap Futuro</span>
+        <p class="desc">Proposta de cofre de chaves criptográficas</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ia21zR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNCNTE3OUUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNTYwQkFEIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxNCIgZmlsbD0idXJsKCNrbXNHcmFkKSIvPgogIDxyZWN0IHg9IjIuNSIgeT0iMi41IiB3aWR0aD0iNTkiIGhlaWdodD0iNTkiIHJ4PSIxMy41IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIwLjMiIHN0cm9rZS13aWR0aD0iMSIvPgogIDwhLS0gVmF1bHQgTWFzdGVyIEtleSAtLT4KICA8Y2lyY2xlIGN4PSIyNSIgY3k9IjI4IiByPSI4IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMjgiIHI9IjMuNSIgZmlsbD0iIzAwRTVGRiIvPgogIDxwYXRoIGQ9Ik0zMSAzMkw0NyA0OE00MiA0M0w0NiAzOU00NSA0Nkw0OSA0MiIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4=" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-security-kms.svg" download="mgc-security-kms.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[roadmap] mgc web app firewall (waf)" data-cat="roadmap futuro">
+        <div class="status-tag badge-roadmap">💡 Sugestão de Roadmap</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-security-waf.svg" alt="[ROADMAP] MGC Web App Firewall (WAF)" loading="lazy">
+        </div>
+        <h3>[ROADMAP] MGC Web App Firewall (WAF)</h3>
+        <span class="category">Roadmap Futuro</span>
+        <p class="desc">Proposta de proteção WAF e mitigação DDoS</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0id2FmR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNFNjM5NDYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjRDkwNDI5Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxNCIgZmlsbD0idXJsKCN3YWZHcmFkKSIvPgogIDxyZWN0IHg9IjIuNSIgeT0iMi41IiB3aWR0aD0iNTkiIGhlaWdodD0iNTkiIHJ4PSIxMy41IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIwLjMiIHN0cm9rZS13aWR0aD0iMSIvPgogIDwhLS0gU2hpZWxkIHdpdGggYnJpY2sgd2FsbCBwYXR0ZXJuIC0tPgogIDxwYXRoIGQ9Ik0zMiAxNEw0NiAxOVYzMUM0NiA0MSAzOSA0NyAzMiA1MEMyNSA0NyAxOCA0MSAxOCAzMVYxOUwzMiAxNFoiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC45NSIvPgogIDxwYXRoIGQ9Ik0zMiAxN0w0MyAyMVYzMUM0MyAzOSAzNy41IDQ0IDMyIDQ2LjVDMjYuNSA0NCAyMSAzOSAyMSAzMVYyMUwzMiAxN1oiIGZpbGw9IiNEOTA0MjkiLz4KICA8IS0tIEJyaWNrIG1vcnRhciBsaW5lcyAtLT4KICA8bGluZSB4MT0iMjUiIHkxPSIyNyIgeDI9IjM5IiB5Mj0iMjciIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8bGluZSB4MT0iMjQiIHkxPSIzMyIgeDI9IjQwIiB5Mj0iMzMiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8bGluZSB4MT0iMjYiIHkxPSIzOSIgeDI9IjM4IiB5Mj0iMzkiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8bGluZSB4MT0iMzIiIHkxPSIyMSIgeDI9IjMyIiB5Mj0iMjciIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8bGluZSB4MT0iMjgiIHkxPSIyNyIgeDI9IjI4IiB5Mj0iMzMiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8bGluZSB4MT0iMzYiIHkxPSIyNyIgeDI9IjM2IiB5Mj0iMzMiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8bGluZSB4MT0iMzIiIHkxPSIzMyIgeDI9IjMyIiB5Mj0iMzkiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPC9zdmc+" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-security-waf.svg" download="mgc-security-waf.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[roadmap] mgc message queue (sqs)" data-cat="roadmap futuro">
+        <div class="status-tag badge-roadmap">💡 Sugestão de Roadmap</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-integration-queue.svg" alt="[ROADMAP] MGC Message Queue (SQS)" loading="lazy">
+        </div>
+        <h3>[ROADMAP] MGC Message Queue (SQS)</h3>
+        <span class="category">Roadmap Futuro</span>
+        <p class="desc">Proposta de filas assíncronas</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icUdyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRjc3RjAwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0Q2MjgyOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9InVybCgjcUdyYWQpIi8+CiAgPHJlY3QgeD0iMi41IiB5PSIyLjUiIHdpZHRoPSI1OSIgaGVpZ2h0PSI1OSIgcng9IjEzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLW9wYWNpdHk9IjAuMyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPCEtLSBGSUZPIFF1ZXVlIFBpcGUgd2l0aCBtb3ZpbmcgbWVzc2FnZSBibG9ja3MgLS0+CiAgPHJlY3QgeD0iMTQiIHk9IjI0IiB3aWR0aD0iMzYiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPHJlY3QgeD0iMTgiIHk9IjI3IiB3aWR0aD0iOCIgaGVpZ2h0PSIxMCIgcng9IjIiIGZpbGw9IiMwMEU1RkYiLz4KICA8cmVjdCB4PSIyOCIgeT0iMjciIHdpZHRoPSI4IiBoZWlnaHQ9IjEwIiByeD0iMiIgZmlsbD0iI0ZGRkZGRiIvPgogIDxyZWN0IHg9IjM4IiB5PSIyNyIgd2lkdGg9IjgiIGhlaWdodD0iMTAiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIiBmaWxsLW9wYWNpdHk9IjAuNiIvPgogIDwhLS0gTW92aW5nIGFycm93cyAtLT4KICA8cGF0aCBkPSJNNDggMzJINTRNNTQgMzJMNTEgMjlNNTQgMzJMNTEgMzUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-integration-queue.svg" download="mgc-integration-queue.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[roadmap] mgc pub/sub event streams" data-cat="roadmap futuro">
+        <div class="status-tag badge-roadmap">💡 Sugestão de Roadmap</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-integration-pubsub.svg" alt="[ROADMAP] MGC Pub/Sub Event Streams" loading="lazy">
+        </div>
+        <h3>[ROADMAP] MGC Pub/Sub Event Streams</h3>
+        <span class="category">Roadmap Futuro</span>
+        <p class="desc">Proposta de streaming de eventos</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icHNHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZDQkY0OSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGNzdGMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE0IiBmaWxsPSJ1cmwoI3BzR3JhZCkiLz4KICA8cmVjdCB4PSIyLjUiIHk9IjIuNSIgd2lkdGg9IjU5IiBoZWlnaHQ9IjU5IiByeD0iMTMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC4zIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8IS0tIENlbnRyYWwgVG9waWMgSHViIGJyb2FkY2FzdGluZyB0byA0IHN1YnNjcmliZXIgbm9kZXMgLS0+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iNyIgZmlsbD0iI0ZGRkZGRiIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjMuNSIgZmlsbD0iI0Y3N0YwMCIvPgogIDwhLS0gQnJvYWRjYXN0IFJhZGlhdGlvbnMgLS0+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxOCIgcj0iMy41IiBmaWxsPSIjRkZGRkZGIi8+CiAgPGNpcmNsZSBjeD0iNDgiIGN5PSIxOCIgcj0iMy41IiBmaWxsPSIjRkZGRkZGIi8+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSI0NiIgcj0iMy41IiBmaWxsPSIjRkZGRkZGIi8+CiAgPGNpcmNsZSBjeD0iNDgiIGN5PSI0NiIgcj0iMy41IiBmaWxsPSIjRkZGRkZGIi8+CiAgPGxpbmUgeDE9IjI3IiB5MT0iMjciIHgyPSIxOSIgeTI9IjIwIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iMiAyIi8+CiAgPGxpbmUgeDE9IjM3IiB5MT0iMjciIHgyPSI0NSIgeTI9IjIwIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iMiAyIi8+CiAgPGxpbmUgeDE9IjI3IiB5MT0iMzciIHgyPSIxOSIgeTI9IjQ0IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iMiAyIi8+CiAgPGxpbmUgeDE9IjM3IiB5MT0iMzciIHgyPSI0NSIgeTI9IjQ0IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iMiAyIi8+Cjwvc3ZnPg==" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-integration-pubsub.svg" download="mgc-integration-pubsub.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[roadmap] mgc ai model serving" data-cat="roadmap futuro">
+        <div class="status-tag badge-roadmap">💡 Sugestão de Roadmap</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-ai-model.svg" alt="[ROADMAP] MGC AI Model Serving" loading="lazy">
+        </div>
+        <h3>[ROADMAP] MGC AI Model Serving</h3>
+        <span class="category">Roadmap Futuro</span>
+        <p class="desc">Proposta de API de inferência de IA/LLM</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYWlHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzcyMDlCNyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGNzI1ODUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE0IiBmaWxsPSJ1cmwoI2FpR3JhZCkiLz4KICA8cmVjdCB4PSIyLjUiIHk9IjIuNSIgd2lkdGg9IjU5IiBoZWlnaHQ9IjU5IiByeD0iMTMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC4zIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8IS0tIE5ldXJhbCBTcGFya2xlcyAmIEJyYWluIE1lc2ggLS0+CiAgPHBhdGggZD0iTTMyIDE0TDM0LjUgMjQuNUw0NSAyN0wzNC41IDI5LjVMMzIgNDBMMjkuNSAyOS41TDE5IDI3TDI5LjUgMjQuNUwzMiAxNFoiIGZpbGw9IiNGRkZGRkYiLz4KICA8Y2lyY2xlIGN4PSI0NSIgY3k9IjQxIiByPSIzIiBmaWxsPSIjMDBFNUZGIi8+CiAgPGNpcmNsZSBjeD0iMTkiIGN5PSI0MSIgcj0iMyIgZmlsbD0iIzAwRTVGRiIvPgogIDxsaW5lIHgxPSIzMiIgeTE9IjM3IiB4Mj0iMjEiIHkyPSI0MCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxsaW5lIHgxPSIzMiIgeTE9IjM3IiB4Mj0iNDMiIHkyPSI0MCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iNDkiIHI9IjIuNSIgZmlsbD0iI0ZGRkZGRiIvPgogIDxsaW5lIHgxPSIyMSIgeTE9IjQyIiB4Mj0iMzAiIHkyPSI0OCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxsaW5lIHgxPSI0MyIgeTE9IjQyIiB4Mj0iMzQiIHkyPSI0OCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8L3N2Zz4=" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-ai-model.svg" download="mgc-ai-model.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[roadmap] mgc data lakehouse" data-cat="roadmap futuro">
+        <div class="status-tag badge-roadmap">💡 Sugestão de Roadmap</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-data-lakehouse.svg" alt="[ROADMAP] MGC Data Lakehouse" loading="lazy">
+        </div>
+        <h3>[ROADMAP] MGC Data Lakehouse</h3>
+        <span class="category">Roadmap Futuro</span>
+        <p class="desc">Proposta de analytics e Big Data</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZGxHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwNzdCNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMDk2QzciLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE0IiBmaWxsPSJ1cmwoI2RsR3JhZCkiLz4KICA8cmVjdCB4PSIyLjUiIHk9IjIuNSIgd2lkdGg9IjU5IiBoZWlnaHQ9IjU5IiByeD0iMTMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC4zIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8IS0tIFdhdGVyIExha2UgV2F2ZSB3aXRoIEFuYWx5dGljYWwgQmFyIENoYXJ0IHJpc2luZyAtLT4KICA8cGF0aCBkPSJNMTYgNDZDMjAgNDQgMjQgNDcgMjggNDZDMzIgNDUgMzYgNDcgNDAgNDZDNDQgNDUgNDggNDcgNDggNDYiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gQ2hhcnQgcGlsbGFycyBzdWJtZXJnZWQgaW4gdGhlIExha2UgLS0+CiAgPHJlY3QgeD0iMjAiIHk9IjI4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxNSIgcng9IjEiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC45Ii8+CiAgPHJlY3QgeD0iMjkiIHk9IjIwIiB3aWR0aD0iNSIgaGVpZ2h0PSIyMyIgcng9IjEiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC45Ii8+CiAgPHJlY3QgeD0iMzgiIHk9IjE2IiB3aWR0aD0iNSIgaGVpZ2h0PSIyNyIgcng9IjEiIGZpbGw9IiMwMEU1RkYiLz4KICA8IS0tIFRyZW5kIGxpbmUgLS0+CiAgPHBhdGggZD0iTTIyIDI1TDMxIDE3TDQxIDEzIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-data-lakehouse.svg" download="mgc-data-lakehouse.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[roadmap] mgc cloud monitoring" data-cat="roadmap futuro">
+        <div class="status-tag badge-roadmap">💡 Sugestão de Roadmap</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-mgmt-monitoring.svg" alt="[ROADMAP] MGC Cloud Monitoring" loading="lazy">
+        </div>
+        <h3>[ROADMAP] MGC Cloud Monitoring</h3>
+        <span class="category">Roadmap Futuro</span>
+        <p class="desc">Proposta de telemetria e alarmes</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibW9uR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMyRUM0QjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDExNjI3Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxNCIgZmlsbD0idXJsKCNtb25HcmFkKSIvPgogIDxyZWN0IHg9IjIuNSIgeT0iMi41IiB3aWR0aD0iNTkiIGhlaWdodD0iNTkiIHJ4PSIxMy41IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIwLjMiIHN0cm9rZS13aWR0aD0iMSIvPgogIDwhLS0gRGFzaGJvYXJkIFNjcmVlbiB3aXRoIEhlYXJ0YmVhdCBFQ0cgbGluZSAtLT4KICA8cmVjdCB4PSIxNSIgeT0iMTgiIHdpZHRoPSIzNCIgaGVpZ2h0PSIyNCIgcng9IjMiIGZpbGw9IiMwMTE2MjciIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTE4IDMwSDI0TDI3IDI0TDMwIDM2TDM0IDI3TDM3IDMyTDQwIDMwSDQ2IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMEU1RkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSBTY3JlZW4gU3RhbmQgLS0+CiAgPGxpbmUgeDE9IjMyIiB5MT0iNDIiIHgyPSIzMiIgeTI9IjQ3IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxsaW5lIHgxPSIyNiIgeTE9IjQ3IiB4Mj0iMzgiIHkyPSI0NyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4=" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-mgmt-monitoring.svg" download="mgc-mgmt-monitoring.svg">Baixar</a>
+        </div>
+      </div>
+      <div class="card" data-title="[roadmap] mgc audit & logs" data-cat="roadmap futuro">
+        <div class="status-tag badge-roadmap">💡 Sugestão de Roadmap</div>
+        <div class="icon-preview">
+          <img src="icons/mgc-mgmt-logging.svg" alt="[ROADMAP] MGC Audit & Logs" loading="lazy">
+        </div>
+        <h3>[ROADMAP] MGC Audit & Logs</h3>
+        <span class="category">Roadmap Futuro</span>
+        <p class="desc">Proposta de centralização de logs</p>
+        <div class="card-actions">
+          <button class="copy-btn" data-b64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibG9nR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM1ODgxNTciLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjM0E1QTQwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxNCIgZmlsbD0idXJsKCNsb2dHcmFkKSIvPgogIDxyZWN0IHg9IjIuNSIgeT0iMi41IiB3aWR0aD0iNTkiIGhlaWdodD0iNTkiIHJ4PSIxMy41IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIwLjMiIHN0cm9rZS13aWR0aD0iMSIvPgogIDwhLS0gVGVybWluYWwgTG9nIERvY3VtZW50ICsgSW5zcGVjdGluZyBHbGFzcyAtLT4KICA8cmVjdCB4PSIxOCIgeT0iMTYiIHdpZHRoPSIyNCIgaGVpZ2h0PSIzMiIgcng9IjMiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC45NSIvPgogIDxsaW5lIHgxPSIyMiIgeTE9IjIyIiB4Mj0iMzQiIHkyPSIyMiIgc3Ryb2tlPSIjM0E1QTQwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSIyMiIgeTE9IjI3IiB4Mj0iMzAiIHkyPSIyNyIgc3Ryb2tlPSIjM0E1QTQwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSIyMiIgeTE9IjMyIiB4Mj0iMzYiIHkyPSIzMiIgc3Ryb2tlPSIjM0E1QTQwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSIyMiIgeTE9IjM3IiB4Mj0iMjgiIHkyPSIzNyIgc3Ryb2tlPSIjM0E1QTQwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gTWFnbmlmeWluZyBnbGFzcyBvdmVybGF5IC0tPgogIDxjaXJjbGUgY3g9IjM4IiBjeT0iMzgiIHI9IjYiIGZpbGw9IiMzQTVBNDAiIHN0cm9rZT0iIzAwRTVGRiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGxpbmUgeDE9IjQyLjUiIHkxPSI0Mi41IiB4Mj0iNDgiIHkyPSI0OCIgc3Ryb2tlPSIjMDBFNUZGIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==" onclick="copyDirectSvg(this)">Copiar SVG</button>
+          <a class="download-link" href="icons/mgc-mgmt-logging.svg" download="mgc-mgmt-logging.svg">Baixar</a>
+        </div>
+      </div></div></div>
+
+  </div>
+
+  <div id="toast" class="toast">Código SVG copiado para a área de transferência!</div>
+
+  <script>
+    let currentCategory = 'all';
+
+    function setFilter(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterIcons();
+    }
+
+    function filterIcons() {
+      const query = document.getElementById('search').value.toLowerCase();
+      const cards = document.querySelectorAll('.card');
+      const sections = document.querySelectorAll('.category-section');
+
+      cards.forEach(card => {
+        const title = card.getAttribute('data-title');
+        const cat = card.getAttribute('data-cat');
+
+        const matchesQuery = title.includes(query) || cat.includes(query);
+        const matchesCategory = (currentCategory === 'all') || (cat === currentCategory);
+
+        if (matchesQuery && matchesCategory) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      sections.forEach(section => {
+        const visibleCards = section.querySelectorAll('.card[style="display: flex;"]');
+        if (visibleCards.length > 0) {
+          section.style.display = 'block';
+        } else {
+          section.style.display = 'none';
+        }
+      });
+    }
+
+    function copyDirectSvg(btn) {
+      const b64 = btn.getAttribute('data-b64');
+      if (!b64) return;
+      const svgText = decodeURIComponent(escape(atob(b64)));
+      navigator.clipboard.writeText(svgText).then(() => {
+        showToast("Código SVG copiado com sucesso!");
+      }).catch(() => {
+        showToast("Falha ao copiar para o clipboard");
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>

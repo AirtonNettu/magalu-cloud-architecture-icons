@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="qGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F77F00"/>
+      <stop offset="100%" stop-color="#D62828"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#qGrad)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+  <!-- FIFO Queue Pipe with moving message blocks -->
+  <rect x="14" y="24" width="36" height="16" rx="4" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+  <rect x="18" y="27" width="8" height="10" rx="2" fill="#00E5FF"/>
+  <rect x="28" y="27" width="8" height="10" rx="2" fill="#FFFFFF"/>
+  <rect x="38" y="27" width="8" height="10" rx="2" fill="#FFFFFF" fill-opacity="0.6"/>
+  <!-- Moving arrows -->
+  <path d="M48 32H54M54 32L51 29M54 32L51 35" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

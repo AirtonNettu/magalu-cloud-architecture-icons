@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="asGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0086FF"/>
+      <stop offset="100%" stop-color="#005BBA"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#asGrad)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+  <!-- Central server -->
+  <rect x="22" y="24" width="20" height="16" rx="3" fill="#FFFFFF" fill-opacity="0.95"/>
+  <circle cx="26" cy="32" r="1.5" fill="#0086FF"/>
+  <line x1="30" y1="32" x2="38" y2="32" stroke="#0086FF" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Outward Scaling Arrows -->
+  <path d="M12 32H16M12 32L15 29M12 32L15 35" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 32H48M52 32L49 29M52 32L49 35" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 12V16M32 12L29 15M32 12L35 15" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 52V48M32 52L29 49M32 52L35 49" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

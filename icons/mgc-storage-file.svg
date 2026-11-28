@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="fileGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00A896"/>
+      <stop offset="100%" stop-color="#028090"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#fileGrad)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+  <!-- Shared File Folder -->
+  <path d="M16 22C16 20 17 19 19 19H27L31 23H45C47 23 48 24 48 26V43C48 45 47 46 45 46H19C17 46 16 45 16 43V22Z" fill="#FFFFFF" fill-opacity="0.95"/>
+  <!-- Network share nodes -->
+  <circle cx="25" cy="35" r="2.5" fill="#028090"/>
+  <circle cx="39" cy="31" r="2" fill="#00E5FF"/>
+  <circle cx="39" cy="39" r="2" fill="#00E5FF"/>
+  <line x1="27.5" y1="35" x2="37" y2="31" stroke="#028090" stroke-width="1.5"/>
+  <line x1="27.5" y1="35" x2="37" y2="39" stroke="#028090" stroke-width="1.5"/>
+</svg>

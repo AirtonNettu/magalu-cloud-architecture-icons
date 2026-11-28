@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="crGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A86FF"/>
+      <stop offset="100%" stop-color="#03045E"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#crGrad)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+  <!-- Stacked shipping containers -->
+  <rect x="16" y="32" width="14" height="14" rx="2" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="34" y="32" width="14" height="14" rx="2" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="25" y="16" width="14" height="14" rx="2" fill="#00E5FF"/>
+  <!-- Cargo slots lines -->
+  <line x1="20" y1="35" x2="20" y2="43" stroke="#3A86FF" stroke-width="1.5"/>
+  <line x1="26" y1="35" x2="26" y2="43" stroke="#3A86FF" stroke-width="1.5"/>
+  <line x1="38" y1="35" x2="38" y2="43" stroke="#3A86FF" stroke-width="1.5"/>
+  <line x1="44" y1="35" x2="44" y2="43" stroke="#3A86FF" stroke-width="1.5"/>
+  <line x1="29" y1="19" x2="29" y2="27" stroke="#03045E" stroke-width="1.5"/>
+  <line x1="35" y1="19" x2="35" y2="27" stroke="#03045E" stroke-width="1.5"/>
+</svg>

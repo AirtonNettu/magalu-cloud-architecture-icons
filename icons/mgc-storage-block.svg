@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="blockGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00B4D8"/>
+      <stop offset="100%" stop-color="#0077B6"/>
+    </linearGradient>
+    <filter id="blockShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#blockGrad)" filter="url(#blockShadow)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+  <!-- Stacked Storage Disks -->
+  <path d="M18 20C18 17 24 15 32 15C40 15 46 17 46 20V26C46 29 40 31 32 31C24 31 18 29 18 26V20Z" fill="#FFFFFF" fill-opacity="0.95"/>
+  <ellipse cx="32" cy="20" rx="14" ry="4.5" fill="#CAF0F8"/>
+  <ellipse cx="32" cy="20" rx="14" ry="4.5" fill="none" stroke="#0077B6" stroke-width="1"/>
+  
+  <path d="M18 28C18 31 24 33 32 33C40 33 46 31 46 28V34C46 37 40 39 32 39C24 39 18 37 18 34V28Z" fill="#FFFFFF" fill-opacity="0.95"/>
+  <path d="M18 36C18 39 24 41 32 41C40 41 46 39 46 36V42C46 45 40 47 32 47C24 47 18 45 18 42V36Z" fill="#FFFFFF" fill-opacity="0.95"/>
+  <!-- Blinking activity LED -->
+  <circle cx="41" cy="44" r="1.5" fill="#00E5FF"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="wafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E63946"/>
+      <stop offset="100%" stop-color="#D90429"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#wafGrad)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
+  <!-- Shield with brick wall pattern -->
+  <path d="M32 14L46 19V31C46 41 39 47 32 50C25 47 18 41 18 31V19L32 14Z" fill="#FFFFFF" fill-opacity="0.95"/>
+  <path d="M32 17L43 21V31C43 39 37.5 44 32 46.5C26.5 44 21 39 21 31V21L32 17Z" fill="#D90429"/>
+  <!-- Brick mortar lines -->
+  <line x1="25" y1="27" x2="39" y2="27" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="24" y1="33" x2="40" y2="33" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="26" y1="39" x2="38" y2="39" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="32" y1="21" x2="32" y2="27" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="28" y1="27" x2="28" y2="33" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="36" y1="27" x2="36" y2="33" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="32" y1="33" x2="32" y2="39" stroke="#FFFFFF" stroke-width="1.5"/>
+</svg>
