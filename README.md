@@ -25,9 +25,9 @@ Baixe o arquivo [`magalu-cloud-drawio-library.xml`](./magalu-cloud-drawio-librar
 
 | Arquivo / Pasta | Descrição |
 | :--- | :--- |
-| [`magalu-cloud-drawio-library.xml`](./magalu-cloud-drawio-library.xml) | **Biblioteca oficial do Draw.io** contendo todos os 43 ícones prontos. |
+| [`magalu-cloud-drawio-library.xml`](./magalu-cloud-drawio-library.xml) | **Biblioteca comunitária para Draw.io** contendo todos os 43 ícones prontos. |
 | [`catalogo-completo-icones-magalu.drawio`](./catalogo-completo-icones-magalu.drawio) | Diagrama aberto no Draw.io com o catálogo geral de todos os serviços. |
-| [`exemplo-arquitetura-magalu-fortaleza.drawio`](./exemplo-arquitetura-magalu-fortaleza.drawio) | Exemplo de arquitetura real implantada na região Nordeste (`br-ne1` Fortaleza). |
+| [`exemplo-arquitetura-magalu-fortaleza.drawio`](./exemplo-arquitetura-magalu-fortaleza.drawio) | Exemplo ilustrativo de arquitetura na região Nordeste (`br-ne1` Fortaleza). |
 | [`index.html`](./index.html) | Vitrine interativa web com busca rápida e cópia instantânea de SVG. |
 | [`icons/`](./icons/) | Pasta contendo os 43 arquivos vetoriais originais em `.svg`. |
 | [`png/`](./png/) | Versões renderizadas em alta resolução `.png` (retina 150 DPI transparentes). |
@@ -37,7 +37,7 @@ Baixe o arquivo [`magalu-cloud-drawio-library.xml`](./magalu-cloud-drawio-librar
 
 ## 🧩 Catálogo de Serviços (43 Ícones)
 
-### 1. Oficiais Flat (Glifo Técnico #0086FF)
+### 1. Referências de serviços — Flat (Glifo Técnico #0086FF)
 Linhas limpas para diagramas técnicos e topologias de rede:
 - **Computação**: Virtual Machine, GPU Instance, Kubernetes (MKS)
 - **Containers**: Container Registry
@@ -47,7 +47,7 @@ Linhas limpas para diagramas técnicos e topologias de rede:
 - **Segurança**: Turia IAM & Identidade
 - **Regiões**: Fortaleza (`br-ne1`), São Paulo (`br-se1`)
 
-### 2. Oficiais Badges (Apresentações Executivas)
+### 2. Referências de serviços — Badges (Apresentações Executivas)
 Cards squircle com gradiente Magalu Blue e alto contraste:
 - Virtual Machine, GPU Instance, Kubernetes MKS, Container Registry, DBaaS PostgreSQL, Object Storage S3, Block Storage SSD, VPC, Load Balancer, Turia IAM, Região Fortaleza, Região São Paulo e Zona de Disponibilidade.
 
@@ -60,7 +60,7 @@ Propostas visuais para serviços frequentes em arquiteturas modernas:
 
 ---
 
-## 🎨 Paleta de Cores Oficial
+## 🎨 Paleta de Cores do Kit
 
 - **Magalu Blue Primário**: `#0086FF`
 - **Cyan Acento**: `#00E5FF`
@@ -71,6 +71,6 @@ Propostas visuais para serviços frequentes em arquiteturas modernas:
 
 ## 📄 Licença e Uso Comunitário
 
-Este projeto é uma contribuição comunitária de código aberto desenvolvida por **[Airton Neto](https://github.com/AirtonNettu)**, distribuída sob a licença [MIT](./LICENSE).
+Projeto independente, sem endosso oficial presumido. A [licença MIT](./LICENSE) aplica-se exclusivamente ao código e à documentação autorais, não aos recursos gráficos de terceiros ou suas adaptações. A autorização de redistribuição dos recursos visuais está em revisão: consulte [NOTICE.md](./NOTICE.md). Serviços conceituais não constituem roadmap oficial.
 
-*Nota: As marcas, logotipos e nomes Magalu Cloud e LuizaLabs são de propriedade de Magazine Luiza S.A. Este kit é mantido de forma independente pela comunidade técnica para facilitar a diagramação de arquiteturas de software.*
+Leia [CONTRIBUTING.md](./CONTRIBUTING.md) para contribuir e [CHANGELOG.md](./CHANGELOG.md) para acompanhar mudanças.
